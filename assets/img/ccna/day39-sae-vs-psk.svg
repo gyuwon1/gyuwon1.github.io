@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+  <title id="t">WPA2 PSK와 WPA3 SAE의 차이</title>
+  <desc id="d">WPA2 PSK에서는 공격자가 4-way 핸드셰이크를 캡처한 뒤 오프라인에서 비밀번호를 대입해 볼 수 있다. WPA3 SAE에서는 매번 교환이 필요해서 오프라인 대입이 막힌다.</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .bad { fill: #fdecea; stroke: #d98080; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="20" y="28" class="head">WPA2 PSK</text>
+  <rect x="20" y="45" width="110" height="46" class="box"/>
+  <text x="75" y="73" text-anchor="middle">단말</text>
+  <rect x="300" y="45" width="110" height="46" class="key"/>
+  <text x="355" y="73" text-anchor="middle">AP</text>
+  <path d="M130 68 L296 68" class="ln"/>
+  <text x="213" y="60" text-anchor="middle" class="small">4-way 핸드셰이크</text>
+  <rect x="520" y="45" width="220" height="62" class="bad"/>
+  <text x="630" y="68" text-anchor="middle">공격자: 핸드셰이크 캡처</text>
+  <text x="630" y="88" text-anchor="middle" class="small">오프라인에서 후보를 마음껏 대입</text>
+  <path d="M410 68 L516 68" stroke="#d98080" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+
+  <line x1="20" y1="140" x2="740" y2="140" stroke="#cfd8dc" stroke-width="1"/>
+  <text x="20" y="168" class="head">WPA3 SAE</text>
+  <rect x="20" y="185" width="110" height="46" class="box"/>
+  <text x="75" y="213" text-anchor="middle">단말</text>
+  <rect x="300" y="185" width="110" height="46" class="key"/>
+  <text x="355" y="213" text-anchor="middle">AP</text>
+  <path d="M130 200 L296 200" class="ln"/>
+  <path d="M296 218 L134 218" class="ln"/>
+  <text x="213" y="193" text-anchor="middle" class="small">SAE 교환 (양쪽 모두 참여)</text>
+  <rect x="520" y="185" width="220" height="62" class="ok"/>
+  <text x="630" y="208" text-anchor="middle">공격자: 캡처해도 소용없음</text>
+  <text x="630" y="228" text-anchor="middle" class="small">시도마다 AP와 직접 교환해야 함</text>
+  <text x="20" y="280" class="small">세션 키도 매번 따로 만들어져서, 비밀번호가 나중에 알려져도 지난 통신은 읽을 수 없다 (순방향 비밀성).</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="t d">
+  <title id="t">Personal 모드와 Enterprise 모드</title>
+  <desc id="d">Personal 모드는 모든 단말이 같은 사전 공유 키로 AP에 접속한다. Enterprise 모드는 단말이 AP를 거쳐 RADIUS 서버에서 사용자별로 인증받는다.</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .bad { fill: #fdecea; stroke: #d98080; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="760" height="340" fill="#ffffff"/>
+  <text x="20" y="28" class="head">Personal (PSK)</text>
+  <rect x="20" y="50" width="110" height="46" class="box"/>
+  <text x="75" y="78" text-anchor="middle">노트북</text>
+  <rect x="20" y="110" width="110" height="46" class="box"/>
+  <text x="75" y="138" text-anchor="middle">스마트폰</text>
+  <rect x="300" y="75" width="130" height="56" class="key"/>
+  <text x="365" y="100" text-anchor="middle">AP</text>
+  <text x="365" y="118" text-anchor="middle" class="small">PSK 보관</text>
+  <path d="M130 73 L296 95" class="ln"/>
+  <path d="M130 133 L296 112" class="ln"/>
+  <text x="520" y="95" class="small">모두 같은 비밀번호 사용</text>
+  <text x="520" y="113" class="small">소규모, 가정에 적합</text>
+  <text x="520" y="131" class="small">한 명이 알려 주면 전체가 노출</text>
+
+  <line x1="20" y1="185" x2="740" y2="185" stroke="#cfd8dc" stroke-width="1"/>
+  <text x="20" y="212" class="head">Enterprise (802.1X)</text>
+  <rect x="20" y="235" width="110" height="46" class="box"/>
+  <text x="75" y="263" text-anchor="middle">단말 (서플리컨트)</text>
+  <rect x="270" y="235" width="130" height="46" class="key"/>
+  <text x="335" y="263" text-anchor="middle">AP (인증자)</text>
+  <rect x="560" y="235" width="180" height="46" class="th"/>
+  <text x="650" y="263" text-anchor="middle">RADIUS 서버</text>
+  <path d="M130 258 L266 258" class="ln"/>
+  <text x="198" y="250" text-anchor="middle" class="small">EAP</text>
+  <path d="M400 258 L556 258" class="ln"/>
+  <text x="478" y="250" text-anchor="middle" class="small">EAP를 RADIUS로 전달</text>
+  <text x="20" y="310" class="small">사용자별 계정으로 인증하고, 결과가 허용이면 AP가 접속을 열어 준다. 단말마다 암호 키가 따로 만들어진다.</text>
+</svg>

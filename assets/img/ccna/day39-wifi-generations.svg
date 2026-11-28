@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="t d">
+  <title id="t">무선 보안 방식의 변천</title>
+  <desc id="d">WEP는 RC4, WPA는 TKIP, WPA2는 AES-CCMP, WPA3는 SAE와 필수 PMF를 쓴다. 오른쪽으로 갈수록 안전하다.</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .bad { fill: #fdecea; stroke: #d98080; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="28" class="head">세대별 비교</text>
+  <rect x="20" y="45" width="165" height="190" class="bad"/>
+  <text x="102" y="70" text-anchor="middle" class="head">WEP</text>
+  <text x="102" y="100" text-anchor="middle">암호: RC4</text>
+  <text x="102" y="122" text-anchor="middle">인증: 공유 키</text>
+  <text x="102" y="160" text-anchor="middle" class="small">쉽게 깨진다</text>
+  <text x="102" y="178" text-anchor="middle" class="small">사용 금지</text>
+  <rect x="205" y="45" width="165" height="190" class="bad"/>
+  <text x="287" y="70" text-anchor="middle" class="head">WPA</text>
+  <text x="287" y="100" text-anchor="middle">암호: TKIP (RC4 기반)</text>
+  <text x="287" y="122" text-anchor="middle">인증: PSK / 802.1X</text>
+  <text x="287" y="160" text-anchor="middle" class="small">WEP 장비의 임시 대책</text>
+  <text x="287" y="178" text-anchor="middle" class="small">지금은 쓰지 않는다</text>
+  <rect x="390" y="45" width="165" height="190" class="key"/>
+  <text x="472" y="70" text-anchor="middle" class="head">WPA2</text>
+  <text x="472" y="100" text-anchor="middle">암호: AES-CCMP</text>
+  <text x="472" y="122" text-anchor="middle">인증: PSK / 802.1X</text>
+  <text x="472" y="160" text-anchor="middle" class="small">가장 널리 쓰인다</text>
+  <text x="472" y="178" text-anchor="middle" class="small">PSK는 사전 공격에 약함</text>
+  <rect x="575" y="45" width="165" height="190" class="ok"/>
+  <text x="657" y="70" text-anchor="middle" class="head">WPA3</text>
+  <text x="657" y="100" text-anchor="middle">암호: AES-CCMP / GCMP</text>
+  <text x="657" y="122" text-anchor="middle">인증: SAE / 802.1X</text>
+  <text x="657" y="160" text-anchor="middle" class="small">PMF 필수</text>
+  <text x="657" y="178" text-anchor="middle" class="small">오프라인 사전 공격 방어</text>
+</svg>
