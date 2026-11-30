@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-labelledby="t d">
+  <title id="t">AP와 WLC와 SSID의 관계</title>
+  <desc id="d">유선 스위치에 WLC와 AP 두 대가 연결되고, 각 AP가 만드는 BSS 안의 단말이 같은 SSID로 접속하는 구성. 두 BSS를 묶은 것이 ESS</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .bad { fill: #fdecea; stroke: #d98080; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .pl { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .wv { stroke: #e0a050; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="300" fill="#ffffff"/>
+  <text x="20" y="26" class="head">같은 SSID를 쓰는 AP 두 대 (ESS)</text>
+  <rect x="320" y="46" width="140" height="44" class="th"/>
+  <text x="390" y="66" text-anchor="middle" class="head">스위치</text>
+  <text x="390" y="82" text-anchor="middle" class="small">유선 네트워크</text>
+  <rect x="560" y="46" width="130" height="44" class="key"/>
+  <text x="625" y="66" text-anchor="middle" class="head">WLC</text>
+  <text x="625" y="82" text-anchor="middle" class="small">AP를 한곳에서 관리</text>
+  <path d="M460 68 L560 68" class="pl"/>
+  <rect x="90" y="150" width="110" height="44" class="key"/>
+  <text x="145" y="170" text-anchor="middle" class="head">AP 1</text>
+  <text x="145" y="186" text-anchor="middle" class="small">BSSID 1</text>
+  <rect x="580" y="150" width="110" height="44" class="key"/>
+  <text x="635" y="170" text-anchor="middle" class="head">AP 2</text>
+  <text x="635" y="186" text-anchor="middle" class="small">BSSID 2</text>
+  <path d="M360 90 L145 150" class="pl"/>
+  <path d="M420 90 L635 150" class="pl"/>
+  <ellipse cx="145" cy="215" rx="125" ry="62" class="wv"/>
+  <ellipse cx="635" cy="215" rx="125" ry="62" class="wv"/>
+  <text x="145" y="226" text-anchor="middle" class="small">BSS 1</text>
+  <text x="635" y="226" text-anchor="middle" class="small">BSS 2</text>
+  <rect x="60" y="244" width="90" height="34" class="box"/>
+  <text x="105" y="266" text-anchor="middle">노트북</text>
+  <rect x="160" y="244" width="90" height="34" class="box"/>
+  <text x="205" y="266" text-anchor="middle">폰</text>
+  <rect x="590" y="244" width="90" height="34" class="box"/>
+  <text x="635" y="266" text-anchor="middle">태블릿</text>
+  <text x="390" y="240" text-anchor="middle" class="head">SSID: Office</text>
+  <text x="390" y="258" text-anchor="middle" class="small">두 BSS가 같은 이름을 써서 하나의 ESS가 된다</text>
+</svg>

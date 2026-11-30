@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" role="img" aria-labelledby="t d">
+  <title id="t">2.4GHz 대역의 채널 겹침</title>
+  <desc id="d">2.4GHz 대역에서 채널 1부터 11까지 폭 20MHz가 5MHz 간격으로 놓여 서로 겹치고, 1과 6과 11만 겹치지 않는 모습</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .bad { fill: #fdecea; stroke: #d98080; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .pl { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .wv { stroke: #e0a050; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="260" fill="#ffffff"/>
+  <text x="20" y="26" class="head">2.4GHz 대역: 채널 1, 6, 11만 겹치지 않는다</text>
+  <path d="M40 200 L740 200" class="pl"/>
+  <rect x="60" y="130" width="220" height="30" class="ok"/>
+  <text x="170" y="150" text-anchor="middle">채널 1 (2412MHz)</text>
+  <rect x="280" y="130" width="220" height="30" class="ok"/>
+  <text x="390" y="150" text-anchor="middle">채널 6 (2437MHz)</text>
+  <rect x="500" y="130" width="220" height="30" class="ok"/>
+  <text x="610" y="150" text-anchor="middle">채널 11 (2462MHz)</text>
+  <rect x="170" y="80" width="220" height="30" class="bad"/>
+  <text x="280" y="100" text-anchor="middle">채널 3 (2422MHz)</text>
+  <text x="170" y="220" text-anchor="middle" class="small">폭 20MHz</text>
+  <text x="280" y="220" text-anchor="middle" class="small">채널 3은 1과 6에 모두 걸친다</text>
+  <text x="390" y="246" text-anchor="middle" class="small">채널 번호 간격은 5MHz이고 폭은 20MHz라서 번호가 가까우면 겹친다</text>
+</svg>

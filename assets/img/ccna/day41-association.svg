@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-labelledby="t d">
+  <title id="t">무선 접속 순서</title>
+  <desc id="d">단말이 Probe, 인증, 결합 순서로 AP와 프레임을 주고받고, 이후 보안 키 교환을 거쳐 데이터 통신이 시작되는 흐름</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .bad { fill: #fdecea; stroke: #d98080; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .pl { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .wv { stroke: #e0a050; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="300" fill="#ffffff"/>
+  <text x="20" y="26" class="head">단말이 AP에 붙는 순서</text>
+  <rect x="120" y="44" width="110" height="36" class="box"/>
+  <text x="175" y="67" text-anchor="middle" class="head">단말</text>
+  <rect x="550" y="44" width="110" height="36" class="key"/>
+  <text x="605" y="67" text-anchor="middle" class="head">AP</text>
+  <path d="M175 80 L175 280" class="pl"/>
+  <path d="M605 80 L605 280" class="pl"/>
+  <path d="M175 110 L600 110" class="ln"/>
+  <text x="390" y="104" text-anchor="middle">1. Probe Request (SSID를 찾는다)</text>
+  <path d="M600 146 L180 146" class="ln"/>
+  <text x="390" y="140" text-anchor="middle">2. Probe Response (SSID와 지원 속도 알림)</text>
+  <path d="M175 182 L600 182" class="ln"/>
+  <text x="390" y="176" text-anchor="middle">3. Authentication 요청, 응답</text>
+  <path d="M175 218 L600 218" class="ln"/>
+  <text x="390" y="212" text-anchor="middle">4. Association 요청, 응답</text>
+  <path d="M175 254 L600 254" class="ln"/>
+  <text x="390" y="248" text-anchor="middle">5. 보안 키 교환 후 데이터 통신</text>
+</svg>
