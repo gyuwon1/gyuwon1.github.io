@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" role="img" aria-labelledby="t d">
+  <title id="t">CAPWAP 터널과 Split-MAC</title>
+  <desc id="d">AP와 WLC 사이에 CAPWAP 제어 터널과 데이터 터널이 있고, 실시간 처리는 AP가, 관리 기능은 WLC가 맡는 역할 분담</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .ar { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .tn { stroke: #e0a050; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="320" fill="#ffffff"/>
+  <text x="20" y="26" class="head">Lightweight AP와 WLC의 역할 분담 (Split-MAC)</text>
+  <rect x="30" y="50" width="200" height="190" class="key"/>
+  <text x="130" y="76" text-anchor="middle" class="head">Lightweight AP</text>
+  <text x="130" y="108" text-anchor="middle">Beacon, Probe 응답</text>
+  <text x="130" y="132" text-anchor="middle">ACK 전송</text>
+  <text x="130" y="156" text-anchor="middle">프레임 암호화와 복호화</text>
+  <text x="130" y="180" text-anchor="middle">채널에서 프레임 송수신</text>
+  <text x="130" y="214" text-anchor="middle" class="small">실시간으로 해야 하는 일</text>
+  <rect x="550" y="50" width="200" height="190" class="th"/>
+  <text x="650" y="76" text-anchor="middle" class="head">WLC</text>
+  <text x="650" y="108" text-anchor="middle">인증, 결합 관리</text>
+  <text x="650" y="132" text-anchor="middle">로밍 관리</text>
+  <text x="650" y="156" text-anchor="middle">채널, 출력 조정</text>
+  <text x="650" y="180" text-anchor="middle">SSID, 보안 정책 배포</text>
+  <text x="650" y="214" text-anchor="middle" class="small">관리와 제어에 해당하는 일</text>
+  <path d="M230 120 L550 120" class="tn"/>
+  <text x="390" y="112" text-anchor="middle">CAPWAP 제어 (UDP 5246)</text>
+  <path d="M230 180 L550 180" class="tn"/>
+  <text x="390" y="172" text-anchor="middle">CAPWAP 데이터 (UDP 5247)</text>
+  <text x="390" y="204" text-anchor="middle" class="small">단말의 트래픽을 WLC로 실어 나른다</text>
+  <text x="30" y="276" class="small">제어 터널은 DTLS로 암호화한다. 데이터 터널의 DTLS는 선택 사항이다.</text>
+  <text x="30" y="296" class="small">AP는 부팅 후 WLC를 찾아 CAPWAP 터널을 만들고, WLC에서 설정을 받는다.</text>
+</svg>

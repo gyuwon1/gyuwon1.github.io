@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" role="img" aria-labelledby="t d">
+  <title id="t">Local 모드와 FlexConnect 모드의 트래픽 경로</title>
+  <desc id="d">Local 모드는 단말 트래픽이 CAPWAP 터널로 WLC까지 갔다가 유선으로 나가고, FlexConnect 모드는 AP가 직접 현지 스위치로 내보내는 경로 비교</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .ar { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .tn { stroke: #e0a050; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="340" fill="#ffffff"/>
+  <text x="20" y="26" class="head">AP 모드에 따른 트래픽 경로</text>
+  <text x="195" y="58" text-anchor="middle" class="head">Local 모드</text>
+  <rect x="30" y="200" width="80" height="34" class="box"/><text x="70" y="222" text-anchor="middle">단말</text>
+  <rect x="150" y="200" width="80" height="34" class="key"/><text x="190" y="222" text-anchor="middle">AP</text>
+  <rect x="280" y="80" width="90" height="34" class="th"/><text x="325" y="102" text-anchor="middle">WLC</text>
+  <rect x="280" y="200" width="90" height="34" class="box"/><text x="325" y="222" text-anchor="middle">스위치</text>
+  <path d="M110 217 L150 217" class="ar"/>
+  <path d="M190 200 L190 97 L280 97" class="tn"/>
+  <text x="150" y="150" text-anchor="end" class="small">CAPWAP 터널</text>
+  <path d="M325 114 L325 200" class="ar"/>
+  <text x="335" y="160" class="small">WLC에서 유선으로</text>
+  <text x="195" y="268" text-anchor="middle" class="small">모든 트래픽이 WLC를 거친다</text>
+  <path d="M410 50 L410 310" class="ln" stroke-dasharray="3 5"/>
+  <text x="585" y="58" text-anchor="middle" class="head">FlexConnect 모드</text>
+  <rect x="440" y="200" width="80" height="34" class="box"/><text x="480" y="222" text-anchor="middle">단말</text>
+  <rect x="560" y="200" width="80" height="34" class="key"/><text x="600" y="222" text-anchor="middle">AP</text>
+  <rect x="690" y="200" width="70" height="34" class="box"/><text x="725" y="222" text-anchor="middle">스위치</text>
+  <rect x="640" y="80" width="90" height="34" class="th"/><text x="685" y="102" text-anchor="middle">WLC</text>
+  <path d="M520 217 L560 217" class="ar"/>
+  <path d="M640 217 L690 217" class="ar"/>
+  <path d="M600 200 L600 97 L640 97" class="tn"/>
+  <text x="590" y="150" text-anchor="end" class="small">관리용 터널</text>
+  <text x="585" y="268" text-anchor="middle" class="small">AP가 현지에서 바로 내보낸다</text>
+  <text x="585" y="288" text-anchor="middle" class="small">(WAN이 끊겨도 현지 통신 가능)</text>
+</svg>

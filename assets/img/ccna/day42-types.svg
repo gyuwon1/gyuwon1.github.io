@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" role="img" aria-labelledby="t d">
+  <title id="t">무선 아키텍처 세 가지</title>
+  <desc id="d">Autonomous는 AP마다 개별 설정, Lightweight는 WLC가 AP 여러 대를 통합 관리, Cloud-based는 인터넷의 클라우드 관리 서버가 AP를 관리하는 구조</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .ar { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .tn { stroke: #e0a050; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="330" fill="#ffffff"/>
+  <text x="20" y="26" class="head">관리 위치에 따른 세 가지 구조</text>
+  <text x="110" y="62" text-anchor="middle" class="head">Autonomous</text>
+  <rect x="55" y="92" width="110" height="34" class="box"/><text x="110" y="114" text-anchor="middle">스위치</text>
+  <path d="M85 126 L65 190" class="ln"/><path d="M135 126 L155 190" class="ln"/>
+  <rect x="20" y="190" width="90" height="34" class="key"/><text x="65" y="212" text-anchor="middle">AP 1</text>
+  <rect x="110" y="190" width="90" height="34" class="key"/><text x="155" y="212" text-anchor="middle">AP 2</text>
+  <text x="110" y="256" text-anchor="middle" class="small">AP마다 따로 설정</text>
+  <text x="110" y="274" text-anchor="middle" class="small">CLI 또는 웹 GUI</text>
+  <path d="M260 50 L260 300" class="ln" stroke-dasharray="3 5"/>
+  <text x="390" y="62" text-anchor="middle" class="head">Lightweight</text>
+  <rect x="345" y="76" width="90" height="30" class="th"/><text x="390" y="96" text-anchor="middle">WLC</text>
+  <path d="M390 106 L390 120" class="ln"/>
+  <rect x="345" y="120" width="90" height="30" class="box"/><text x="390" y="140" text-anchor="middle">스위치</text>
+  <path d="M370 150 L335 190" class="ln"/><path d="M410 150 L445 190" class="ln"/>
+  <rect x="290" y="190" width="90" height="34" class="key"/><text x="335" y="212" text-anchor="middle">AP 1</text>
+  <rect x="400" y="190" width="90" height="34" class="key"/><text x="445" y="212" text-anchor="middle">AP 2</text>
+  <text x="390" y="256" text-anchor="middle" class="small">WLC가 AP 설정을</text>
+  <text x="390" y="274" text-anchor="middle" class="small">한곳에서 관리 (CAPWAP)</text>
+  <path d="M520 50 L520 300" class="ln" stroke-dasharray="3 5"/>
+  <text x="650" y="62" text-anchor="middle" class="head">Cloud-based</text>
+  <rect x="595" y="76" width="110" height="30" class="th"/><text x="650" y="96" text-anchor="middle">클라우드 관리</text>
+  <path d="M650 106 L650 120" class="ln"/>
+  <rect x="605" y="120" width="90" height="30" class="box"/><text x="650" y="140" text-anchor="middle">스위치</text>
+  <path d="M630 150 L595 190" class="ln"/><path d="M670 150 L705 190" class="ln"/>
+  <rect x="550" y="190" width="90" height="34" class="key"/><text x="595" y="212" text-anchor="middle">AP 1</text>
+  <rect x="660" y="190" width="90" height="34" class="key"/><text x="705" y="212" text-anchor="middle">AP 2</text>
+  <text x="650" y="256" text-anchor="middle" class="small">인터넷의 관리 서버가</text>
+  <text x="650" y="274" text-anchor="middle" class="small">AP를 관리 (웹 대시보드)</text>
+</svg>
