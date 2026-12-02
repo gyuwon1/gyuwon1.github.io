@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" role="img" aria-labelledby="t d">
+  <title id="t">SDN 구조</title>
+  <desc id="d">위에서부터 애플리케이션, 컨트롤러, 네트워크 장비 순서로 놓이고, 사이에 Northbound API와 Southbound API가 있는 구조</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .ar { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .dash { stroke: #e0a050; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="380" fill="#ffffff"/>
+  <text x="20" y="26" class="head">SDN 컨트롤러 구조</text>
+  <rect x="200" y="44" width="380" height="50" class="th"/>
+  <text x="390" y="66" text-anchor="middle" class="head">애플리케이션 / 운영자</text>
+  <text x="390" y="84" text-anchor="middle" class="small">원하는 상태(정책)를 말한다</text>
+  <path d="M390 94 L390 138" class="ar"/>
+  <text x="402" y="120" class="small">Northbound API (REST)</text>
+  <rect x="200" y="140" width="380" height="76" class="key"/>
+  <text x="390" y="164" text-anchor="middle" class="head">SDN 컨트롤러</text>
+  <text x="390" y="184" text-anchor="middle" class="small">컨트롤 플레인을 중앙에서 맡는다</text>
+  <text x="390" y="202" text-anchor="middle" class="small">예: Cisco Catalyst Center(DNA Center), OpenDaylight</text>
+  <path d="M290 216 L130 268" class="ar"/>
+  <path d="M390 216 L390 268" class="ar"/>
+  <path d="M490 216 L650 268" class="ar"/>
+  <text x="400" y="234" class="small">Southbound API</text>
+  <text x="400" y="248" class="small">NETCONF, RESTCONF,</text>
+  <text x="400" y="262" class="small">OpenFlow, SNMP, CLI</text>
+  <rect x="60" y="270" width="140" height="56" class="ok"/>
+  <text x="130" y="294" text-anchor="middle" class="head">스위치</text>
+  <text x="130" y="312" text-anchor="middle" class="small">데이터 플레인</text>
+  <rect x="320" y="270" width="140" height="56" class="ok"/>
+  <text x="390" y="294" text-anchor="middle" class="head">라우터</text>
+  <text x="390" y="312" text-anchor="middle" class="small">데이터 플레인</text>
+  <rect x="580" y="270" width="140" height="56" class="ok"/>
+  <text x="650" y="294" text-anchor="middle" class="head">AP / WLC</text>
+  <text x="650" y="312" text-anchor="middle" class="small">데이터 플레인</text>
+  <text x="20" y="350" class="small">Northbound는 컨트롤러가 위의 앱에 열어 주는 창구이다. Southbound는 컨트롤러가 장비에 명령을 내리는 통로이다.</text>
+  <text x="20" y="368" class="small">장비는 전달에 집중하고, 경로와 정책의 판단은 컨트롤러가 한다.</text>
+</svg>

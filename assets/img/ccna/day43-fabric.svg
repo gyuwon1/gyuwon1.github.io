@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" role="img" aria-labelledby="t d">
+  <title id="t">언더레이, 오버레이, 패브릭</title>
+  <desc id="d">물리 네트워크인 언더레이 위에 터널로 만든 가상 네트워크 오버레이가 놓이고, 이 전체를 패브릭이라 부르는 구조</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .ar { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+    .dash { stroke: #e0a050; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="340" fill="#ffffff"/>
+  <text x="20" y="26" class="head">언더레이와 오버레이</text>
+  <rect x="40" y="44" width="700" height="120" rx="8" class="th"/>
+  <text x="60" y="66" class="head">오버레이 (가상 네트워크)</text>
+  <rect x="95" y="102" width="90" height="36" class="key"/>
+  <text x="140" y="124" text-anchor="middle">호스트 A</text>
+  <rect x="595" y="102" width="90" height="36" class="key"/>
+  <text x="640" y="124" text-anchor="middle">호스트 B</text>
+  <path d="M185 120 L595 120" class="dash"/>
+  <text x="390" y="112" text-anchor="middle">터널 (예: VXLAN)</text>
+  <text x="390" y="140" text-anchor="middle" class="small">원래 프레임을 새 헤더로 감싸서 운반한다</text>
+  <rect x="40" y="184" width="700" height="100" rx="8" class="ok"/>
+  <text x="60" y="206" class="head">언더레이 (물리 네트워크)</text>
+  <rect x="110" y="224" width="90" height="40" class="box"/><text x="155" y="248" text-anchor="middle">엣지 스위치</text>
+  <rect x="345" y="224" width="90" height="40" class="box"/><text x="390" y="248" text-anchor="middle">코어</text>
+  <rect x="580" y="224" width="90" height="40" class="box"/><text x="625" y="248" text-anchor="middle">엣지 스위치</text>
+  <path d="M200 244 L345 244" class="ln"/>
+  <path d="M435 244 L580 244" class="ln"/>
+  <text x="20" y="312" class="small">언더레이는 IP로 장비 사이의 도달성만 책임진다. 오버레이는 그 위에서 사용자와 정책 단위로 논리 네트워크를 나눈다.</text>
+  <text x="20" y="328" class="small">언더레이와 오버레이를 합친 전체를 패브릭이라고 한다. Cisco SD-Access가 이 구조를 쓴다.</text>
+</svg>
