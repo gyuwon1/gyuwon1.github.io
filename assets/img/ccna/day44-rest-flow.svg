@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" role="img" aria-labelledby="t d">
+  <title id="t">REST API 요청과 응답</title>
+  <desc id="d">클라이언트가 HTTP 요청을 서버에 보내고, 서버가 상태 코드와 JSON 본문이 담긴 응답을 돌려주는 흐름</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .mono { font-family: "Consolas", "Menlo", "D2Coding", monospace; font-size: 12.5px; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .req { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .res { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ar { stroke: #52606d; stroke-width: 1.8; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="360" fill="#ffffff"/>
+
+  <rect x="20" y="50" width="150" height="290" class="box"/>
+  <text x="95" y="180" text-anchor="middle" class="head">클라이언트</text>
+  <text x="95" y="202" text-anchor="middle" class="small">스크립트, 앱,</text>
+  <text x="95" y="218" text-anchor="middle" class="small">자동화 도구</text>
+
+  <rect x="610" y="50" width="150" height="290" class="box"/>
+  <text x="685" y="180" text-anchor="middle" class="head">서버</text>
+  <text x="685" y="202" text-anchor="middle" class="small">API를 제공하는</text>
+  <text x="685" y="218" text-anchor="middle" class="small">컨트롤러, 장비</text>
+
+  <text x="390" y="44" text-anchor="middle" class="head">1. 요청 (Request)</text>
+  <path d="M172 62 L608 62" class="ar"/>
+  <rect x="200" y="74" width="380" height="104" class="req"/>
+  <text x="214" y="96" class="mono">GET /api/v1/devices/R1 HTTP/1.1</text>
+  <text x="214" y="116" class="mono">Host: api.example.com</text>
+  <text x="214" y="136" class="mono">Authorization: Bearer &lt;token&gt;</text>
+  <text x="214" y="156" class="mono">Accept: application/json</text>
+  <text x="214" y="171" class="small">메서드 + 경로(URI), 헤더. GET은 본문이 없다</text>
+
+  <text x="390" y="204" text-anchor="middle" class="head">2. 응답 (Response)</text>
+  <path d="M608 216 L172 216" class="ar"/>
+  <rect x="200" y="228" width="380" height="104" class="res"/>
+  <text x="214" y="250" class="mono">HTTP/1.1 200 OK</text>
+  <text x="214" y="270" class="mono">Content-Type: application/json</text>
+  <text x="214" y="290" class="mono">{ "hostname": "R1", "status": "up" }</text>
+  <text x="214" y="318" class="small">상태 코드, 헤더, 본문(JSON). 결과는 상태 코드로 먼저 알린다</text>
+</svg>
