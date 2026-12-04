@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" role="img" aria-labelledby="t d">
+  <title id="t">Ansible의 동작 구조</title>
+  <desc id="d">컨트롤 노드가 인벤토리와 플레이북을 읽고, 장비에 에이전트 없이 SSH로 접속해 작업을 밀어 넣는 흐름</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .mono { font-family: "Consolas", "Menlo", "D2Coding", monospace; font-size: 12.5px; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .a { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .g { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .y { fill: #fff8e1; stroke: #d9b95b; stroke-width: 1.5; }
+    .ar { stroke: #52606d; stroke-width: 1.8; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="360" fill="#ffffff"/>
+
+  <rect x="20" y="40" width="250" height="290" class="box"/>
+  <text x="145" y="64" text-anchor="middle" class="head">컨트롤 노드</text>
+  <text x="145" y="82" text-anchor="middle" class="small">Ansible이 설치된 관리용 호스트</text>
+
+  <rect x="40" y="100" width="210" height="100" class="y"/>
+  <text x="145" y="122" text-anchor="middle" class="head">인벤토리</text>
+  <text x="56" y="146" class="mono">[routers]</text>
+  <text x="56" y="164" class="mono">R1 ansible_host=10.0.0.1</text>
+  <text x="56" y="182" class="mono">R2 ansible_host=10.0.0.2</text>
+
+  <rect x="40" y="216" width="210" height="96" class="a"/>
+  <text x="145" y="238" text-anchor="middle" class="head">플레이북 (YAML)</text>
+  <text x="56" y="262" class="small">어떤 장비에(hosts)</text>
+  <text x="56" y="280" class="small">어떤 작업을(tasks, 모듈)</text>
+  <text x="56" y="298" class="small">어떤 순서로 실행할지 적은 파일</text>
+
+  <path d="M272 120 L488 90" class="ar"/>
+  <path d="M272 260 L488 260" class="ar"/>
+  <path d="M272 190 L488 190" class="ar"/>
+  <text x="380" y="176" text-anchor="middle" class="head">SSH / API</text>
+  <text x="380" y="216" text-anchor="middle" class="small">에이전트 설치 없음</text>
+  <text x="380" y="232" text-anchor="middle" class="small">컨트롤 노드가 밀어 넣는다(push)</text>
+
+  <rect x="490" y="60" width="270" height="60" class="g"/>
+  <text x="625" y="86" text-anchor="middle" class="head">R1</text>
+  <text x="625" y="104" text-anchor="middle" class="small">작업 실행 후 결과 반환</text>
+  <rect x="490" y="160" width="270" height="60" class="g"/>
+  <text x="625" y="186" text-anchor="middle" class="head">R2</text>
+  <text x="625" y="204" text-anchor="middle" class="small">작업 실행 후 결과 반환</text>
+  <rect x="490" y="240" width="270" height="60" class="g"/>
+  <text x="625" y="266" text-anchor="middle" class="head">SW1</text>
+  <text x="625" y="284" text-anchor="middle" class="small">작업 실행 후 결과 반환</text>
+  <text x="625" y="326" text-anchor="middle" class="small">관리 대상 장비 (대상 쪽에 별도 소프트웨어가 필요 없다)</text>
+</svg>

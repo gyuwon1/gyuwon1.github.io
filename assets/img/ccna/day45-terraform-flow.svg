@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" role="img" aria-labelledby="t d">
+  <title id="t">Terraform의 작업 흐름</title>
+  <desc id="d">구성 파일에 원하는 상태를 적고, init, plan, apply 순서로 실행하면 프로바이더가 인프라를 만들고 상태 파일에 기록하는 흐름</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .mono { font-family: "Consolas", "Menlo", "D2Coding", monospace; font-size: 12.5px; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .a { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .g { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .y { fill: #fff8e1; stroke: #d9b95b; stroke-width: 1.5; }
+    .ar { stroke: #52606d; stroke-width: 1.8; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="340" fill="#ffffff"/>
+
+  <rect x="20" y="40" width="170" height="110" class="y"/>
+  <text x="105" y="64" text-anchor="middle" class="head">구성 파일 (.tf)</text>
+  <text x="105" y="88" text-anchor="middle" class="small">HCL로 쓴다</text>
+  <text x="105" y="106" text-anchor="middle" class="small">원하는 최종 상태를</text>
+  <text x="105" y="124" text-anchor="middle" class="small">선언한다</text>
+
+  <rect x="230" y="40" width="150" height="110" class="a"/>
+  <text x="305" y="64" text-anchor="middle" class="head">terraform plan</text>
+  <text x="305" y="88" text-anchor="middle" class="small">현재 상태와 비교해</text>
+  <text x="305" y="106" text-anchor="middle" class="small">무엇이 바뀔지</text>
+  <text x="305" y="124" text-anchor="middle" class="small">미리 보여 준다</text>
+
+  <rect x="420" y="40" width="150" height="110" class="a"/>
+  <text x="495" y="64" text-anchor="middle" class="head">terraform apply</text>
+  <text x="495" y="88" text-anchor="middle" class="small">계획대로 실제로</text>
+  <text x="495" y="106" text-anchor="middle" class="small">만들고 바꾸고</text>
+  <text x="495" y="124" text-anchor="middle" class="small">지운다</text>
+
+  <rect x="610" y="40" width="150" height="110" class="g"/>
+  <text x="685" y="64" text-anchor="middle" class="head">프로바이더</text>
+  <text x="685" y="88" text-anchor="middle" class="small">AWS, Azure, Cisco 등</text>
+  <text x="685" y="106" text-anchor="middle" class="small">각 플랫폼의 API를</text>
+  <text x="685" y="124" text-anchor="middle" class="small">대신 호출한다</text>
+
+  <path d="M192 95 L228 95" class="ar"/>
+  <path d="M382 95 L418 95" class="ar"/>
+  <path d="M572 95 L608 95" class="ar"/>
+
+  <path d="M685 152 L685 200" class="ar"/>
+  <rect x="560" y="202" width="200" height="64" class="g"/>
+  <text x="660" y="228" text-anchor="middle" class="head">실제 인프라</text>
+  <text x="660" y="248" text-anchor="middle" class="small">네트워크, 서버, 클라우드 자원</text>
+
+  <path d="M495 152 L495 234 L422 234" class="ar"/>
+  <rect x="230" y="202" width="190" height="64" class="y"/>
+  <text x="325" y="228" text-anchor="middle" class="head">상태 파일</text>
+  <text x="325" y="248" text-anchor="middle" class="small">terraform.tfstate에 결과를 기록</text>
+
+  <text x="20" y="196" class="head">terraform init</text>
+  <text x="20" y="214" class="small">처음에 프로바이더를</text>
+  <text x="20" y="230" class="small">내려받는다</text>
+  <text x="20" y="300" class="small">plan이 비교하는 대상은 구성 파일(원하는 상태)과 상태 파일(알고 있는 현재 상태)이다</text>
+</svg>
