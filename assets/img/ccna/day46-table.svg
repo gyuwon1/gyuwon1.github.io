@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 308" role="img" aria-labelledby="t d">
+  <title id="t">6부 숫자와 키워드 표</title>
+  <desc id="d">채널, CAPWAP 포트, FlexConnect, HTTP 메서드, 상태 코드, 401과 403, 설정 언어를 짝지은 표</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="780" height="308" fill="#ffffff"/>
+  <rect x="20" y="10" width="740" height="36" class="th"/>
+  <text x="34" y="33" class="head">항목</text>
+  <text x="300" y="33" class="head">기억할 내용</text>
+  <rect x="20" y="46" width="740" height="36" class="box"/>
+  <text x="34" y="69">2.4GHz에서 겹치지 않는 채널</text>
+  <text x="300" y="69">1, 6, 11</text>
+  <rect x="20" y="82" width="740" height="36" class="box"/>
+  <text x="34" y="105">CAPWAP 제어 / 데이터 터널</text>
+  <text x="300" y="105">UDP 5246 / UDP 5247</text>
+  <rect x="20" y="118" width="740" height="36" class="box"/>
+  <text x="34" y="141">FlexConnect 모드</text>
+  <text x="300" y="141">AP가 트래픽을 현지 스위치로 직접 전달</text>
+  <rect x="20" y="154" width="740" height="36" class="box"/>
+  <text x="34" y="177">HTTP 메서드와 CRUD</text>
+  <text x="300" y="177">POST 생성, GET 조회, PUT 또는 PATCH 수정, DELETE 삭제</text>
+  <rect x="20" y="190" width="740" height="36" class="box"/>
+  <text x="34" y="213">상태 코드</text>
+  <text x="300" y="213">2xx 성공, 4xx 요청 쪽 오류, 5xx 서버 쪽 오류</text>
+  <rect x="20" y="226" width="740" height="36" class="box"/>
+  <text x="34" y="249">401 / 403</text>
+  <text x="300" y="249">인증이 안 됨 / 인증은 됐지만 권한이 없음</text>
+  <rect x="20" y="262" width="740" height="36" class="box"/>
+  <text x="34" y="285">설정 언어</text>
+  <text x="300" y="285">Ansible은 YAML, Terraform은 HCL</text>
+</svg>

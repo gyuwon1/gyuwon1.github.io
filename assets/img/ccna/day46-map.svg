@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" role="img" aria-labelledby="t d">
+  <title id="t">6부 학습 흐름</title>
+  <desc id="d">Day 41 무선 기초와 Day 42 무선 아키텍처가 무선 묶음, Day 43 자동화와 SDN, Day 44 REST API와 JSON, Day 45 Ansible과 Terraform이 자동화 묶음으로 이어지는 구성</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .box { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .th { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .key { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#52606d"/></marker></defs>
+  <rect width="840" height="230" fill="#ffffff"/>
+  <text x="168" y="24" text-anchor="middle" class="head">무선</text>
+  <path d="M10 34 L326 34" stroke="#7aa5d2" stroke-width="2" fill="none"/>
+  <text x="588" y="24" text-anchor="middle" class="head">자동화</text>
+  <path d="M346 34 L830 34" stroke="#7fb77e" stroke-width="2" fill="none"/>
+  <rect x="10" y="50" width="148" height="112" class="th"/>
+  <text x="84" y="72" text-anchor="middle" class="small">Day 41</text>
+  <text x="84" y="92" text-anchor="middle" class="head">무선 기초</text>
+  <text x="84" y="116" text-anchor="middle" class="small">AP, WLC, SSID</text>
+  <text x="84" y="133" text-anchor="middle" class="small">BSSID, ESS</text>
+  <text x="84" y="150" text-anchor="middle" class="small">채널 1, 6, 11</text>
+  <path d="M160 106 L176 106" class="ln"/>
+  <rect x="178" y="50" width="148" height="112" class="th"/>
+  <text x="252" y="72" text-anchor="middle" class="small">Day 42</text>
+  <text x="252" y="92" text-anchor="middle" class="head">무선 아키텍처</text>
+  <text x="252" y="116" text-anchor="middle" class="small">Autonomous</text>
+  <text x="252" y="133" text-anchor="middle" class="small">Lightweight, Cloud</text>
+  <text x="252" y="150" text-anchor="middle" class="small">CAPWAP, AP 모드</text>
+  <path d="M328 106 L344 106" class="ln"/>
+  <rect x="346" y="50" width="148" height="112" class="ok"/>
+  <text x="420" y="72" text-anchor="middle" class="small">Day 43</text>
+  <text x="420" y="92" text-anchor="middle" class="head">자동화와 SDN</text>
+  <text x="420" y="116" text-anchor="middle" class="small">세 플레인</text>
+  <text x="420" y="133" text-anchor="middle" class="small">컨트롤러</text>
+  <text x="420" y="150" text-anchor="middle" class="small">Northbound API</text>
+  <path d="M496 106 L512 106" class="ln"/>
+  <rect x="514" y="50" width="148" height="112" class="ok"/>
+  <text x="588" y="72" text-anchor="middle" class="small">Day 44</text>
+  <text x="588" y="92" text-anchor="middle" class="head">REST API, JSON</text>
+  <text x="588" y="116" text-anchor="middle" class="small">HTTP 메서드</text>
+  <text x="588" y="133" text-anchor="middle" class="small">상태 코드</text>
+  <text x="588" y="150" text-anchor="middle" class="small">JSON 구조</text>
+  <path d="M664 106 L680 106" class="ln"/>
+  <rect x="682" y="50" width="148" height="112" class="ok"/>
+  <text x="756" y="72" text-anchor="middle" class="small">Day 45</text>
+  <text x="756" y="92" text-anchor="middle" class="head">Ansible, Terraform</text>
+  <text x="756" y="116" text-anchor="middle" class="small">YAML 플레이북</text>
+  <text x="756" y="133" text-anchor="middle" class="small">HCL, plan, apply</text>
+  <text x="756" y="150" text-anchor="middle" class="small">멱등성</text>
+  <text x="420" y="200" text-anchor="middle">무선 장비를 사람이 하나씩 설정하던 방식에서 컨트롤러와 API, 도구로 올라간다</text>
+</svg>
