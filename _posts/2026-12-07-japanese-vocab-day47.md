@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "일본어 단어 Day 47"
-date: 2026-12-07 07:20:00 +0900
+date: 2026-12-07 07:08:00 +0900
 categories: [japanese]
 ---
 
