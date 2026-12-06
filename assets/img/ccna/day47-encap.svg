@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" role="img" aria-labelledby="t d">
+  <title id="t">계층과 캡슐화 단위</title>
+  <desc id="d">OSI 7계층과 TCP/IP 4계층의 대응, 계층별 PDU 이름인 데이터, 세그먼트, 패킷, 프레임, 비트가 위에서 아래로 이어지는 구성</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .a { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .b { fill: #fff3e0; stroke: #e0a050; stroke-width: 1.5; }
+    .c { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .d { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+  </style>
+  <rect width="840" height="330" fill="#ffffff"/>
+  <text x="130" y="22" text-anchor="middle" class="head">OSI 7계층</text>
+  <text x="380" y="22" text-anchor="middle" class="head">TCP/IP 4계층</text>
+  <text x="640" y="22" text-anchor="middle" class="head">PDU와 주소</text>
+  <rect x="20" y="34" width="220" height="30" class="a"/><text x="130" y="54" text-anchor="middle">7 응용</text>
+  <rect x="20" y="66" width="220" height="30" class="a"/><text x="130" y="86" text-anchor="middle">6 표현</text>
+  <rect x="20" y="98" width="220" height="30" class="a"/><text x="130" y="118" text-anchor="middle">5 세션</text>
+  <rect x="20" y="130" width="220" height="30" class="b"/><text x="130" y="150" text-anchor="middle">4 전송</text>
+  <rect x="20" y="162" width="220" height="30" class="c"/><text x="130" y="182" text-anchor="middle">3 네트워크</text>
+  <rect x="20" y="194" width="220" height="30" class="d"/><text x="130" y="214" text-anchor="middle">2 데이터 링크</text>
+  <rect x="20" y="226" width="220" height="30" class="d"/><text x="130" y="246" text-anchor="middle">1 물리</text>
+  <rect x="270" y="34" width="220" height="92" class="a"/><text x="380" y="76" text-anchor="middle">응용</text><text x="380" y="94" text-anchor="middle" class="small">HTTP, DNS, SSH</text>
+  <rect x="270" y="130" width="220" height="30" class="b"/><text x="380" y="150" text-anchor="middle">전송 (TCP, UDP)</text>
+  <rect x="270" y="162" width="220" height="30" class="c"/><text x="380" y="182" text-anchor="middle">인터넷 (IP)</text>
+  <rect x="270" y="194" width="220" height="62" class="d"/><text x="380" y="222" text-anchor="middle">네트워크 접근</text><text x="380" y="240" text-anchor="middle" class="small">이더넷, Wi-Fi</text>
+  <rect x="520" y="34" width="300" height="92" class="a"/><text x="670" y="76" text-anchor="middle">데이터</text><text x="670" y="94" text-anchor="middle" class="small">주소 없음, 포트도 아직 없음</text>
+  <rect x="520" y="130" width="300" height="30" class="b"/><text x="670" y="150" text-anchor="middle">세그먼트 : 포트 번호</text>
+  <rect x="520" y="162" width="300" height="30" class="c"/><text x="670" y="182" text-anchor="middle">패킷 : IP 주소</text>
+  <rect x="520" y="194" width="300" height="30" class="d"/><text x="670" y="214" text-anchor="middle">프레임 : MAC 주소</text>
+  <rect x="520" y="226" width="300" height="30" class="d"/><text x="670" y="246" text-anchor="middle">비트 : 신호</text>
+  <text x="420" y="290" text-anchor="middle" class="small">보내는 쪽은 위에서 아래로 헤더를 덧붙이고(캡슐화), 받는 쪽은 아래에서 위로 헤더를 벗긴다(역캡슐화)</text>
+  <text x="420" y="310" text-anchor="middle" class="small">스위치는 2계층(MAC), 라우터는 3계층(IP)을 보고 전달한다</text>
+</svg>

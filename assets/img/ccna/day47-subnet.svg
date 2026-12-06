@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" role="img" aria-labelledby="t d">
+  <title id="t">192.168.10.77/26 서브넷 계산</title>
+  <desc id="d">마지막 옥텟 0에서 255를 64 단위 네 블록으로 나누고, 77이 속한 64에서 127 블록의 네트워크 주소, 호스트 범위, 브로드캐스트 주소를 표시한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .blk { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+    .hit { fill: #fff3e0; stroke: #e0a050; stroke-width: 2; }
+    .host { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .net { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+  </style>
+  <rect width="840" height="290" fill="#ffffff"/>
+  <text x="420" y="24" text-anchor="middle" class="head">192.168.10.77/26 : 마지막 옥텟 0~255를 64씩 나눈다</text>
+  <rect x="20" y="40" width="195" height="56" class="blk"/><text x="117" y="64" text-anchor="middle">0 ~ 63</text><text x="117" y="82" text-anchor="middle" class="small">첫 번째 블록</text>
+  <rect x="225" y="40" width="195" height="56" class="hit"/><text x="322" y="64" text-anchor="middle">64 ~ 127</text><text x="322" y="82" text-anchor="middle" class="small">77이 속한 블록</text>
+  <rect x="430" y="40" width="195" height="56" class="blk"/><text x="527" y="64" text-anchor="middle">128 ~ 191</text><text x="527" y="82" text-anchor="middle" class="small">세 번째 블록</text>
+  <rect x="635" y="40" width="185" height="56" class="blk"/><text x="727" y="64" text-anchor="middle">192 ~ 255</text><text x="727" y="82" text-anchor="middle" class="small">네 번째 블록</text>
+  <path d="M322 98 L322 128" stroke="#e0a050" stroke-width="2" fill="none"/>
+  <text x="322" y="120" text-anchor="start" class="small">  블록 크기 = 256 - 192 = 64</text>
+  <rect x="225" y="136" width="60" height="50" class="net"/><text x="255" y="158" text-anchor="middle">.64</text><text x="255" y="176" text-anchor="middle" class="small">네트워크</text>
+  <rect x="285" y="136" width="270" height="50" class="host"/><text x="420" y="158" text-anchor="middle">.65 ~ .126</text><text x="420" y="176" text-anchor="middle" class="small">호스트 62대 (.77 포함)</text>
+  <rect x="555" y="136" width="70" height="50" class="net"/><text x="590" y="158" text-anchor="middle">.127</text><text x="590" y="176" text-anchor="middle" class="small">브로드캐스트</text>
+  <text x="20" y="218" class="small">마스크 255.255.255.192 = 11111111.11111111.11111111.11000000 (호스트 비트 6개)</text>
+  <text x="20" y="238" class="small">호스트 수 = 2의 6제곱 - 2 = 62</text>
+  <text x="20" y="258" class="small">77 / 64 = 1 나머지 13 이므로 네트워크는 1 x 64 = 64</text>
+  <text x="20" y="278" class="small">다음 네트워크는 128이고, 브로드캐스트는 다음 네트워크 바로 앞 수 = 127</text>
+</svg>
