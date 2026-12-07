@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" role="img" aria-labelledby="t d">
+  <title id="t">EtherChannel 구성</title>
+  <desc id="d">두 스위치 사이의 물리 링크 세 개가 Port-channel 1이라는 논리 링크 하나로 묶이는 구성과, LACP와 PAgP, 고정 설정에서 채널이 만들어지는 모드 조합을 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .sw { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .bundle { fill: #fff3e0; stroke: #e0a050; stroke-width: 2; }
+  </style>
+  <rect width="840" height="330" fill="#ffffff"/>
+  <text x="420" y="24" text-anchor="middle" class="head">물리 링크 3개를 논리 링크 1개로 묶는다</text>
+
+  <rect x="215" y="98" width="410" height="92" rx="14" class="bundle"/>
+  <text x="420" y="88" text-anchor="middle">Port-channel 1</text>
+  <path d="M180 115 L660 115 M180 145 L660 145 M180 175 L660 175" stroke="#78909c" stroke-width="3" fill="none"/>
+
+  <rect x="60" y="85" width="120" height="105" rx="6" class="sw"/>
+  <text x="100" y="142" text-anchor="middle" class="head">SW1</text>
+  <text x="174" y="119" text-anchor="end" class="small">Gi0/1</text>
+  <text x="174" y="149" text-anchor="end" class="small">Gi0/2</text>
+  <text x="174" y="179" text-anchor="end" class="small">Gi0/3</text>
+  <rect x="660" y="85" width="120" height="105" rx="6" class="sw"/>
+  <text x="740" y="142" text-anchor="middle" class="head">SW2</text>
+  <text x="666" y="119" class="small">Gi0/1</text>
+  <text x="666" y="149" class="small">Gi0/2</text>
+  <text x="666" y="179" class="small">Gi0/3</text>
+
+  <text x="20" y="224" class="small">STP는 Port-channel 1을 링크 하나로 본다. 묶인 링크가 STP로 차단되지 않고 대역폭이 합쳐진다.</text>
+  <text x="20" y="242" class="small">프레임은 MAC 또는 IP 주소의 해시로 링크를 정하고, 프레임 하나는 링크 하나로만 나간다.</text>
+
+  <text x="20" y="272" class="small">LACP (표준): active + active, active + passive 에서 채널이 만들어진다.</text>
+  <text x="20" y="290" class="small">PAgP (Cisco): desirable + desirable, desirable + auto 에서 채널이 만들어진다.</text>
+  <text x="20" y="308" class="small">고정 설정: on + on 에서만 만들어진다. passive + passive 와 auto + auto 는 만들어지지 않는다.</text>
+</svg>

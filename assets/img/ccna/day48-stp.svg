@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" role="img" aria-labelledby="t d">
+  <title id="t">STP 포트 역할 예시</title>
+  <desc id="d">스위치 세 대가 삼각형으로 연결된 구성에서 SW1이 루트 브리지가 되어 포트가 모두 지정 포트가 되고, SW2와 SW3의 SW1 쪽 포트는 루트 포트가 되며, SW2와 SW3 사이 링크에서 SW3 쪽 포트가 차단되어 루프가 끊기는 것을 보여 주는 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .sw { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .root { fill: #fff3e0; stroke: #e0a050; stroke-width: 2; }
+    .dp { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .rp { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .blk { fill: #ffebee; stroke: #d97b86; stroke-width: 1.5; }
+  </style>
+  <rect width="840" height="380" fill="#ffffff"/>
+  <text x="420" y="24" text-anchor="middle" class="head">삼각형 구성에서 STP가 루프를 끊는 방식 (모든 링크 비용 4)</text>
+
+  <path d="M390 109 L180 225" stroke="#7fb77e" stroke-width="3" fill="none"/>
+  <path d="M450 109 L660 225" stroke="#7fb77e" stroke-width="3" fill="none"/>
+  <path d="M220 257 L420 257" stroke="#7fb77e" stroke-width="3" fill="none"/>
+  <path d="M420 257 L620 257" stroke="#d97b86" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+
+  <rect x="350" y="45" width="140" height="64" rx="6" class="root"/>
+  <text x="420" y="66" text-anchor="middle" class="head">SW1</text>
+  <text x="420" y="83" text-anchor="middle" class="small">루트 브리지</text>
+  <text x="420" y="100" text-anchor="middle" class="small">우선순위 4096</text>
+  <rect x="60" y="225" width="160" height="64" rx="6" class="sw"/>
+  <text x="140" y="246" text-anchor="middle" class="head">SW2</text>
+  <text x="140" y="263" text-anchor="middle" class="small">우선순위 32768</text>
+  <text x="140" y="280" text-anchor="middle" class="small">MAC 주소 낮음</text>
+  <rect x="620" y="225" width="160" height="64" rx="6" class="sw"/>
+  <text x="700" y="246" text-anchor="middle" class="head">SW3</text>
+  <text x="700" y="263" text-anchor="middle" class="small">우선순위 32768</text>
+  <text x="700" y="280" text-anchor="middle" class="small">MAC 주소 높음</text>
+
+  <rect x="341" y="117" width="34" height="18" rx="9" class="dp"/><text x="358" y="130" text-anchor="middle" class="small">DP</text>
+  <rect x="194" y="199" width="34" height="18" rx="9" class="rp"/><text x="211" y="212" text-anchor="middle" class="small">RP</text>
+  <rect x="465" y="117" width="34" height="18" rx="9" class="dp"/><text x="482" y="130" text-anchor="middle" class="small">DP</text>
+  <rect x="611" y="199" width="34" height="18" rx="9" class="rp"/><text x="628" y="212" text-anchor="middle" class="small">RP</text>
+  <rect x="251" y="248" width="34" height="18" rx="9" class="dp"/><text x="268" y="261" text-anchor="middle" class="small">DP</text>
+  <rect x="540" y="248" width="60" height="18" rx="9" class="blk"/><text x="570" y="261" text-anchor="middle" class="small">차단</text>
+
+  <text x="270" y="150" text-anchor="end" class="small">비용 4</text>
+  <text x="575" y="150" text-anchor="start" class="small">비용 4</text>
+  <text x="420" y="246" text-anchor="middle" class="small">비용 4</text>
+
+  <text x="20" y="324" class="small">RP 루트 포트: 비루트 스위치에서 루트까지 누적 비용이 가장 낮은 포트. 스위치마다 하나이다.</text>
+  <text x="20" y="342" class="small">DP 지정 포트: 각 세그먼트에서 루트까지 비용이 가장 낮은 쪽. 루트 브리지의 포트는 모두 DP이다.</text>
+  <text x="20" y="360" class="small">비용이 같으면 Bridge ID가 낮은 스위치가 DP를 얻고, 진 쪽 포트가 차단된다 (Rapid PVST+에서는 대체 포트).</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" role="img" aria-labelledby="t d">
+  <title id="t">VLAN과 트렁크, 802.1Q 태그</title>
+  <desc id="d">두 스위치가 트렁크 한 가닥으로 연결되어 VLAN 10과 VLAN 20의 프레임을 함께 나르고, 트렁크 위 프레임에는 TPID, PCP, DEI, VLAN ID로 이루어진 4바이트 802.1Q 태그가 들어간다는 것을 보여 주는 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .sw { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .v10 { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .v20 { fill: #e8f5e9; stroke: #7fb77e; stroke-width: 1.5; }
+    .tag { fill: #fff3e0; stroke: #e0a050; stroke-width: 2; }
+    .fld { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 1.5; }
+  </style>
+  <rect width="840" height="350" fill="#ffffff"/>
+  <text x="420" y="24" text-anchor="middle" class="head">VLAN 10, 20이 트렁크 한 가닥으로 이어진다</text>
+
+  <rect x="40" y="45" width="110" height="40" rx="4" class="v10"/>
+  <text x="95" y="62" text-anchor="middle">PC-A</text><text x="95" y="77" text-anchor="middle" class="small">VLAN 10</text>
+  <rect x="40" y="135" width="110" height="40" rx="4" class="v20"/>
+  <text x="95" y="152" text-anchor="middle">PC-B</text><text x="95" y="167" text-anchor="middle" class="small">VLAN 20</text>
+  <rect x="690" y="45" width="110" height="40" rx="4" class="v10"/>
+  <text x="745" y="62" text-anchor="middle">PC-C</text><text x="745" y="77" text-anchor="middle" class="small">VLAN 10</text>
+  <rect x="690" y="135" width="110" height="40" rx="4" class="v20"/>
+  <text x="745" y="152" text-anchor="middle">PC-D</text><text x="745" y="167" text-anchor="middle" class="small">VLAN 20</text>
+
+  <rect x="250" y="70" width="110" height="80" rx="6" class="sw"/>
+  <text x="305" y="106" text-anchor="middle" class="head">SW1</text><text x="305" y="126" text-anchor="middle" class="small">스위치</text>
+  <rect x="480" y="70" width="110" height="80" rx="6" class="sw"/>
+  <text x="535" y="106" text-anchor="middle" class="head">SW2</text><text x="535" y="126" text-anchor="middle" class="small">스위치</text>
+
+  <path d="M150 65 L250 90" stroke="#7aa5d2" stroke-width="2" fill="none"/>
+  <path d="M150 155 L250 130" stroke="#7fb77e" stroke-width="2" fill="none"/>
+  <path d="M590 90 L690 65" stroke="#7aa5d2" stroke-width="2" fill="none"/>
+  <path d="M590 130 L690 155" stroke="#7fb77e" stroke-width="2" fill="none"/>
+  <text x="200" y="64" text-anchor="middle" class="small">access</text>
+  <text x="200" y="168" text-anchor="middle" class="small">access</text>
+  <text x="640" y="64" text-anchor="middle" class="small">access</text>
+  <text x="640" y="168" text-anchor="middle" class="small">access</text>
+
+  <path d="M360 110 L480 110" stroke="#e0a050" stroke-width="5" fill="none"/>
+  <text x="420" y="98" text-anchor="middle">트렁크</text>
+  <text x="420" y="132" text-anchor="middle" class="small">VLAN 10, 20 통과</text>
+
+  <text x="30" y="198" class="head">트렁크 위의 프레임</text>
+  <rect x="30" y="206" width="110" height="40" class="fld"/><text x="85" y="231" text-anchor="middle">목적지 MAC</text>
+  <rect x="140" y="206" width="110" height="40" class="fld"/><text x="195" y="231" text-anchor="middle">출발지 MAC</text>
+  <rect x="250" y="206" width="200" height="40" class="tag"/><text x="350" y="231" text-anchor="middle">802.1Q 태그 (4바이트)</text>
+  <rect x="450" y="206" width="90" height="40" class="fld"/><text x="495" y="231" text-anchor="middle">타입</text>
+  <rect x="540" y="206" width="160" height="40" class="fld"/><text x="620" y="231" text-anchor="middle">데이터</text>
+  <rect x="700" y="206" width="100" height="40" class="fld"/><text x="750" y="231" text-anchor="middle">FCS</text>
+
+  <path d="M250 246 L250 266 M450 246 L450 266" stroke="#e0a050" stroke-width="1.5" fill="none"/>
+  <rect x="250" y="266" width="70" height="34" class="tag"/><text x="285" y="287" text-anchor="middle" class="small">TPID</text>
+  <rect x="320" y="266" width="40" height="34" class="tag"/><text x="340" y="287" text-anchor="middle" class="small">PCP</text>
+  <rect x="360" y="266" width="35" height="34" class="tag"/><text x="377" y="287" text-anchor="middle" class="small">DEI</text>
+  <rect x="395" y="266" width="55" height="34" class="tag"/><text x="422" y="287" text-anchor="middle" class="small">VID</text>
+  <text x="470" y="279" class="small">TPID 0x8100 (16비트), PCP 우선순위 (3비트)</text>
+  <text x="470" y="296" class="small">DEI (1비트), VLAN ID (12비트, 1 ~ 4094 사용)</text>
+
+  <text x="30" y="326" class="small">네이티브 VLAN의 프레임은 태그 없이 전달된다. 트렁크 양 끝의 네이티브 VLAN 번호가 같아야 한다.</text>
+  <text x="30" y="343" class="small">허용 VLAN을 제한하지 않으면 트렁크는 모든 VLAN을 통과시킨다.</text>
+</svg>
