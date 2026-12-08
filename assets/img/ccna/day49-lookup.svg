@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" role="img" aria-labelledby="t d">
+  <title id="t">라우팅 테이블 읽기와 목적지별 선택</title>
+  <desc id="d">show ip route 출력의 코드 C, L, S, O, S* 의 뜻과 [AD/메트릭] 읽는 법, 그리고 목적지 10.1.1.5, 10.2.7.9, 8.8.8.8 이 각각 어느 경로에 일치하는지 보여 주는 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .tbl { fill: #fff8e1; stroke: #d9a441; stroke-width: 1.5; }
+    .res { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .hit { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 1.5; }
+  </style>
+  <rect width="840" height="330" fill="#ffffff"/>
+  <text x="20" y="26" class="head">show ip route 읽기</text>
+  <rect x="20" y="40" width="480" height="190" rx="8" class="tbl"/>
+  <text x="35" y="64" class="small">코드  경로            [AD/메트릭]  다음 홉 또는 출구</text>
+  <text x="35" y="92" class="mono">C  192.168.1.0/24  is directly connected, Gi0/0</text>
+  <text x="35" y="116" class="mono">L  192.168.1.1/32  is directly connected, Gi0/0</text>
+  <text x="35" y="140" class="mono">S  10.2.0.0/16 [1/0] via 192.168.1.2</text>
+  <text x="35" y="164" class="mono">O  10.1.1.0/24 [110/2] via 192.168.1.3, Gi0/0</text>
+  <text x="35" y="188" class="mono">S* 0.0.0.0/0 [1/0] via 192.168.1.2</text>
+  <text x="35" y="214" class="small">C 직접 연결, L 내 인터페이스 주소(/32), S 정적, O OSPF, S* 디폴트 경로 후보</text>
+
+  <text x="530" y="26" class="head">목적지별로 고르는 경로</text>
+  <rect x="520" y="40" width="300" height="56" rx="8" class="hit"/>
+  <text x="535" y="62" class="head">10.1.1.5</text>
+  <text x="535" y="82" class="small">/24가 가장 길게 일치한다. OSPF 경로를 쓴다</text>
+  <rect x="520" y="108" width="300" height="56" rx="8" class="hit"/>
+  <text x="535" y="130" class="head">10.2.7.9</text>
+  <text x="535" y="150" class="small">/16에만 일치한다. 정적 경로를 쓴다</text>
+  <rect x="520" y="176" width="300" height="56" rx="8" class="res"/>
+  <text x="535" y="198" class="head">8.8.8.8</text>
+  <text x="535" y="218" class="small">일치하는 경로가 없어 0.0.0.0/0을 쓴다</text>
+
+  <text x="20" y="262" class="small">선택 순서는 가장 긴 프리픽스, 낮은 AD, 낮은 메트릭이다. 일치하는 경로가 하나도 없고 디폴트 경로도 없으면 패킷은 버려진다.</text>
+  <text x="20" y="282" class="small">AD는 연결 0, 정적 1, OSPF 110, RIP 120이다. 정적 경로의 AD를 110보다 크게 주면 OSPF 경로가 사라질 때만 쓰이는 백업이 된다.</text>
+  <text x="20" y="302" class="small">OSPF 비용은 기준 대역폭 100Mbps를 인터페이스 대역폭으로 나눈 값이고 최소 1이다. 구간마다 더해 경로 비용을 구한다.</text>
+</svg>

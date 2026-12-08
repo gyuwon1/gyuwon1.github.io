@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" role="img" aria-labelledby="t d">
+  <title id="t">OSPF 이웃 상태와 DR 선출</title>
+  <desc id="d">OSPF 이웃이 Down에서 Full까지 거치는 일곱 단계와, 이더넷 세그먼트에서 우선순위 100인 R3이 DR, 우선순위 1이고 라우터 ID가 높은 R2가 BDR이 되는 선출 결과를 보여 주는 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .st { fill: #e3f2fd; stroke: #7aa5d2; stroke-width: 1.5; }
+    .full { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 1.5; }
+    .r { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .dr { fill: #fff3e0; stroke: #e0a050; stroke-width: 2; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="840" height="410" fill="#ffffff"/>
+  <text x="20" y="26" class="head">이웃 상태 (Down에서 Full까지)</text>
+  <rect x="22" y="40" width="100" height="32" rx="6" class="st"/><text x="72" y="61" text-anchor="middle">1 Down</text>
+  <rect x="138" y="40" width="100" height="32" rx="6" class="st"/><text x="188" y="61" text-anchor="middle">2 Init</text>
+  <rect x="254" y="40" width="100" height="32" rx="6" class="st"/><text x="304" y="61" text-anchor="middle">3 2-Way</text>
+  <rect x="370" y="40" width="100" height="32" rx="6" class="st"/><text x="420" y="61" text-anchor="middle">4 ExStart</text>
+  <rect x="486" y="40" width="100" height="32" rx="6" class="st"/><text x="536" y="61" text-anchor="middle">5 Exchange</text>
+  <rect x="602" y="40" width="100" height="32" rx="6" class="st"/><text x="652" y="61" text-anchor="middle">6 Loading</text>
+  <rect x="718" y="40" width="100" height="32" rx="6" class="full"/><text x="768" y="61" text-anchor="middle">7 Full</text>
+  <path d="M122 56 H138 M238 56 H254 M354 56 H370 M470 56 H486 M586 56 H602 M702 56 H718" class="link"/>
+  <text x="22" y="98" class="small">Down: 이웃에게서 Hello를 받지 못했다.   Init: Hello를 받았지만 그 안에 내 라우터 ID가 없다.</text>
+  <text x="22" y="116" class="small">2-Way: 서로의 Hello에 상대 ID가 있다. DR과 BDR은 여기서 정해지고, DROther끼리는 이 상태에 머문다.</text>
+  <text x="22" y="134" class="small">ExStart: 마스터와 슬레이브를 정한다.   Exchange: DBD로 LSDB의 목록을 주고받는다.</text>
+  <text x="22" y="152" class="small">Loading: 모자란 LSA를 LSR로 요청하고 LSU로 받는다.   Full: LSDB가 같아져 인접 관계가 완성된다.</text>
+
+  <text x="20" y="188" class="head">이더넷 세그먼트의 DR 선출 (우선순위가 높은 쪽, 같으면 라우터 ID가 높은 쪽)</text>
+  <rect x="19" y="204" width="190" height="56" rx="8" class="r"/>
+  <text x="114" y="226" text-anchor="middle" class="head">R1 DROther</text>
+  <text x="114" y="246" text-anchor="middle" class="small">우선순위 1, RID 1.1.1.1</text>
+  <rect x="223" y="204" width="190" height="56" rx="8" class="dr"/>
+  <text x="318" y="226" text-anchor="middle" class="head">R2 BDR</text>
+  <text x="318" y="246" text-anchor="middle" class="small">우선순위 1, RID 2.2.2.2</text>
+  <rect x="427" y="204" width="190" height="56" rx="8" class="dr"/>
+  <text x="522" y="226" text-anchor="middle" class="head">R3 DR</text>
+  <text x="522" y="246" text-anchor="middle" class="small">우선순위 100, RID 0.0.0.3</text>
+  <rect x="631" y="204" width="190" height="56" rx="8" class="r"/>
+  <text x="726" y="226" text-anchor="middle" class="head">R4 DROther</text>
+  <text x="726" y="246" text-anchor="middle" class="small">우선순위 0, 후보가 아니다</text>
+  <path d="M114 260 V300 M318 260 V300 M522 260 V300 M726 260 V300" class="link"/>
+  <rect x="19" y="300" width="802" height="24" rx="6" class="st"/>
+  <text x="420" y="317" text-anchor="middle" class="small">스위치 (멀티액세스 세그먼트)</text>
+  <text x="20" y="352" class="small">DROther는 DR과 BDR에만 LSA를 보내고(224.0.0.6), DR이 나머지에게 퍼뜨린다(224.0.0.5). 인접 관계 수가 줄어든다.</text>
+  <text x="20" y="372" class="small">선출은 먼저 켜진 쪽이 유리하다. 이미 DR이 있으면 나중에 우선순위를 올려도 DR이 바뀌지 않는다(비선점).</text>
+  <text x="20" y="392" class="small">Hello와 Dead 시간, 영역 번호, 서브넷, 인증이 다르면 이웃이 되지 못한다. 라우터 ID는 서로 달라야 한다.</text>
+</svg>
