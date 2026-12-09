@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" role="img" aria-labelledby="t d">
+  <title id="t">폴리싱과 셰이핑 비교</title>
+  <desc id="d">같은 순간 폭주 트래픽이 들어올 때 폴리싱은 한도를 넘는 부분을 잘라 버리고, 셰이핑은 넘는 부분을 버퍼에 담아 한도 속도로 더 오래 내보낸다는 것을 시간과 속도 그래프로 비교한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .dev { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .act { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 1.5; }
+    .stb { fill: #fff8e1; stroke: #d9a441; stroke-width: 1.5; }
+    .blu { fill: #e8f1fb; stroke: #7aa5d2; stroke-width: 1.5; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <style>
+    .in { fill: none; stroke: #d9822b; stroke-width: 2; stroke-dasharray: 5 3; }
+    .out { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 2; }
+    .axis { stroke: #7b8794; stroke-width: 1.5; fill: none; }
+    .lim { stroke: #c0392b; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+  </style>
+  <rect width="880" height="290" fill="#ffffff"/>
+  <text x="20" y="28" class="head">폴리싱 (Policing)</text>
+  <path d="M40 50 V200 H400" class="axis"/>
+  <path d="M40 130 H400" class="lim"/>
+  <text x="404" y="134" class="small">한도</text>
+  <path d="M110 200 V70 H190 V200" class="in"/>
+  <path d="M110 200 V130 H190 V200 Z" class="out"/>
+  <text x="40" y="218" class="small">시간</text>
+  <text x="30" y="46" class="small" text-anchor="end">속도</text>
+  <text x="150" y="62" text-anchor="middle" class="small">입력 (점선)</text>
+  <text x="230" y="170" class="small">출력은 한도에서 잘린다</text>
+  <text x="20" y="244" class="small">초과분은 버리거나 표시를 낮춘다. 지연은 늘지 않지만 손실이 생긴다.</text>
+  <text x="460" y="28" class="head">셰이핑 (Shaping)</text>
+  <path d="M480 50 V200 H840" class="axis"/>
+  <path d="M480 130 H840" class="lim"/>
+  <text x="844" y="134" class="small">한도</text>
+  <path d="M550 200 V70 H630 V200" class="in"/>
+  <path d="M550 200 V130 H698 V200 Z" class="out"/>
+  <text x="480" y="218" class="small">시간</text>
+  <text x="470" y="46" class="small" text-anchor="end">속도</text>
+  <text x="590" y="62" text-anchor="middle" class="small">입력 (점선)</text>
+  <text x="710" y="170" class="small">출력은 더 오래 나간다</text>
+  <text x="460" y="244" class="small">초과분은 버퍼에 담아 늦게 보낸다. 손실은 줄지만 지연이 늘고 버퍼가 필요하다.</text>
+  <text x="20" y="272" class="small">두 그래프에서 출력 면적(보낸 양)은 셰이핑이 입력과 같고, 폴리싱은 입력보다 작다.</text>
+</svg>

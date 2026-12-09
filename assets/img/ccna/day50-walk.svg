@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" role="img" aria-labelledby="t d">
+  <title id="t">호스트 한 대가 밖으로 통신하기까지</title>
+  <desc id="d">PC가 DHCP로 주소를 받고, DNS로 이름을 IP로 바꾸고, NAT로 공인 주소로 변환되어 나가며, 혼잡하면 QoS가 우선순위를 정하고, Syslog와 NTP와 SNMP가 상태와 시각을 관리하는 다섯 단계 흐름도</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .dev { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .act { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 1.5; }
+    .stb { fill: #fff8e1; stroke: #d9a441; stroke-width: 1.5; }
+    .blu { fill: #e8f1fb; stroke: #7aa5d2; stroke-width: 1.5; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="900" height="270" fill="#ffffff"/>
+  <text x="20" y="28" class="head">4부 서비스가 이어지는 순서</text>
+  <rect x="20" y="48" width="150" height="130" rx="8" class="blu"/>
+  <text x="95" y="72" text-anchor="middle" class="head">1 DHCP</text>
+  <text x="95" y="96" text-anchor="middle" class="small">Discover, Offer,</text>
+  <text x="95" y="112" text-anchor="middle" class="small">Request, Ack</text>
+  <text x="95" y="136" text-anchor="middle" class="small">192.168.1.10/24</text>
+  <text x="95" y="152" text-anchor="middle" class="small">게이트웨이 .1</text>
+  <rect x="195" y="48" width="150" height="130" rx="8" class="blu"/>
+  <text x="270" y="72" text-anchor="middle" class="head">2 DNS</text>
+  <text x="270" y="96" text-anchor="middle" class="small">www.example.com</text>
+  <text x="270" y="112" text-anchor="middle" class="small">을 물어본다</text>
+  <text x="270" y="136" text-anchor="middle" class="small">A 레코드 응답</text>
+  <text x="270" y="152" text-anchor="middle" class="small">198.51.100.20</text>
+  <rect x="370" y="48" width="150" height="130" rx="8" class="act"/>
+  <text x="445" y="72" text-anchor="middle" class="head">3 NAT/PAT</text>
+  <text x="445" y="96" text-anchor="middle" class="small">출발지 주소를</text>
+  <text x="445" y="112" text-anchor="middle" class="small">공인 주소로 변환</text>
+  <text x="445" y="136" text-anchor="middle" class="small">192.168.1.10:50000</text>
+  <text x="445" y="152" text-anchor="middle" class="small">203.0.113.5:50000</text>
+  <rect x="545" y="48" width="150" height="130" rx="8" class="stb"/>
+  <text x="620" y="72" text-anchor="middle" class="head">4 QoS</text>
+  <text x="620" y="96" text-anchor="middle" class="small">혼잡할 때만 작동</text>
+  <text x="620" y="120" text-anchor="middle" class="small">DSCP 표시로 분류</text>
+  <text x="620" y="136" text-anchor="middle" class="small">음성은 EF(46)</text>
+  <text x="620" y="152" text-anchor="middle" class="small">우선 큐로 먼저 전송</text>
+  <rect x="720" y="48" width="160" height="130" rx="8" class="dev"/>
+  <text x="800" y="72" text-anchor="middle" class="head">5 감시</text>
+  <text x="800" y="96" text-anchor="middle" class="small">NTP: 시각 일치 (UDP 123)</text>
+  <text x="800" y="116" text-anchor="middle" class="small">Syslog: 로그 (UDP 514)</text>
+  <text x="800" y="136" text-anchor="middle" class="small">SNMP: 질의 161, 트랩 162</text>
+  <text x="800" y="156" text-anchor="middle" class="small">장애 원인을 시간순 추적</text>
+  <path d="M170 113 H195 M345 113 H370 M520 113 H545 M695 113 H720" class="link"/>
+  <text x="20" y="210" class="small">DHCP로 주소와 DNS 서버 주소를 받아야 이름을 물을 수 있고, 사설 주소로는 인터넷에 나갈 수 없어 NAT가 필요하다.</text>
+  <text x="20" y="230" class="small">QoS는 회선이 비어 있으면 차이가 없고, 로그의 시각이 장비마다 다르면 NTP부터 확인한다.</text>
+  <text x="20" y="250" class="small">203.0.113.0/24와 198.51.100.0/24는 문서 예시용 주소 범위이다.</text>
+</svg>

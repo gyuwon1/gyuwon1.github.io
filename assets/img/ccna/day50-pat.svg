@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" role="img" aria-labelledby="t d">
+  <title id="t">PAT 변환 표 읽기</title>
+  <desc id="d">내부 호스트 두 대가 같은 출발지 포트 50000을 쓰지만 라우터가 공인 주소 203.0.113.5의 포트 50000과 50001로 구분해 변환하고, 서버로 가는 변환 표와 반환 경로를 보여주는 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .dev { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .act { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 1.5; }
+    .stb { fill: #fff8e1; stroke: #d9a441; stroke-width: 1.5; }
+    .blu { fill: #e8f1fb; stroke: #7aa5d2; stroke-width: 1.5; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="860" height="290" fill="#ffffff"/>
+  <text x="20" y="28" class="head">같은 포트를 써도 변환 후 포트가 다르면 구분된다</text>
+  <rect x="20" y="70" width="150" height="56" rx="8" class="dev"/>
+  <text x="95" y="93" text-anchor="middle" class="head">PC1</text>
+  <text x="95" y="112" text-anchor="middle" class="small">192.168.1.10:50000</text>
+  <rect x="20" y="160" width="150" height="56" rx="8" class="dev"/>
+  <text x="95" y="183" text-anchor="middle" class="head">PC2</text>
+  <text x="95" y="202" text-anchor="middle" class="small">192.168.1.11:50000</text>
+  <rect x="710" y="115" width="130" height="56" rx="8" class="dev"/>
+  <text x="775" y="138" text-anchor="middle" class="head">서버</text>
+  <text x="775" y="157" text-anchor="middle" class="small">198.51.100.20:443</text>
+  <rect x="200" y="56" width="480" height="30" class="blu"/>
+  <text x="208" y="76" class="head">내부 로컬</text>
+  <text x="368" y="76" class="head">내부 글로벌</text>
+  <text x="528" y="76" class="head">외부 글로벌</text>
+  <rect x="200" y="86" width="480" height="34" class="dev"/>
+  <text x="208" y="108">192.168.1.10:50000</text>
+  <text x="368" y="108">203.0.113.5:50000</text>
+  <text x="528" y="108">198.51.100.20:443</text>
+  <rect x="200" y="120" width="480" height="34" class="act"/>
+  <text x="208" y="142">192.168.1.11:50000</text>
+  <text x="368" y="142">203.0.113.5:50001</text>
+  <text x="528" y="142">198.51.100.20:443</text>
+  <path d="M170 98 H200 M170 188 L200 146" class="link"/>
+  <path d="M680 138 H710" class="link"/>
+  <text x="200" y="182" class="small">show ip nat translations의 한 줄은 내부 로컬, 내부 글로벌, 외부 글로벌 주소를 짝지은 것이다.</text>
+  <text x="200" y="202" class="small">서버의 응답은 203.0.113.5:50001로 오고, 표에서 192.168.1.11:50000을 찾아 PC2로 되돌린다.</text>
+  <text x="200" y="222" class="small">내부 글로벌 주소가 하나여도 포트 번호가 달라 호스트를 구분하는 것이 PAT(overload)이다.</text>
+  <text x="20" y="262" class="small">안쪽 인터페이스에는 ip nat inside, 바깥쪽에는 ip nat outside를 주고 변환 대상은 ACL로 지정한다.</text>
+</svg>
