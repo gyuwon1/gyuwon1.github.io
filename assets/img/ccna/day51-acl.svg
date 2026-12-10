@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" role="img" aria-labelledby="t d">
+  <title id="t">ACL이 패킷을 검사하는 순서</title>
+  <desc id="d">패킷이 ACL의 줄을 위에서 아래로 차례로 비교하고, 처음 일치한 줄의 permit 또는 deny를 적용하며, 어느 줄에도 일치하지 않으면 끝의 암묵적 deny로 버려지는 흐름도</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .row { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .ok { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 1.5; }
+    .ng { fill: #fdecea; stroke: #c0392b; stroke-width: 1.5; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8794"/></marker>
+  </defs>
+  <rect width="900" height="290" fill="#ffffff"/>
+  <text x="20" y="28" class="head">위에서 아래로, 처음 일치한 줄에서 끝</text>
+  <rect x="20" y="70" width="130" height="60" rx="8" class="row"/>
+  <text x="85" y="94" text-anchor="middle">들어온 패킷</text>
+  <text x="85" y="112" text-anchor="middle" class="small">출발지 10.1.1.8</text>
+  <line x1="150" y1="100" x2="210" y2="100" class="link" marker-end="url(#ar)"/>
+  <rect x="210" y="50" width="330" height="40" rx="6" class="row"/>
+  <text x="225" y="75" class="mono">10 deny   10.1.1.8 0.0.0.0</text>
+  <rect x="210" y="96" width="330" height="40" rx="6" class="row"/>
+  <text x="225" y="121" class="mono">20 permit 10.1.1.0 0.0.0.255</text>
+  <rect x="210" y="142" width="330" height="40" rx="6" class="row"/>
+  <text x="225" y="167" class="mono">30 permit 10.2.0.0 0.0.255.255</text>
+  <rect x="210" y="188" width="330" height="40" rx="6" class="row" stroke-dasharray="5 4"/>
+  <text x="225" y="213" class="mono">(보이지 않음) deny any</text>
+  <rect x="610" y="50" width="270" height="40" rx="6" class="ng"/>
+  <text x="745" y="75" text-anchor="middle">10번에서 일치, 폐기. 아래는 보지 않는다</text>
+  <line x1="540" y1="70" x2="610" y2="70" class="link" marker-end="url(#ar)"/>
+  <rect x="610" y="142" width="270" height="40" rx="6" class="ok"/>
+  <text x="745" y="167" text-anchor="middle">10.2.x.x는 30번에서 통과</text>
+  <rect x="610" y="188" width="270" height="40" rx="6" class="ng"/>
+  <text x="745" y="213" text-anchor="middle">어느 줄에도 없으면 폐기</text>
+  <text x="20" y="262" class="small">10번이 20번보다 위에 있으므로 10.1.1.8만 막히고 나머지 10.1.1.0/24는 통과한다. 두 줄의 순서가 바뀌면 10.1.1.8도 통과한다.</text>
+</svg>

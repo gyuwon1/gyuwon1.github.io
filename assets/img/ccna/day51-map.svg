@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="t d">
+  <title id="t">5부 보안 기능이 적용되는 위치</title>
+  <desc id="d">PC와 무선 단말이 접속하는 액세스 스위치에는 포트 시큐리티, DHCP Snooping, DAI가, 무선 구간에는 WPA2와 WPA3가, 라우터에는 ACL이, 장비 관리 접속에는 SSH와 AAA가 적용되는 위치를 보여 주는 구성도</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 11px; fill: #52606d; }
+    .head { font-size: 14px; font-weight: 700; }
+    .dev { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .sec { fill: #e8f5e9; stroke: #2e7d4f; stroke-width: 1.5; }
+    .mgmt { fill: #fff8e1; stroke: #d9a441; stroke-width: 1.5; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+    .dash { stroke: #d9a441; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="20" y="28" class="head">보안 기능이 걸리는 지점</text>
+  <rect x="20" y="70" width="110" height="50" rx="8" class="dev"/>
+  <text x="75" y="100" text-anchor="middle">PC</text>
+  <rect x="20" y="170" width="110" height="50" rx="8" class="dev"/>
+  <text x="75" y="193" text-anchor="middle">노트북</text>
+  <text x="75" y="209" text-anchor="middle" class="small">무선 접속</text>
+  <rect x="190" y="170" width="110" height="50" rx="8" class="dev"/>
+  <text x="245" y="193" text-anchor="middle">AP</text>
+  <text x="245" y="209" text-anchor="middle" class="small">WPA2 / WPA3</text>
+  <rect x="360" y="60" width="190" height="170" rx="8" class="sec"/>
+  <text x="455" y="84" text-anchor="middle" class="head">액세스 스위치</text>
+  <text x="455" y="112" text-anchor="middle">포트 시큐리티</text>
+  <text x="455" y="130" text-anchor="middle" class="small">허용 MAC 수, 위반 시 동작</text>
+  <text x="455" y="156" text-anchor="middle">DHCP Snooping</text>
+  <text x="455" y="174" text-anchor="middle" class="small">trusted / untrusted 포트</text>
+  <text x="455" y="200" text-anchor="middle">DAI</text>
+  <text x="455" y="218" text-anchor="middle" class="small">ARP를 바인딩 표와 대조</text>
+  <rect x="610" y="85" width="140" height="120" rx="8" class="sec"/>
+  <text x="680" y="110" text-anchor="middle" class="head">라우터</text>
+  <text x="680" y="138" text-anchor="middle">ACL</text>
+  <text x="680" y="156" text-anchor="middle" class="small">표준: 출발지만</text>
+  <text x="680" y="172" text-anchor="middle" class="small">확장: 프로토콜, 포트</text>
+  <text x="680" y="190" text-anchor="middle" class="small">끝에 암묵적 deny</text>
+  <rect x="780" y="85" width="100" height="120" rx="8" class="dev"/>
+  <text x="830" y="140" text-anchor="middle">서버</text>
+  <text x="830" y="158" text-anchor="middle">외부망</text>
+  <line x1="130" y1="95" x2="360" y2="95" class="link"/>
+  <line x1="300" y1="195" x2="360" y2="195" class="link"/>
+  <line x1="130" y1="195" x2="190" y2="195" class="link"/>
+  <line x1="550" y1="145" x2="610" y2="145" class="link"/>
+  <line x1="750" y1="145" x2="780" y2="145" class="link"/>
+  <rect x="360" y="252" width="390" height="34" rx="8" class="mgmt"/>
+  <text x="555" y="274" text-anchor="middle">장비 관리 접속: SSH, enable secret, AAA 인증과 권한과 기록</text>
+  <line x1="455" y1="230" x2="455" y2="252" class="dash"/>
+  <line x1="680" y1="205" x2="680" y2="252" class="dash"/>
+</svg>
