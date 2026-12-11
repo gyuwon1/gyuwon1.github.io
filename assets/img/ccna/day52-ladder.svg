@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="t d">
+  <title id="t">장애 점검을 아래 계층부터 올라가는 순서</title>
+  <desc id="d">물리, 데이터링크, 네트워크, 전송, 응용 계층 순서로 각 단계에서 확인할 질문과 대표 show 명령을 정리한 표 형태의 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .l1 { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .l2 { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .cmd { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8794"/></marker>
+  </defs>
+  <rect width="900" height="340" fill="#ffffff"/>
+  <text x="20" y="28" class="head">아래에서 위로, 막히는 첫 단계를 찾는다</text>
+  <text x="20" y="62" class="small">계층</text>
+  <text x="170" y="62" class="small">확인할 것</text>
+  <text x="520" y="62" class="small">대표 명령</text>
+  <rect x="20" y="256" width="130" height="44" rx="6" class="l1"/>
+  <text x="85" y="283" text-anchor="middle">1 물리</text>
+  <rect x="160" y="256" width="340" height="44" rx="6" class="l2"/>
+  <text x="172" y="283">포트가 up/up인가, 속도와 듀플렉스가 맞는가</text>
+  <rect x="510" y="256" width="370" height="44" rx="6" class="cmd"/>
+  <text x="522" y="283" class="mono">show interfaces status</text>
+  <rect x="20" y="206" width="130" height="44" rx="6" class="l1"/>
+  <text x="85" y="233" text-anchor="middle">2 데이터링크</text>
+  <rect x="160" y="206" width="340" height="44" rx="6" class="l2"/>
+  <text x="172" y="233">VLAN 배정, 트렁크 허용 VLAN, MAC 학습</text>
+  <rect x="510" y="206" width="370" height="44" rx="6" class="cmd"/>
+  <text x="522" y="233" class="mono">show vlan brief / show interfaces trunk</text>
+  <rect x="20" y="156" width="130" height="44" rx="6" class="l1"/>
+  <text x="85" y="183" text-anchor="middle">3 네트워크</text>
+  <rect x="160" y="156" width="340" height="44" rx="6" class="l2"/>
+  <text x="172" y="183">IP, 마스크, 게이트웨이, 라우팅 테이블</text>
+  <rect x="510" y="156" width="370" height="44" rx="6" class="cmd"/>
+  <text x="522" y="183" class="mono">show ip interface brief / show ip route</text>
+  <rect x="20" y="106" width="130" height="44" rx="6" class="l1"/>
+  <text x="85" y="133" text-anchor="middle">4 전송</text>
+  <rect x="160" y="106" width="340" height="44" rx="6" class="l2"/>
+  <text x="172" y="133">ACL이나 방화벽이 포트를 막는가</text>
+  <rect x="510" y="106" width="370" height="44" rx="6" class="cmd"/>
+  <text x="522" y="133" class="mono">show access-lists</text>
+  <rect x="20" y="70" width="130" height="30" rx="6" class="l1"/>
+  <text x="85" y="90" text-anchor="middle">5 응용</text>
+  <rect x="160" y="70" width="340" height="30" rx="6" class="l2"/>
+  <text x="172" y="90">서버 서비스, DNS, DHCP 응답</text>
+  <rect x="510" y="70" width="370" height="30" rx="6" class="cmd"/>
+  <text x="522" y="90" class="mono">show ip dhcp binding</text>
+  <line x1="10" y1="305" x2="10" y2="72" class="link" marker-end="url(#ar)"/>
+  <text x="20" y="326" class="small">ping은 게이트웨이, 같은 서브넷의 다른 호스트, 원격 서버 순으로 거리를 늘려 가며 어느 단계에서 끊기는지 본다.</text>
+</svg>

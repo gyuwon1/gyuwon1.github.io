@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="t d">
+  <title id="t">VLAN 10 PC가 VLAN 20 서버에 닿지 않을 때 점검 지점</title>
+  <desc id="d">VLAN 10의 PC와 VLAN 20의 서버가 한 스위치에 연결되고, 스위치가 트렁크로 라우터의 서브인터페이스에 연결된 구성에서 장애 후보 네 곳에 번호를 붙인 구성도</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .dev { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .host { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+    .trunk { stroke: #1e6fb8; stroke-width: 4; fill: none; }
+    .num { fill: #fff3e0; stroke: #e67e22; stroke-width: 1.5; }
+    .numt { font-weight: 700; fill: #a04000; }
+  </style>
+  <rect width="900" height="340" fill="#ffffff"/>
+  <text x="20" y="28" class="head">PC에서 서버로 가는 길의 점검 지점</text>
+  <rect x="20" y="60" width="200" height="60" rx="8" class="host"/>
+  <text x="120" y="85" text-anchor="middle">PC (VLAN 10)</text>
+  <text x="120" y="105" text-anchor="middle" class="small">192.168.10.20/24, GW .10.1</text>
+  <rect x="20" y="210" width="200" height="60" rx="8" class="host"/>
+  <text x="120" y="235" text-anchor="middle">서버 (VLAN 20)</text>
+  <text x="120" y="255" text-anchor="middle" class="small">192.168.20.10/24, GW .20.1</text>
+  <rect x="340" y="135" width="140" height="60" rx="8" class="dev"/>
+  <text x="410" y="170" text-anchor="middle">SW1</text>
+  <rect x="640" y="135" width="140" height="60" rx="8" class="dev"/>
+  <text x="710" y="170" text-anchor="middle">R1</text>
+  <text x="710" y="118" text-anchor="middle" class="small">Gi0/0.10 192.168.10.1/24</text>
+  <text x="710" y="216" text-anchor="middle" class="small">Gi0/0.20 192.168.20.1/24</text>
+  <line x1="220" y1="90" x2="340" y2="152" class="link"/>
+  <line x1="220" y1="240" x2="340" y2="178" class="link"/>
+  <line x1="480" y1="165" x2="640" y2="165" class="trunk"/>
+  <text x="560" y="155" text-anchor="middle" class="small">트렁크 802.1Q</text>
+  <circle cx="280" cy="121" r="13" class="num"/><text x="280" y="126" text-anchor="middle" class="numt">1</text>
+  <circle cx="280" cy="209" r="13" class="num"/><text x="280" y="214" text-anchor="middle" class="numt">1</text>
+  <circle cx="560" cy="185" r="13" class="num"/><text x="560" y="190" text-anchor="middle" class="numt">2</text>
+  <circle cx="815" cy="165" r="13" class="num"/><text x="815" y="170" text-anchor="middle" class="numt">3</text>
+  <circle cx="120" cy="296" r="13" class="num"/><text x="120" y="301" text-anchor="middle" class="numt">4</text>
+  <text x="145" y="301" class="small">서버의 게이트웨이 설정과 방화벽</text>
+  <text x="440" y="262" class="small">1 접속 포트의 VLAN 배정 (PC는 10, 서버는 20)</text>
+  <text x="440" y="282" class="small">2 트렁크가 VLAN 10과 20을 허용하는가</text>
+  <text x="440" y="302" class="small">3 서브인터페이스의 encapsulation dot1Q와 IP 주소</text>
+</svg>
