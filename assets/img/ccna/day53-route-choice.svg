@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="t d">
+  <title id="t">라우팅 테이블에서 경로를 고르는 순서</title>
+  <desc id="d">목적지에 맞는 경로 중 가장 긴 프리픽스를 먼저 고르고, 같은 프리픽스끼리는 관리 거리, 그다음 메트릭을 비교한다는 세 단계와 플로팅 스태틱 경로 예시를 그린 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .step { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .pick { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8794"/></marker>
+  </defs>
+  <rect width="900" height="380" fill="#ffffff"/>
+  <text x="20" y="28" class="head">위에서 아래 순서로 비교한다</text>
+  <rect x="20" y="44" width="270" height="62" rx="8" class="step"/>
+  <text x="32" y="68">1 가장 긴 프리픽스</text>
+  <text x="32" y="90" class="small">마스크가 가장 긴 경로를 고른다</text>
+  <rect x="315" y="44" width="270" height="62" rx="8" class="step"/>
+  <text x="327" y="68">2 관리 거리(AD)</text>
+  <text x="327" y="90" class="small">같은 프리픽스면 작은 AD가 우선</text>
+  <rect x="610" y="44" width="270" height="62" rx="8" class="step"/>
+  <text x="622" y="68">3 메트릭</text>
+  <text x="622" y="90" class="small">작은 값이 우선, 같으면 부하 분산</text>
+  <path d="M290 75H313" class="link" marker-end="url(#ar)"/>
+  <path d="M585 75H608" class="link" marker-end="url(#ar)"/>
+  <text x="20" y="140" class="head">예: 10.1.1.5로 가는 패킷</text>
+  <rect x="20" y="152" width="260" height="30" class="hd"/><text x="32" y="172" class="small">경로</text>
+  <rect x="280" y="152" width="140" height="30" class="hd"/><text x="292" y="172" class="small">출처 [AD/메트릭]</text>
+  <rect x="420" y="152" width="460" height="30" class="hd"/><text x="432" y="172" class="small">판단</text>
+  <rect x="20" y="182" width="260" height="32" class="cell"/><text x="32" y="203" class="mono">10.1.0.0/16</text>
+  <rect x="280" y="182" width="140" height="32" class="cell"/><text x="292" y="203" class="mono">OSPF [110/20]</text>
+  <rect x="420" y="182" width="460" height="32" class="cell"/><text x="432" y="203">프리픽스가 짧아 탈락</text>
+  <rect x="20" y="214" width="260" height="32" class="pick"/><text x="32" y="235" class="mono">10.1.1.0/24</text>
+  <rect x="280" y="214" width="140" height="32" class="pick"/><text x="292" y="235" class="mono">OSPF [110/30]</text>
+  <rect x="420" y="214" width="460" height="32" class="pick"/><text x="432" y="235">가장 길고 AD가 낮아 선택</text>
+  <rect x="20" y="246" width="260" height="32" class="cell"/><text x="32" y="267" class="mono">10.1.1.0/24</text>
+  <rect x="280" y="246" width="140" height="32" class="cell"/><text x="292" y="267" class="mono">static [200/0]</text>
+  <rect x="420" y="246" width="460" height="32" class="cell"/><text x="432" y="267">AD가 높아 테이블에 올라오지 않는다</text>
+  <text x="20" y="312" class="head">플로팅 스태틱</text>
+  <text x="20" y="336">AD를 일부러 높게 준 정적 경로이다. 평소에는 숨어 있다가 OSPF 경로가 사라지면 테이블에 올라와 백업이 된다.</text>
+  <text x="20" y="358" class="mono">R1(config)# ip route 10.1.1.0 255.255.255.0 172.16.0.2 200</text>
+</svg>

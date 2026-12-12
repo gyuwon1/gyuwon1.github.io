@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d">
+  <title id="t">OSPF 이웃 관계 상태와 멈추는 지점</title>
+  <desc id="d">OSPF 이웃이 Down에서 Full까지 거치는 일곱 상태와 각 상태에서 멈출 때의 원인, 그리고 불일치 항목별 증상과 확인 명령을 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .warn { font-size: 11px; fill: #b3261e; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .st { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .full { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8794"/></marker>
+  </defs>
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="20" y="28" class="head">이웃 상태는 왼쪽에서 오른쪽으로 진행한다</text>
+  <rect x="20" y="44" width="108" height="38" rx="6" class="st"/><text x="74" y="68" text-anchor="middle">Down</text>
+  <rect x="145" y="44" width="108" height="38" rx="6" class="st"/><text x="199" y="68" text-anchor="middle">Init</text>
+  <rect x="270" y="44" width="108" height="38" rx="6" class="st"/><text x="324" y="68" text-anchor="middle">2-Way</text>
+  <rect x="395" y="44" width="108" height="38" rx="6" class="st"/><text x="449" y="68" text-anchor="middle">ExStart</text>
+  <rect x="520" y="44" width="108" height="38" rx="6" class="st"/><text x="574" y="68" text-anchor="middle">Exchange</text>
+  <rect x="645" y="44" width="108" height="38" rx="6" class="st"/><text x="699" y="68" text-anchor="middle">Loading</text>
+  <rect x="770" y="44" width="108" height="38" rx="6" class="full"/><text x="824" y="68" text-anchor="middle">Full</text>
+  <path d="M128 63H143" class="link" marker-end="url(#ar)"/>
+  <path d="M253 63H268" class="link" marker-end="url(#ar)"/>
+  <path d="M378 63H393" class="link" marker-end="url(#ar)"/>
+  <path d="M503 63H518" class="link" marker-end="url(#ar)"/>
+  <path d="M628 63H643" class="link" marker-end="url(#ar)"/>
+  <path d="M753 63H768" class="link" marker-end="url(#ar)"/>
+  <text x="74" y="104" text-anchor="middle" class="small">hello를</text>
+  <text x="74" y="118" text-anchor="middle" class="small">못 받음</text>
+  <text x="199" y="104" text-anchor="middle" class="warn">상대 hello에</text>
+  <text x="199" y="118" text-anchor="middle" class="warn">내 ID가 없음</text>
+  <text x="324" y="104" text-anchor="middle" class="small">DROTHER끼리는</text>
+  <text x="324" y="118" text-anchor="middle" class="small">여기가 정상</text>
+  <text x="449" y="104" text-anchor="middle" class="warn">MTU 불일치로</text>
+  <text x="449" y="118" text-anchor="middle" class="warn">자주 멈춤</text>
+  <text x="574" y="104" text-anchor="middle" class="small">DBD로 LSDB</text>
+  <text x="574" y="118" text-anchor="middle" class="small">목록 교환</text>
+  <text x="699" y="104" text-anchor="middle" class="small">LSR, LSU로</text>
+  <text x="699" y="118" text-anchor="middle" class="small">상세 정보 교환</text>
+  <text x="824" y="104" text-anchor="middle" class="small">인접 완료</text>
+  <text x="20" y="152" class="head">불일치 항목별 증상</text>
+  <rect x="20" y="162" width="210" height="30" class="hd"/><text x="32" y="182" class="small">항목</text>
+  <rect x="230" y="162" width="300" height="30" class="hd"/><text x="242" y="182" class="small">증상</text>
+  <rect x="530" y="162" width="350" height="30" class="hd"/><text x="542" y="182" class="small">확인 명령</text>
+  <rect x="20" y="192" width="210" height="30" class="cell"/><text x="32" y="212">hello, dead 타이머</text>
+  <rect x="230" y="192" width="300" height="30" class="cell"/><text x="242" y="212">이웃 목록에 나타나지 않는다</text>
+  <rect x="530" y="192" width="350" height="30" class="cell"/><text x="542" y="212" class="mono">show ip ospf interface</text>
+  <rect x="20" y="222" width="210" height="30" class="cell"/><text x="32" y="242">영역 번호, 스텁 설정</text>
+  <rect x="230" y="222" width="300" height="30" class="cell"/><text x="242" y="242">이웃 목록에 나타나지 않는다</text>
+  <rect x="530" y="222" width="350" height="30" class="cell"/><text x="542" y="242" class="mono">show ip ospf interface</text>
+  <rect x="20" y="252" width="210" height="30" class="cell"/><text x="32" y="272">서브넷, 마스크</text>
+  <rect x="230" y="252" width="300" height="30" class="cell"/><text x="242" y="272">이웃 목록에 나타나지 않는다</text>
+  <rect x="530" y="252" width="350" height="30" class="cell"/><text x="542" y="272" class="mono">show ip interface brief</text>
+  <rect x="20" y="282" width="210" height="30" class="cell"/><text x="32" y="302">인증 설정</text>
+  <rect x="230" y="282" width="300" height="30" class="cell"/><text x="242" y="302">이웃 목록에 나타나지 않는다</text>
+  <rect x="530" y="282" width="350" height="30" class="cell"/><text x="542" y="302" class="mono">show ip ospf interface</text>
+  <rect x="20" y="312" width="210" height="30" class="cell"/><text x="32" y="332">passive-interface</text>
+  <rect x="230" y="312" width="300" height="30" class="cell"/><text x="242" y="332">hello를 보내지 않아 이웃이 없다</text>
+  <rect x="530" y="312" width="350" height="30" class="cell"/><text x="542" y="332" class="mono">show ip protocols</text>
+  <rect x="20" y="342" width="210" height="30" class="cell"/><text x="32" y="362">MTU</text>
+  <rect x="230" y="342" width="300" height="30" class="cell"/><text x="242" y="362">ExStart나 Exchange에서 멈춘다</text>
+  <rect x="530" y="342" width="350" height="30" class="cell"/><text x="542" y="362" class="mono">show interfaces</text>
+  <rect x="20" y="372" width="210" height="30" class="cell"/><text x="32" y="392">라우터 ID 중복</text>
+  <rect x="230" y="372" width="300" height="30" class="cell"/><text x="242" y="392">이웃이 불안정하고 경로가 어긋난다</text>
+  <rect x="530" y="372" width="350" height="30" class="cell"/><text x="542" y="392" class="mono">show ip ospf</text>
+</svg>

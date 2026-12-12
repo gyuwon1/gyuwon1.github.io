@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title id="t">DHCP 릴레이가 서버까지 요청을 전달하는 과정</title>
+  <desc id="d">VLAN 10의 PC가 보낸 DHCP Discover 브로드캐스트를 라우터가 ip helper-address로 지정된 서버에 유니캐스트로 전달하고, 서버의 Offer가 라우터를 거쳐 PC에 돌아오는 네 단계를 그린 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .dev { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .srv { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .cmd { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .bc { stroke: #1e6fb8; stroke-width: 2; fill: none; }
+    .uc { stroke: #2e7d32; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e6fb8"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker>
+  </defs>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text x="20" y="28" class="head">서브넷이 다르면 브로드캐스트가 서버에 닿지 않는다</text>
+  <rect x="30" y="80" width="170" height="70" rx="8" class="dev"/>
+  <text x="115" y="107" text-anchor="middle">PC</text>
+  <text x="115" y="128" text-anchor="middle" class="small">VLAN 10, IP 없음</text>
+  <rect x="365" y="80" width="170" height="70" rx="8" class="dev"/>
+  <text x="450" y="107" text-anchor="middle">R1</text>
+  <text x="450" y="128" text-anchor="middle" class="small">Gi0/0.10 192.168.10.1</text>
+  <rect x="700" y="80" width="170" height="70" rx="8" class="srv"/>
+  <text x="785" y="107" text-anchor="middle">DHCP 서버</text>
+  <text x="785" y="128" text-anchor="middle" class="small">10.0.0.5</text>
+  <path d="M200 100H363" class="bc" marker-end="url(#ab)"/>
+  <text x="282" y="92" text-anchor="middle" class="small">1 Discover 브로드캐스트</text>
+  <path d="M363 132H202" class="bc" marker-end="url(#ab)"/>
+  <text x="282" y="148" text-anchor="middle" class="small">4 Offer를 PC에 전달</text>
+  <path d="M535 100H698" class="uc" marker-end="url(#ag)"/>
+  <text x="617" y="92" text-anchor="middle" class="small">2 유니캐스트로 전달</text>
+  <path d="M698 132H537" class="uc" marker-end="url(#ag)"/>
+  <text x="617" y="148" text-anchor="middle" class="small">3 Offer 응답</text>
+  <rect x="20" y="190" width="860" height="124" rx="8" class="cmd"/>
+  <text x="36" y="214" class="small">라우터의 PC 쪽 인터페이스에 설정한다</text>
+  <text x="36" y="238" class="mono">R1(config)# interface gi0/0.10</text>
+  <text x="36" y="258" class="mono">R1(config-subif)# ip helper-address 10.0.0.5</text>
+  <text x="36" y="284" class="small">릴레이는 Discover의 giaddr 칸에 PC 쪽 인터페이스 주소를 채운다. 서버는 이 값으로 어느 풀에서 주소를 줄지 고른다.</text>
+  <text x="36" y="302" class="small">PC에 169.254.x.x 주소가 보이면 DHCP 응답을 받지 못해 스스로 정한 주소이다.</text>
+</svg>
