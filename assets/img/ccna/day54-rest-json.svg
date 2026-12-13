@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 345" role="img" aria-labelledby="t d">
+  <title id="t">REST 응답 코드와 JSON 문법 실수</title>
+  <desc id="d">REST API가 돌려주는 응답 코드 200, 400, 401, 403, 404, 500의 의미와 먼저 확인할 곳을 표로 정리하고 JSON에서 자주 나는 문법 실수 세 가지를 틀린 형태와 맞는 형태로 비교한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.2; }
+    .bad { fill: #fdecea; stroke: #c62828; stroke-width: 1.2; }
+    .skip { fill: #f1f3f4; stroke: #cfd8dc; stroke-width: 1.2; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+  </style>
+  <rect width="900" height="345" fill="#ffffff"/>
+  <text class="head" x="30" y="36">REST API 응답 코드와 먼저 볼 곳</text>
+  <rect class="hd" x="30" y="55" width="80" height="34"/>
+  <text class="head" x="40" y="77">코드</text>
+  <rect class="hd" x="110" y="55" width="180" height="34"/>
+  <text class="head" x="120" y="77">의미</text>
+  <rect class="hd" x="290" y="55" width="270" height="34"/>
+  <text class="head" x="300" y="77">먼저 볼 것</text>
+  <rect class="ok" x="30" y="89" width="80" height="36"/>
+  <text class="mono" x="40" y="112">200</text>
+  <rect class="cell" x="110" y="89" width="180" height="36"/>
+  <text x="120" y="112">성공</text>
+  <rect class="cell" x="290" y="89" width="270" height="36"/>
+  <text x="300" y="112">응답 본문의 JSON 값</text>
+  <rect class="bad" x="30" y="125" width="80" height="36"/>
+  <text class="mono" x="40" y="148">400</text>
+  <rect class="cell" x="110" y="125" width="180" height="36"/>
+  <text x="120" y="148">잘못된 요청</text>
+  <rect class="cell" x="290" y="125" width="270" height="36"/>
+  <text x="300" y="148">JSON 문법, 필수 필드</text>
+  <rect class="bad" x="30" y="161" width="80" height="36"/>
+  <text class="mono" x="40" y="184">401</text>
+  <rect class="cell" x="110" y="161" width="180" height="36"/>
+  <text x="120" y="184">인증 실패</text>
+  <rect class="cell" x="290" y="161" width="270" height="36"/>
+  <text x="300" y="184">토큰, 계정, 비밀번호</text>
+  <rect class="bad" x="30" y="197" width="80" height="36"/>
+  <text class="mono" x="40" y="220">403</text>
+  <rect class="cell" x="110" y="197" width="180" height="36"/>
+  <text x="120" y="220">권한 없음</text>
+  <rect class="cell" x="290" y="197" width="270" height="36"/>
+  <text x="300" y="220">계정의 권한 수준</text>
+  <rect class="bad" x="30" y="233" width="80" height="36"/>
+  <text class="mono" x="40" y="256">404</text>
+  <rect class="cell" x="110" y="233" width="180" height="36"/>
+  <text x="120" y="256">대상 없음</text>
+  <rect class="cell" x="290" y="233" width="270" height="36"/>
+  <text x="300" y="256">URL 경로, 리소스 이름</text>
+  <rect class="bad" x="30" y="269" width="80" height="36"/>
+  <text class="mono" x="40" y="292">500</text>
+  <rect class="cell" x="110" y="269" width="180" height="36"/>
+  <text x="120" y="292">서버 내부 오류</text>
+  <rect class="cell" x="290" y="269" width="270" height="36"/>
+  <text x="300" y="292">장비 쪽 로그, 요청 값 범위</text>
+  <text class="head" x="600" y="77">JSON 문법 실수</text>
+  <rect class="cell" x="590" y="89" width="280" height="68" rx="4"/>
+  <text class="small" x="602" y="107">마지막 항목 뒤의 쉼표</text>
+  <text class="mono" x="602" y="127">틀림  {"vlan": 10,}</text>
+  <text class="mono" x="602" y="147">맞음  {"vlan": 10}</text>
+  <rect class="cell" x="590" y="165" width="280" height="68" rx="4"/>
+  <text class="small" x="602" y="183">작은따옴표</text>
+  <text class="mono" x="602" y="203">틀림  {'vlan': 10}</text>
+  <text class="mono" x="602" y="223">맞음  {"vlan": 10}</text>
+  <rect class="cell" x="590" y="241" width="280" height="68" rx="4"/>
+  <text class="small" x="602" y="259">따옴표 없는 키</text>
+  <text class="mono" x="602" y="279">틀림  {vlan: 10}</text>
+  <text class="mono" x="602" y="299">맞음  {"vlan": 10}</text>
+</svg>

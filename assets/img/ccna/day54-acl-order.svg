@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-labelledby="t d">
+  <title id="t">ACL 검사 순서</title>
+  <desc id="d">패킷 세 개가 ACL 110의 두 줄과 암묵적 deny를 위에서 아래로 차례로 검사받고 처음 일치한 줄에서 통과 또는 차단이 정해지는 과정을 표로 그린 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.2; }
+    .bad { fill: #fdecea; stroke: #c62828; stroke-width: 1.2; }
+    .skip { fill: #f1f3f4; stroke: #cfd8dc; stroke-width: 1.2; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+  </style>
+  <rect width="900" height="350" fill="#ffffff"/>
+  <text class="head" x="30" y="36">ACL 110을 위에서 아래로 검사하는 순서</text>
+  <rect class="hd" x="30" y="55" width="200" height="50"/>
+  <text class="head" x="40" y="85">패킷</text>
+  <rect class="hd" x="230" y="55" width="200" height="50"/>
+  <text class="mono" x="240" y="76">10 deny tcp host</text>
+  <text class="mono" x="240" y="94">10.0.1.5 any eq 23</text>
+  <rect class="hd" x="430" y="55" width="200" height="50"/>
+  <text class="mono" x="440" y="76">20 permit ip</text>
+  <text class="mono" x="440" y="94">10.0.1.0 0.0.0.255 any</text>
+  <rect class="hd" x="630" y="55" width="150" height="50"/>
+  <text class="mono" x="640" y="76">암묵적 deny</text>
+  <text class="mono" x="640" y="94">deny ip any any</text>
+  <rect class="hd" x="780" y="55" width="90" height="50"/>
+  <text class="head" x="790" y="85">결과</text>
+  <rect class="cell" x="30" y="105" width="200" height="50"/>
+  <text x="40" y="135">A  10.0.1.5 에서 포트 23</text>
+  <rect class="bad" x="230" y="105" width="200" height="50"/>
+  <text x="240" y="135">일치, deny</text>
+  <rect class="skip" x="430" y="105" width="200" height="50"/>
+  <text x="440" y="135">검사 안 함</text>
+  <rect class="skip" x="630" y="105" width="150" height="50"/>
+  <text x="640" y="135">검사 안 함</text>
+  <rect class="bad" x="780" y="105" width="90" height="50"/>
+  <text class="head" x="800" y="135">차단</text>
+  <rect class="cell" x="30" y="155" width="200" height="50"/>
+  <text x="40" y="185">B  10.0.1.7 에서 포트 80</text>
+  <rect class="cell" x="230" y="155" width="200" height="50"/>
+  <text x="240" y="185">불일치</text>
+  <rect class="ok" x="430" y="155" width="200" height="50"/>
+  <text x="440" y="185">일치, permit</text>
+  <rect class="skip" x="630" y="155" width="150" height="50"/>
+  <text x="640" y="185">검사 안 함</text>
+  <rect class="ok" x="780" y="155" width="90" height="50"/>
+  <text class="head" x="800" y="185">통과</text>
+  <rect class="cell" x="30" y="205" width="200" height="50"/>
+  <text x="40" y="235">C  10.0.2.9 에서 포트 80</text>
+  <rect class="cell" x="230" y="205" width="200" height="50"/>
+  <text x="240" y="235">불일치</text>
+  <rect class="cell" x="430" y="205" width="200" height="50"/>
+  <text x="440" y="235">불일치</text>
+  <rect class="bad" x="630" y="205" width="150" height="50"/>
+  <text x="640" y="235">일치, deny</text>
+  <rect class="bad" x="780" y="205" width="90" height="50"/>
+  <text class="head" x="800" y="235">차단</text>
+  <rect class="note" x="30" y="275" width="840" height="60" rx="6"/>
+  <text x="46" y="300">처음 일치한 줄에서 검사가 끝난다. 어느 줄과도 일치하지 않으면 마지막의 암묵적 deny가 적용된다.</text>
+  <text class="small" x="46" y="320">줄 순서를 바꾸거나 permit이 빠지면 같은 패킷의 결과가 달라진다. 확인은 show access-lists와 show ip interface.</text>
+</svg>
