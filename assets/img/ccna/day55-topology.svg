@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-labelledby="t d">
+  <title>새 지점 네트워크 구성</title>
+  <desc>VLAN 10, 20, 30 장비가 스위치 SW1에 연결되고 SW1은 트렁크로 라우터 R1에 연결되며 R1은 NAT를 거쳐 ISP로 나가는 구성도</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .mono { font-family: "D2Coding", "Consolas", monospace; font-size: 12px; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.2; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .warn { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.2; }
+    .line { stroke: #455a64; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="900" height="450" fill="#ffffff"/>
+  <text class="head" x="30" y="32">새 지점의 전체 구성</text>
+  <rect class="cell" x="30" y="55" width="190" height="60"/>
+  <text x="42" y="80">VLAN 10 영업 PC</text>
+  <text class="mono" x="42" y="100">192.168.10.0/26</text>
+  <rect class="cell" x="30" y="145" width="190" height="60"/>
+  <text x="42" y="170">VLAN 20 사무 PC</text>
+  <text class="mono" x="42" y="190">192.168.10.64/27</text>
+  <rect class="cell" x="30" y="235" width="190" height="60"/>
+  <text x="42" y="260">VLAN 30 AP</text>
+  <text class="mono" x="42" y="280">192.168.10.96/28</text>
+  <line class="line" x1="220" y1="85" x2="300" y2="150"/>
+  <line class="line" x1="220" y1="175" x2="300" y2="175"/>
+  <line class="line" x1="220" y1="265" x2="300" y2="200"/>
+  <rect class="hd" x="300" y="130" width="120" height="90"/>
+  <text class="head" x="335" y="170">SW1</text>
+  <text class="small" x="318" y="192">액세스 포트</text>
+  <line class="line" x1="420" y1="175" x2="520" y2="175"/>
+  <text class="small" x="438" y="160">트렁크</text>
+  <text class="small" x="432" y="196">802.1Q</text>
+  <rect class="hd" x="520" y="130" width="130" height="90"/>
+  <text class="head" x="568" y="170">R1</text>
+  <text class="small" x="530" y="192">서브인터페이스</text>
+  <line class="line" x1="650" y1="175" x2="750" y2="175"/>
+  <text class="mono" x="660" y="160">.2    .1</text>
+  <text class="small" x="652" y="196">203.0.113.0/30</text>
+  <rect class="hd" x="750" y="130" width="120" height="90"/>
+  <text class="head" x="787" y="170">ISP</text>
+  <text class="small" x="772" y="192">인터넷</text>
+  <rect class="note" x="30" y="320" width="840" height="110"/>
+  <text class="head" x="44" y="344">R1이 하는 일</text>
+  <text class="small" x="44" y="366">Gi0/0.10  .20  .30  각 VLAN의 게이트웨이, 같은 물리 포트를 나눠 쓴다</text>
+  <text class="small" x="44" y="386">Gi0/1  ISP 쪽, 디폴트 라우트 0.0.0.0/0 을 203.0.113.1 로 보낸다</text>
+  <text class="small" x="44" y="406">PAT  사설 주소를 Gi0/1 주소 하나로 바꿔 내보낸다</text>
+  <line class="line" x1="585" y1="220" x2="585" y2="320" stroke-dasharray="5 4"/>
+</svg>
