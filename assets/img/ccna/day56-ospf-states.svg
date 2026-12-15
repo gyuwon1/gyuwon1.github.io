@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title>OSPF 인접 상태와 막히는 지점</title>
+  <desc>OSPF 인접이 Down에서 Full까지 진행하는 상태 순서와, Init, 2-Way, ExStart에서 멈출 때의 대표 원인</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.2; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+  </style>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text class="head" x="30" y="30">인접 상태는 왼쪽에서 오른쪽으로 진행한다</text>
+  <rect class="cell" x="30" y="46" width="100" height="44"/><text class="head" x="52" y="73">Down</text>
+  <rect class="no" x="140" y="46" width="100" height="44"/><text class="head" x="168" y="73">Init</text>
+  <rect class="note" x="250" y="46" width="100" height="44"/><text class="head" x="270" y="73">2-Way</text>
+  <rect class="no" x="360" y="46" width="100" height="44"/><text class="head" x="376" y="73">ExStart</text>
+  <rect class="cell" x="470" y="46" width="110" height="44"/><text class="head" x="486" y="73">Exchange</text>
+  <rect class="cell" x="590" y="46" width="100" height="44"/><text class="head" x="610" y="73">Loading</text>
+  <rect class="ok" x="700" y="46" width="100" height="44"/><text class="head" x="730" y="73">Full</text>
+  <text class="small" x="30" y="112">Init: 상대 Hello는 받았지만 내 라우터 ID가 상대 Hello에 아직 없다</text>
+  <text class="small" x="30" y="130">2-Way: 서로 확인한 상태. 브로드캐스트 망의 DROther끼리는 여기가 정상 종착점이다</text>
+  <text class="head" x="30" y="168">멈췄을 때 먼저 볼 것</text>
+  <rect class="hd" x="30" y="180" width="130" height="32"/><text class="head" x="40" y="201">멈춘 상태</text>
+  <rect class="hd" x="160" y="180" width="710" height="32"/><text class="head" x="170" y="201">대표 원인</text>
+  <rect class="cell" x="30" y="212" width="130" height="34"/><text x="40" y="234">Init</text>
+  <rect class="cell" x="160" y="212" width="710" height="34"/><text x="170" y="234">한쪽 방향 통신만 된다. ACL이나 방화벽이 OSPF(프로토콜 89) 패킷을 막는다</text>
+  <rect class="cell" x="30" y="246" width="130" height="34"/><text x="40" y="268">아예 안 맺힘</text>
+  <rect class="cell" x="160" y="246" width="710" height="34"/><text x="170" y="268">Hello/Dead 시간, 영역 번호, 서브넷, 인증, 스텁 설정 중 하나가 서로 다르다</text>
+  <rect class="cell" x="30" y="280" width="130" height="34"/><text x="40" y="302">ExStart</text>
+  <rect class="cell" x="160" y="280" width="710" height="34"/><text x="170" y="302">두 인터페이스의 MTU가 다르다. 라우터 ID 중복도 문제를 일으킨다</text>
+</svg>
