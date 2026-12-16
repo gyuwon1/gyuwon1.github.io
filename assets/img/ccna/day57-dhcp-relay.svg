@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img" aria-labelledby="t d">
+  <title>DHCP 릴레이 동작</title>
+  <desc>클라이언트의 Discover 브로드캐스트를 라우터의 ip helper-address가 DHCP 서버로 유니캐스트로 전달하는 흐름</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.5; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect width="900" height="320" fill="#ffffff"/>
+  <text class="head" x="30" y="30">DHCP 서버가 다른 서브넷에 있을 때</text>
+  <rect class="cell" x="30" y="100" width="150" height="70"/>
+  <text class="head" x="44" y="128">PC</text><text x="44" y="150">IP 주소 없음</text>
+  <rect class="note" x="375" y="100" width="150" height="70"/>
+  <text class="head" x="389" y="128">라우터</text><text x="389" y="150">ip helper-address</text>
+  <rect class="cell" x="720" y="100" width="150" height="70"/>
+  <text class="head" x="734" y="128">DHCP 서버</text><text x="734" y="150">10.0.0.50</text>
+  <line class="ln" x1="180" y1="125" x2="375" y2="125"/>
+  <line class="ln" x1="525" y1="125" x2="720" y2="125"/>
+  <text x="196" y="112">1 Discover</text><text class="small" x="196" y="145">브로드캐스트</text>
+  <text x="540" y="112">2 Discover</text><text class="small" x="540" y="145">서버로 유니캐스트</text>
+  <line class="ln" x1="180" y1="155" x2="375" y2="155" stroke-dasharray="5 4"/>
+  <line class="ln" x1="525" y1="155" x2="720" y2="155" stroke-dasharray="5 4"/>
+  <text class="small" x="196" y="170">Offer, Ack는 반대 방향</text>
+  <rect class="ok" x="30" y="200" width="410" height="90"/>
+  <text class="head" x="44" y="224">명령은 클라이언트 쪽 인터페이스에 건다</text>
+  <text x="44" y="246">브로드캐스트를 받는 인터페이스가 대상이다</text>
+  <text x="44" y="266">서버 쪽 인터페이스에 걸면 동작하지 않는다</text>
+  <rect class="no" x="460" y="200" width="410" height="90"/>
+  <text class="head" x="474" y="224">릴레이가 없으면</text>
+  <text x="474" y="246">브로드캐스트는 라우터에서 멈춘다</text>
+  <text x="474" y="266">PC는 주소를 받지 못한다</text>
+</svg>

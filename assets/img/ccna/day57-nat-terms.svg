@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="t d">
+  <title>NAT 주소 용어</title>
+  <desc>내부 호스트 192.168.1.10이 외부 서버 198.51.100.20에 접속할 때 NAT 라우터 앞뒤에서 보이는 주소와 용어</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.5; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text class="head" x="30" y="30">내부 PC가 외부 서버로 접속할 때의 주소 변환</text>
+  <rect class="cell" x="30" y="90" width="150" height="70"/>
+  <text class="head" x="44" y="118">내부 PC</text><text x="44" y="140">192.168.1.10</text>
+  <rect class="note" x="375" y="90" width="150" height="70"/>
+  <text class="head" x="389" y="118">NAT 라우터</text><text x="389" y="140">203.0.113.5</text>
+  <rect class="cell" x="720" y="90" width="150" height="70"/>
+  <text class="head" x="734" y="118">외부 서버</text><text x="734" y="140">198.51.100.20</text>
+  <line class="ln" x1="180" y1="125" x2="375" y2="125"/>
+  <line class="ln" x1="525" y1="125" x2="720" y2="125"/>
+  <text class="small" x="196" y="82">ip nat inside</text>
+  <text class="small" x="540" y="82">ip nat outside</text>
+  <text class="head" x="30" y="200">내부 쪽에서 본 패킷</text>
+  <text x="30" y="222">출발지 192.168.1.10 = inside local</text>
+  <text class="head" x="470" y="200">외부 쪽에서 본 패킷</text>
+  <text x="470" y="222">출발지 203.0.113.5 = inside global</text>
+  <rect class="ok" x="30" y="240" width="840" height="40"/>
+  <text x="44" y="265">외부 서버 주소 198.51.100.20은 양쪽에서 같으므로 outside local과 outside global이 같다 (기본 설정)</text>
+</svg>

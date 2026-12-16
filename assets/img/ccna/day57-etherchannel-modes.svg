@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="t d">
+  <title>EtherChannel 모드 조합표</title>
+  <desc>양쪽 스위치의 LACP, PAgP, on 모드 조합에 따라 EtherChannel이 형성되는지 보여 주는 표</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.5; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text class="head" x="30" y="30">양쪽 모드 조합에 따른 EtherChannel 형성 여부</text>
+  <rect class="hd" x="30" y="46" width="150" height="34"/><text class="head" x="40" y="68">한쪽 SW</text>
+  <rect class="hd" x="180" y="46" width="150" height="34"/><text class="head" x="190" y="68">반대쪽 SW</text>
+  <rect class="hd" x="330" y="46" width="140" height="34"/><text class="head" x="340" y="68">결과</text>
+  <rect class="ok" x="30" y="80" width="150" height="34"/><text x="40" y="102">LACP active</text>
+  <rect class="ok" x="180" y="80" width="150" height="34"/><text x="190" y="102">LACP active</text>
+  <rect class="ok" x="330" y="80" width="140" height="34"/><text x="340" y="102">형성</text>
+  <rect class="ok" x="30" y="114" width="150" height="34"/><text x="40" y="136">LACP active</text>
+  <rect class="ok" x="180" y="114" width="150" height="34"/><text x="190" y="136">LACP passive</text>
+  <rect class="ok" x="330" y="114" width="140" height="34"/><text x="340" y="136">형성</text>
+  <rect class="no" x="30" y="148" width="150" height="34"/><text x="40" y="170">LACP passive</text>
+  <rect class="no" x="180" y="148" width="150" height="34"/><text x="190" y="170">LACP passive</text>
+  <rect class="no" x="330" y="148" width="140" height="34"/><text x="340" y="170">형성 안 됨</text>
+  <rect class="ok" x="30" y="182" width="150" height="34"/><text x="40" y="204">PAgP desirable</text>
+  <rect class="ok" x="180" y="182" width="150" height="34"/><text x="190" y="204">PAgP auto</text>
+  <rect class="ok" x="330" y="182" width="140" height="34"/><text x="340" y="204">형성</text>
+  <rect class="no" x="30" y="216" width="150" height="34"/><text x="40" y="238">LACP active</text>
+  <rect class="no" x="180" y="216" width="150" height="34"/><text x="190" y="238">PAgP desirable</text>
+  <rect class="no" x="330" y="216" width="140" height="34"/><text x="340" y="238">형성 안 됨</text>
+  <rect class="note" x="510" y="46" width="360" height="110"/>
+  <text class="head" x="524" y="70">규칙</text>
+  <text x="524" y="92">active는 협상을 먼저 시작한다</text>
+  <text x="524" y="112">passive는 상대가 시작해야 응답한다</text>
+  <text x="524" y="132">LACP와 PAgP는 서로 섞을 수 없다</text>
+  <rect class="no" x="510" y="170" width="360" height="80"/>
+  <text class="head" x="524" y="194">같아야 하는 포트 설정</text>
+  <text x="524" y="214">속도, 듀플렉스, 트렁크/액세스 모드,</text>
+  <text x="524" y="232">허용 VLAN, 네이티브 VLAN</text>
+  <text class="small" x="30" y="282">on 모드는 협상 없이 묶으므로 반대쪽도 on이어야 한다</text>
+</svg>
