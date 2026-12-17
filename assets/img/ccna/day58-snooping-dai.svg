@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" role="img" aria-labelledby="t d">
+  <title>DHCP Snooping과 DAI</title>
+  <desc>trusted와 untrusted 포트에서 DHCP 응답을 거르고, 바인딩 테이블로 ARP를 검사하는 구조</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.5; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .bad { stroke: #c62828; stroke-width: 2.4; fill: none; }
+  </style>
+  <rect width="900" height="370" fill="#ffffff"/>
+  <text class="head" x="30" y="30">DHCP Snooping과 DAI가 포트를 나누는 방식</text>
+  <rect class="cell" x="30" y="100" width="150" height="70"/>
+  <text class="head" x="44" y="128">DHCP 서버</text><text x="44" y="150">정상 서버</text>
+  <rect class="note" x="375" y="85" width="150" height="100"/>
+  <text class="head" x="389" y="115">스위치</text><text x="389" y="137">Snooping, DAI</text><text x="389" y="157">VLAN 10 활성화</text>
+  <rect class="cell" x="720" y="55" width="150" height="70"/>
+  <text class="head" x="734" y="83">PC</text><text x="734" y="105">DHCP 클라이언트</text>
+  <rect class="no" x="720" y="150" width="150" height="70"/>
+  <text class="head" x="734" y="178">가짜 서버</text><text x="734" y="200">Offer를 보냄</text>
+  <line class="ln" x1="180" y1="135" x2="375" y2="135"/>
+  <text x="195" y="123">trusted 포트</text><text class="small" x="195" y="155">Offer, Ack 통과</text>
+  <line class="ln" x1="525" y1="105" x2="720" y2="90"/>
+  <text x="560" y="78">untrusted 포트</text>
+  <line class="ln" x1="525" y1="165" x2="720" y2="185"/>
+  <text x="545" y="212">untrusted 포트</text>
+  <line class="bad" x1="600" y1="160" x2="620" y2="180"/><line class="bad" x1="620" y1="160" x2="600" y2="180"/>
+  <text class="small" x="560" y="235">Offer, Ack 차단</text>
+  <rect class="ok" x="30" y="255" width="410" height="95"/>
+  <text class="head" x="44" y="279">DHCP Snooping 바인딩 테이블</text>
+  <text x="44" y="301">MAC, IP, VLAN, 포트, 임대 시간</text>
+  <text x="44" y="321">정상 DHCP 교환을 거치며 자동으로 채워진다</text>
+  <text class="small" x="44" y="340">고정 IP 호스트는 기록되지 않는다</text>
+  <rect class="note" x="460" y="255" width="410" height="95"/>
+  <text class="head" x="474" y="279">DAI(Dynamic ARP Inspection)</text>
+  <text x="474" y="301">untrusted 포트의 ARP를 바인딩 테이블과 대조한다</text>
+  <text x="474" y="321">IP와 MAC 조합이 맞지 않으면 버린다</text>
+  <text class="small" x="474" y="340">업링크는 ip arp inspection trust로 지정한다</text>
+</svg>

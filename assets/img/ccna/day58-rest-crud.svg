@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 365" role="img" aria-labelledby="t d">
+  <title>REST API 메서드와 CRUD</title>
+  <desc>POST, GET, PUT/PATCH, DELETE가 생성, 조회, 수정, 삭제에 대응하는 표와 응답 코드, JSON 예</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.5; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .bad { stroke: #c62828; stroke-width: 2.4; fill: none; }
+  </style>
+  <rect width="900" height="365" fill="#ffffff"/>
+  <text class="head" x="30" y="30">REST API의 HTTP 메서드와 CRUD</text>
+  <rect class="hd" x="30" y="48" width="840" height="36"/>
+  <text class="head" x="42" y="71">메서드</text>
+  <text class="head" x="202" y="71">동작</text>
+  <text class="head" x="352" y="71">경로 예</text>
+  <text class="head" x="652" y="71">성공 응답</text>
+  <rect class="cell" x="30" y="84" width="840" height="36"/>
+  <text class="head" x="42" y="107">POST</text>
+  <text x="202" y="107">Create</text>
+  <text x="352" y="107">/vlans</text>
+  <text x="652" y="107">201 Created</text>
+  <rect class="cell" x="30" y="120" width="840" height="36"/>
+  <text class="head" x="42" y="143">GET</text>
+  <text x="202" y="143">Read</text>
+  <text x="352" y="143">/vlans/10</text>
+  <text x="652" y="143">200 OK</text>
+  <rect class="cell" x="30" y="156" width="840" height="36"/>
+  <text class="head" x="42" y="179">PUT, PATCH</text>
+  <text x="202" y="179">Update</text>
+  <text x="352" y="179">/vlans/10</text>
+  <text x="652" y="179">200 OK</text>
+  <rect class="cell" x="30" y="192" width="840" height="36"/>
+  <text class="head" x="42" y="215">DELETE</text>
+  <text x="202" y="215">Delete</text>
+  <text x="352" y="215">/vlans/10</text>
+  <text x="652" y="215">200 또는 204</text>
+  <rect class="note" x="30" y="250" width="410" height="95"/>
+  <text class="head" x="44" y="274">응답 코드 범위</text>
+  <text x="44" y="296">2xx 성공, 4xx 요청 쪽 오류, 5xx 서버 쪽 오류</text>
+  <text x="44" y="316">401은 인증 실패, 403은 권한 없음, 404는 대상 없음</text>
+  <text class="small" x="44" y="335">PUT은 전체 교체, PATCH는 일부 수정</text>
+  <rect class="ok" x="460" y="250" width="410" height="95"/>
+  <text class="head" x="474" y="274">JSON 본문 예</text>
+  <text x="474" y="296">{ "id": 10, "name": "SALES", "active": true }</text>
+  <text class="small" x="474" y="320">키는 큰따옴표 문자열이고 주석은 없다</text>
+  <text class="small" x="474" y="337">마지막 항목 뒤에 쉼표를 붙이면 오류이다</text>
+</svg>

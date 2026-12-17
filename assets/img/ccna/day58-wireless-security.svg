@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" role="img" aria-labelledby="t d">
+  <title>무선 보안 방식 비교</title>
+  <desc>WEP, WPA, WPA2, WPA3의 암호화와 인증 방식, Personal과 Enterprise의 차이</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.5; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 1.6; fill: none; }
+    .bad { stroke: #c62828; stroke-width: 2.4; fill: none; }
+  </style>
+  <rect width="900" height="355" fill="#ffffff"/>
+  <text class="head" x="30" y="30">무선 보안 방식 비교</text>
+  <rect class="hd" x="30" y="48" width="840" height="36"/>
+  <text class="head" x="42" y="71">방식</text>
+  <text class="head" x="152" y="71">암호화</text>
+  <text class="head" x="342" y="71">인증</text>
+  <text class="head" x="602" y="71">비고</text>
+  <rect class="cell" x="30" y="84" width="840" height="36"/>
+  <text class="head" x="42" y="107">WEP</text>
+  <text x="152" y="107">RC4</text>
+  <text x="342" y="107">공유 키</text>
+  <text x="602" y="107">취약, 사용 금지</text>
+  <rect class="cell" x="30" y="120" width="840" height="36"/>
+  <text class="head" x="42" y="143">WPA</text>
+  <text x="152" y="143">TKIP</text>
+  <text x="342" y="143">PSK 또는 802.1X</text>
+  <text x="602" y="143">WEP의 임시 대체</text>
+  <rect class="cell" x="30" y="156" width="840" height="36"/>
+  <text class="head" x="42" y="179">WPA2</text>
+  <text x="152" y="179">AES-CCMP</text>
+  <text x="342" y="179">PSK 또는 802.1X</text>
+  <text x="602" y="179">PMF는 선택</text>
+  <rect class="ok" x="30" y="192" width="840" height="36"/>
+  <text class="head" x="42" y="215">WPA3</text>
+  <text x="152" y="215">AES (CCMP, GCMP)</text>
+  <text x="342" y="215">SAE 또는 802.1X</text>
+  <text x="602" y="215">PMF 필수</text>
+  <rect class="note" x="30" y="250" width="410" height="85"/>
+  <text class="head" x="44" y="274">Personal</text>
+  <text x="44" y="296">WPA2는 사전 공유 키(PSK)를 쓴다</text>
+  <text x="44" y="316">WPA3는 SAE 핸드셰이크로 바뀐다</text>
+  <rect class="note" x="460" y="250" width="410" height="85"/>
+  <text class="head" x="474" y="274">Enterprise</text>
+  <text x="474" y="296">802.1X와 EAP로 RADIUS 서버가 인증한다</text>
+  <text x="474" y="316">사용자별 계정으로 접속을 관리한다</text>
+</svg>
