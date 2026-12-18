@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 365" role="img" aria-labelledby="t d">
+  <title id="t">서브넷 블록 크기로 네트워크 주소 찾기</title>
+  <desc id="d">접두사별 마스크, 블록 크기, 호스트 수 표와 192.168.10.100/27의 네트워크 주소, 호스트 범위, 브로드캐스트 주소를 블록으로 보여 주는 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 11px; fill: #52606d; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.2; }
+    .cell { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1.2; }
+    .hit { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 2; }
+    .note { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 1.5; }
+    .ln { stroke: #c62828; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="900" height="365" fill="#ffffff"/>
+  <text class="head" x="30" y="30">접두사별 블록 크기 (마지막 옥텟 기준)</text>
+  <rect class="hd" x="30" y="48" width="460" height="32"/>
+  <text class="head" x="42" y="69">접두사</text>
+  <text class="head" x="122" y="69">마스크</text>
+  <text class="head" x="262" y="69">블록 크기</text>
+  <text class="head" x="382" y="69">호스트 수</text>
+  <rect class="cell" x="30" y="80" width="460" height="30"/><text x="42" y="100">/25</text><text x="122" y="100">.128</text><text x="262" y="100">128</text><text x="382" y="100">126</text>
+  <rect class="cell" x="30" y="110" width="460" height="30"/><text x="42" y="130">/26</text><text x="122" y="130">.192</text><text x="262" y="130">64</text><text x="382" y="130">62</text>
+  <rect class="hit" x="30" y="140" width="460" height="30"/><text x="42" y="160">/27</text><text x="122" y="160">.224</text><text x="262" y="160">32</text><text x="382" y="160">30</text>
+  <rect class="cell" x="30" y="170" width="460" height="30"/><text x="42" y="190">/28</text><text x="122" y="190">.240</text><text x="262" y="190">16</text><text x="382" y="190">14</text>
+  <rect class="cell" x="30" y="200" width="460" height="30"/><text x="42" y="220">/29</text><text x="122" y="220">.248</text><text x="262" y="220">8</text><text x="382" y="220">6</text>
+  <rect class="cell" x="30" y="230" width="460" height="30"/><text x="42" y="250">/30</text><text x="122" y="250">.252</text><text x="262" y="250">4</text><text x="382" y="250">2</text>
+  <rect class="note" x="520" y="48" width="350" height="212"/>
+  <text class="head" x="534" y="72">예: 192.168.10.100/27</text>
+  <text x="534" y="98">마스크 255.255.255.224</text>
+  <text x="534" y="120">블록 크기 256 - 224 = 32</text>
+  <text x="534" y="142">100은 96 이상 128 미만</text>
+  <text x="534" y="172">네트워크 192.168.10.96</text>
+  <text x="534" y="194">첫 호스트 192.168.10.97</text>
+  <text x="534" y="216">마지막 호스트 192.168.10.126</text>
+  <text x="534" y="238">브로드캐스트 192.168.10.127</text>
+  <text class="head" x="30" y="282">마지막 옥텟을 32씩 끊은 구간</text>
+  <rect class="cell" x="30" y="292" width="160" height="34"/><text x="46" y="314">0 ~ 31</text>
+  <rect class="cell" x="190" y="292" width="160" height="34"/><text x="206" y="314">32 ~ 63</text>
+  <rect class="cell" x="350" y="292" width="160" height="34"/><text x="366" y="314">64 ~ 95</text>
+  <rect class="hit" x="510" y="292" width="160" height="34"/><text x="526" y="314">96 ~ 127</text>
+  <rect class="cell" x="670" y="292" width="160" height="34"/><text x="686" y="314">128 ~ 159</text>
+  <path class="ln" d="M530 350 L530 330"/>
+  <path class="ln" d="M530 330 L524 340 M530 330 L536 340"/>
+  <text x="542" y="350">100이 들어 있는 구간</text>
+</svg>

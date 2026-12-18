@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="t d">
+  <title id="t">STP 루트 브리지와 포트 역할 선출</title>
+  <desc id="d">스위치 3대가 삼각형으로 연결된 구성에서 MAC 주소가 가장 낮은 SW1이 루트 브리지가 되고, SW2와 SW3 사이 링크에서 SW3 쪽 포트가 차단되는 과정</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 12px; fill: #52606d; }
+    .root { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 2; }
+    .sw { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .ln { stroke: #52606d; stroke-width: 2; fill: none; }
+    .blk { stroke: #c62828; stroke-width: 2.4; fill: none; }
+    .rp { font-weight: 700; fill: #1e6fb8; }
+    .dp { font-weight: 700; fill: #2e7d32; }
+    .bk { font-weight: 700; fill: #c62828; }
+  </style>
+  <rect width="900" height="380" fill="#ffffff"/>
+  <path class="ln" d="M390 130 L150 250"/>
+  <path class="ln" d="M510 130 L750 250"/>
+  <path class="ln" d="M260 290 L640 290"/>
+  <path class="blk" d="M626 280 L638 300 M638 280 L626 300"/>
+  <rect class="root" x="340" y="50" width="220" height="80"/>
+  <text class="head" x="356" y="72">SW1 (루트 브리지)</text>
+  <text x="356" y="95">우선순위 32769</text>
+  <text x="356" y="114">MAC aaaa.0001</text>
+  <rect class="sw" x="40" y="250" width="220" height="80"/>
+  <text class="head" x="56" y="272">SW2</text>
+  <text x="56" y="295">우선순위 32769</text>
+  <text x="56" y="314">MAC aaaa.0002</text>
+  <rect class="sw" x="640" y="250" width="220" height="80"/>
+  <text class="head" x="656" y="272">SW3</text>
+  <text x="656" y="295">우선순위 32769</text>
+  <text x="656" y="314">MAC aaaa.0003</text>
+  <text class="small" x="255" y="178" text-anchor="end">1Gbps, 비용 4</text>
+  <text class="small" x="645" y="178">1Gbps, 비용 4</text>
+  <text class="small" x="450" y="280" text-anchor="middle">100Mbps, 비용 19</text>
+  <text class="dp" x="396" y="150">DP</text>
+  <text class="rp" x="160" y="242">RP</text>
+  <text class="dp" x="504" y="150" text-anchor="end">DP</text>
+  <text class="rp" x="742" y="242">RP</text>
+  <text class="dp" x="268" y="312">DP</text>
+  <text class="bk" x="632" y="312" text-anchor="end">차단</text>
+  <text class="small" x="450" y="362" text-anchor="middle">SW2와 SW3의 루트 경로 비용은 둘 다 4이다. 브리지 ID가 낮은 SW2 쪽이 DP가 되고 SW3 쪽이 차단된다.</text>
+</svg>

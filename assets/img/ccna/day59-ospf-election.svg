@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 335" role="img" aria-labelledby="t d">
+  <title id="t">OSPF DR과 BDR 선출</title>
+  <desc id="d">같은 이더넷 세그먼트에 있는 라우터 4대의 우선순위와 라우터 ID를 비교해 R3가 DR, R2가 BDR이 되고 우선순위 0인 R4는 후보에서 빠지는 과정</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 12px; fill: #52606d; }
+    .rt { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .dr { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 2; }
+    .bdr { fill: #e3f2fd; stroke: #1e6fb8; stroke-width: 2; }
+    .no { fill: #fff4e5; stroke: #ef6c00; stroke-width: 1.5; }
+    .bus { stroke: #37474f; stroke-width: 6; fill: none; }
+    .ln { stroke: #52606d; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="900" height="335" fill="#ffffff"/>
+  <rect class="rt" x="50" y="20" width="170" height="80"/>
+  <text class="head" x="64" y="42">R1</text><text x="64" y="64">우선순위 1</text><text x="64" y="84">RID 1.1.1.1</text>
+  <rect class="rt" x="270" y="20" width="170" height="80"/>
+  <text class="head" x="284" y="42">R2</text><text x="284" y="64">우선순위 1</text><text x="284" y="84">RID 2.2.2.2</text>
+  <rect class="rt" x="490" y="20" width="170" height="80"/>
+  <text class="head" x="504" y="42">R3</text><text x="504" y="64">우선순위 100</text><text x="504" y="84">RID 3.3.3.3</text>
+  <rect class="rt" x="710" y="20" width="170" height="80"/>
+  <text class="head" x="724" y="42">R4</text><text x="724" y="64">우선순위 0</text><text x="724" y="84">RID 4.4.4.4</text>
+  <path class="ln" d="M135 100 L135 150"/><path class="ln" d="M355 100 L355 150"/><path class="ln" d="M575 100 L575 150"/><path class="ln" d="M795 100 L795 150"/>
+  <path class="bus" d="M40 150 L890 150"/>
+  <path class="ln" d="M135 150 L135 190"/><path class="ln" d="M355 150 L355 190"/><path class="ln" d="M575 150 L575 190"/><path class="ln" d="M795 150 L795 190"/>
+  <rect class="no" x="50" y="190" width="170" height="44"/><text x="64" y="217">DROther</text>
+  <rect class="bdr" x="270" y="190" width="170" height="44"/><text class="head" x="284" y="217">BDR</text>
+  <rect class="dr" x="490" y="190" width="170" height="44"/><text class="head" x="504" y="217">DR</text>
+  <rect class="no" x="710" y="190" width="170" height="44"/><text x="724" y="217">DROther (후보 아님)</text>
+  <text x="50" y="268">1. 우선순위가 가장 높은 라우터가 DR, 그다음이 BDR이다. 0은 후보에서 빠진다.</text>
+  <text x="50" y="290">2. 우선순위가 같으면 라우터 ID가 높은 쪽이 앞선다. R1과 R2 중 R2가 BDR이 된다.</text>
+  <text x="50" y="312">3. 선출은 비선점이다. 나중에 우선순위가 높은 라우터가 와도 현재 DR은 바뀌지 않는다.</text>
+</svg>
