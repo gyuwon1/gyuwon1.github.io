@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d">
+  <title id="t">인터페이스 Status와 Protocol 조합 읽기</title>
+  <desc id="d">show ip interface brief에서 Status와 Protocol 값의 네 가지 조합별 의미와 조치를 정리한 표</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .head { font-size: 14px; font-weight: 700; }
+    .small { font-size: 12px; fill: #52606d; }
+    .ok { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .warn { fill: #fff4e5; stroke: #ef8f00; stroke-width: 1.5; }
+    .bad { fill: #fdecea; stroke: #c62828; stroke-width: 1.5; }
+    .hd { fill: #eceff1; stroke: #78909c; stroke-width: 1.5; }
+    .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 13px; }
+  </style>
+  <rect width="900" height="360" fill="#ffffff"/>
+  <rect class="hd" x="30" y="20" width="840" height="36"/>
+  <text class="head" x="46" y="43">Status</text>
+  <text class="head" x="256" y="43">Protocol</text>
+  <text class="head" x="386" y="43">의미와 조치</text>
+  <rect class="ok" x="30" y="56" width="840" height="56"/>
+  <text class="mono" x="46" y="89">up</text>
+  <text class="mono" x="256" y="89">up</text>
+  <text x="386" y="89">정상. 1계층과 2계층이 모두 동작한다</text>
+  <rect class="warn" x="30" y="112" width="840" height="56"/>
+  <text class="mono" x="46" y="145">administratively down</text>
+  <text class="mono" x="256" y="145">down</text>
+  <text x="386" y="145">shutdown으로 내려 둔 상태. no shutdown으로 올린다</text>
+  <rect class="warn" x="30" y="168" width="840" height="56"/>
+  <text class="mono" x="46" y="201">up</text>
+  <text class="mono" x="256" y="201">down</text>
+  <text x="386" y="193">회선은 연결됐지만 2계층에서 막힌 상태</text>
+  <text class="small" x="386" y="212">시리얼의 캡슐화 불일치, 클럭 미설정, 상대 설정 오류</text>
+  <rect class="bad" x="30" y="224" width="840" height="56"/>
+  <text class="mono" x="46" y="257">down</text>
+  <text class="mono" x="256" y="257">down</text>
+  <text x="386" y="249">1계층 문제. 케이블 불량이나 미연결, 상대 포트가 꺼짐</text>
+  <text class="small" x="386" y="268">상대 장비 전원, 속도와 듀플렉스, err-disabled도 확인한다</text>
+  <text class="small" x="30" y="312">err-disabled 포트도 show ip interface brief에서는 down/down으로 보인다.</text>
+  <text class="small" x="30" y="332">show interfaces status로 보면 err-disabled라고 따로 표시된다.</text>
+</svg>

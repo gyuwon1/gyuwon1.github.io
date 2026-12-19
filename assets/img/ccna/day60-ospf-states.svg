@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="t d">
+  <title id="t">OSPF 이웃 상태와 멈추는 지점</title>
+  <desc id="d">OSPF 이웃이 Down에서 Full까지 일곱 단계로 진행되는 과정과, 단계마다 의미 및 어디서 멈추면 어떤 원인을 의심하는지를 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .st { font-weight: 700; font-size: 14px; }
+    .red { fill: #c62828; }
+    .grn { fill: #2e7d32; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .boxg { fill: #e6f4ea; stroke: #2e7d32; stroke-width: 1.5; }
+    .ar { stroke: #52606d; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect width="900" height="440" fill="#ffffff"/>
+  <text x="40" y="30" style="font-weight:700">상태</text>
+  <text x="180" y="30" style="font-weight:700">의미</text>
+  <text x="580" y="30" style="font-weight:700">멈췄을 때</text>
+
+  <rect class="box" x="40" y="44" width="110" height="34"/>
+  <text class="st" x="95" y="66" text-anchor="middle">Down</text>
+  <text x="180" y="66">상대 Hello를 받지 못함</text>
+  <text class="red" x="580" y="58">타이머, 영역, 마스크, 인증이</text>
+  <text class="red" x="580" y="76">다르면 이웃 목록에 안 나온다</text>
+  <path class="ar" d="M95 78 L95 100 M90 94 L95 100 L100 94"/>
+
+  <rect class="box" x="40" y="100" width="110" height="34"/>
+  <text class="st" x="95" y="122" text-anchor="middle">Init</text>
+  <text x="180" y="122">Hello 수신, 내 ID는 아직 상대 목록에 없음</text>
+  <text class="red" x="580" y="114">한쪽 방향만 통할 때(ACL 등)</text>
+  <text class="red" x="580" y="132">여기에 머문다</text>
+  <path class="ar" d="M95 134 L95 156 M90 150 L95 156 L100 150"/>
+
+  <rect class="box" x="40" y="156" width="110" height="34"/>
+  <text class="st" x="95" y="178" text-anchor="middle">2-Way</text>
+  <text x="180" y="178">서로의 ID가 상대 Hello에 보임, 양방향 확인</text>
+  <text class="grn" x="580" y="178">DROther끼리는 여기가 정상</text>
+  <path class="ar" d="M95 190 L95 212 M90 206 L95 212 L100 206"/>
+
+  <rect class="box" x="40" y="212" width="110" height="34"/>
+  <text class="st" x="95" y="234" text-anchor="middle">ExStart</text>
+  <text x="180" y="234">마스터와 슬레이브를 정함</text>
+  <text class="red" x="580" y="226">MTU가 다르면 ExStart나</text>
+  <text class="red" x="580" y="244">Exchange에서 멈춘다</text>
+  <path class="ar" d="M95 246 L95 268 M90 262 L95 268 L100 262"/>
+
+  <rect class="box" x="40" y="268" width="110" height="34"/>
+  <text class="st" x="95" y="290" text-anchor="middle">Exchange</text>
+  <text x="180" y="290">DBD로 LSDB 요약을 교환</text>
+  <path class="ar" d="M95 302 L95 324 M90 318 L95 324 L100 318"/>
+
+  <rect class="box" x="40" y="324" width="110" height="34"/>
+  <text class="st" x="95" y="346" text-anchor="middle">Loading</text>
+  <text x="180" y="346">LSR과 LSU로 부족한 LSA를 받음</text>
+  <path class="ar" d="M95 358 L95 380 M90 374 L95 380 L100 374"/>
+
+  <rect class="boxg" x="40" y="380" width="110" height="34"/>
+  <text class="st" x="95" y="402" text-anchor="middle">Full</text>
+  <text x="180" y="402">LSDB 동기화 완료</text>
+  <text class="grn" x="580" y="394">DR/BDR, 점대점 이웃은</text>
+  <text class="grn" x="580" y="412">여기까지 가는 것이 정상</text>
+</svg>

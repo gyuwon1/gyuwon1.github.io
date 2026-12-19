@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="t d">
+  <title id="t">show ip route 한 줄 읽는 법</title>
+  <desc id="d">OSPF로 배운 경로 한 줄을 출처 코드, 목적지, AD와 메트릭, 다음 홉, 유지 시간, 출구 인터페이스로 나누어 설명하고 주요 코드와 선택 순서를 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .small { font-size: 12px; fill: #52606d; }
+    .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 16px; }
+    .lab { font-weight: 700; }
+    .bar { stroke-width: 3; }
+    .ld { stroke: #78909c; stroke-width: 1; fill: none; }
+  </style>
+  <rect width="900" height="340" fill="#ffffff"/>
+  <text class="lab" x="40" y="34" fill="#6a1b9a" style="fill:#6a1b9a">출처: O는 OSPF</text>
+  <text class="lab" x="203" y="34" style="fill:#1e6fb8">AD 110, 메트릭 2</text>
+  <text class="lab" x="414" y="34" style="fill:#52606d">경로 유지 시간</text>
+  <path class="ld" d="M45 42 L45 86 M208 42 L208 86 M419 42 L419 86"/>
+  <text class="mono" x="40" y="108" textLength="643" lengthAdjust="spacingAndGlyphs">O    10.2.0.0/24 [110/2] via 10.0.0.2, 00:12:40, GigabitEthernet0/1</text>
+  <path class="bar" d="M40 116 L50 116" stroke="#6a1b9a"/>
+  <path class="bar" d="M88 116 L194 116" stroke="#2e7d32"/>
+  <path class="bar" d="M203 116 L270 116" stroke="#1e6fb8"/>
+  <path class="bar" d="M280 116 L392 116" stroke="#ef8f00"/>
+  <path class="bar" d="M414 116 L501 116" stroke="#52606d"/>
+  <path class="bar" d="M510 116 L683 116" stroke="#c62828"/>
+  <path class="ld" d="M93 120 L93 152 M285 120 L285 152 M515 120 L515 152"/>
+  <text class="lab" x="88" y="170" style="fill:#2e7d32">목적지 네트워크</text>
+  <text class="lab" x="280" y="170" style="fill:#ef8f00">다음 홉 10.0.0.2</text>
+  <text class="lab" x="510" y="170" style="fill:#c62828">나가는 인터페이스</text>
+  <text class="lab" x="40" y="215">주요 코드</text>
+  <text x="40" y="236">C 직접 연결   L 내 인터페이스 주소(/32)   S 정적   S* 정적 디폴트</text>
+  <text x="40" y="256">O 같은 영역의 OSPF   O IA 다른 영역   O E2 외부에서 들어온 경로</text>
+  <text class="lab" x="40" y="292">경로 선택 순서</text>
+  <text x="40" y="313">1. 가장 긴 접두사   2. 같은 접두사면 AD가 낮은 쪽   3. 같은 출처면 메트릭이 낮은 쪽</text>
+</svg>
