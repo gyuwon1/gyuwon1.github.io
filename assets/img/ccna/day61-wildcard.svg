@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="t d">
+  <title id="t">서브넷 마스크와 와일드카드 마스크</title>
+  <desc id="d">서브넷 마스크를 255.255.255.255에서 빼면 와일드카드 마스크가 되는 규칙과, 마스크별 ACL 조건 예시 및 일치 범위를 정리한 표</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .mono { font-family: "D2Coding", Consolas, monospace; font-size: 13px; }
+    .gray { fill: #7b8794; }
+    .hd { fill: #e4e7eb; stroke: #78909c; stroke-width: 1; }
+    .row { fill: #f8f9fa; stroke: #cbd2d9; stroke-width: 1; }
+  </style>
+  <rect width="900" height="380" fill="#ffffff"/>
+  <text class="h" x="30" y="30">와일드카드 = 255.255.255.255 - 서브넷 마스크</text>
+  <text class="gray" x="30" y="52">0인 비트는 반드시 일치, 1인 비트는 무시한다</text>
+
+  <rect class="hd" x="30" y="70" width="840" height="30"/>
+  <text class="h" x="42" y="90">서브넷 마스크</text>
+  <text class="h" x="240" y="90">와일드카드</text>
+  <text class="h" x="400" y="90">ACL 조건 예시</text>
+  <text class="h" x="680" y="90">일치하는 범위</text>
+
+  <rect class="row" x="30" y="100" width="840" height="34"/>
+  <text class="mono" x="42" y="122">255.255.255.0</text>
+  <text class="mono" x="240" y="122">0.0.0.255</text>
+  <text class="mono" x="400" y="122">192.168.10.0 0.0.0.255</text>
+  <text class="mono" x="680" y="122">10.0 ~ 10.255</text>
+
+  <rect class="row" x="30" y="134" width="840" height="34"/>
+  <text class="mono" x="42" y="156">255.255.255.192</text>
+  <text class="mono" x="240" y="156">0.0.0.63</text>
+  <text class="mono" x="400" y="156">192.168.10.64 0.0.0.63</text>
+  <text class="mono" x="680" y="156">10.64 ~ 10.127</text>
+
+  <rect class="row" x="30" y="168" width="840" height="34"/>
+  <text class="mono" x="42" y="190">255.255.255.240</text>
+  <text class="mono" x="240" y="190">0.0.0.15</text>
+  <text class="mono" x="400" y="190">192.168.10.32 0.0.0.15</text>
+  <text class="mono" x="680" y="190">10.32 ~ 10.47</text>
+
+  <rect class="row" x="30" y="202" width="840" height="34"/>
+  <text class="mono" x="42" y="224">255.255.255.255</text>
+  <text class="mono" x="240" y="224">0.0.0.0</text>
+  <text class="mono" x="400" y="224">host 192.168.10.5</text>
+  <text x="680" y="224">호스트 한 대</text>
+
+  <rect class="row" x="30" y="236" width="840" height="34"/>
+  <text class="mono" x="42" y="258">0.0.0.0</text>
+  <text class="mono" x="240" y="258">255.255.255.255</text>
+  <text class="mono" x="400" y="258">any</text>
+  <text x="680" y="258">모든 주소</text>
+
+  <text class="h" x="30" y="304">적용 위치</text>
+  <text x="30" y="328">표준 ACL은 출발지 주소만 보므로 목적지에 가까운 곳에 둔다</text>
+  <text x="30" y="352">확장 ACL은 출발지, 목적지, 프로토콜, 포트를 보므로 출발지에 가까운 곳에 둔다</text>
+</svg>

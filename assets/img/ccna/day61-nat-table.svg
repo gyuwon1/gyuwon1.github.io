@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" role="img" aria-labelledby="t d">
+  <title id="t">NAT 변환 테이블의 네 가지 주소</title>
+  <desc id="d">내부 PC가 외부 서버로 접속할 때 라우터가 출발지 주소를 바꾸는 과정과, show ip nat translations의 Inside local, Inside global, Outside local, Outside global 의미를 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .s { font-size: 12px; }
+    .mono { font-family: "D2Coding", Consolas, monospace; font-size: 13px; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .rt { fill: #e3f2fd; stroke: #1565c0; stroke-width: 1.5; }
+    .hd { fill: #e4e7eb; stroke: #78909c; stroke-width: 1; }
+    .row { fill: #f8f9fa; stroke: #cbd2d9; stroke-width: 1; }
+    .ar { stroke: #52606d; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect width="900" height="390" fill="#ffffff"/>
+  <rect class="box" x="30" y="50" width="170" height="70"/>
+  <text class="h" x="115" y="80" text-anchor="middle">내부 PC</text>
+  <text class="mono s" x="115" y="100" text-anchor="middle">192.168.1.10</text>
+  <rect class="rt" x="370" y="40" width="160" height="90"/>
+  <text class="h" x="450" y="68" text-anchor="middle">라우터</text>
+  <text class="s" x="450" y="90" text-anchor="middle">Gi0/0 ip nat inside</text>
+  <text class="s" x="450" y="110" text-anchor="middle">Gi0/1 ip nat outside</text>
+  <rect class="box" x="700" y="50" width="170" height="70"/>
+  <text class="h" x="785" y="80" text-anchor="middle">외부 서버</text>
+  <text class="mono s" x="785" y="100" text-anchor="middle">198.51.100.5</text>
+
+  <path class="ar" d="M200 85 L370 85 M363 80 L370 85 L363 90"/>
+  <path class="ar" d="M530 85 L700 85 M693 80 L700 85 L693 90"/>
+  <text class="s gray" x="285" y="72" text-anchor="middle">변환 전</text>
+  <text class="mono s" x="285" y="108" text-anchor="middle">192.168.1.10:51000</text>
+  <text class="s gray" x="615" y="72" text-anchor="middle">변환 후</text>
+  <text class="mono s" x="615" y="108" text-anchor="middle">203.0.113.2:1025</text>
+
+  <text class="h" x="30" y="170">show ip nat translations의 네 열</text>
+  <rect class="hd" x="30" y="185" width="840" height="30"/>
+  <text class="h" x="42" y="205">열</text>
+  <text class="h" x="210" y="205">의미</text>
+  <text class="h" x="620" y="205">이 예에서의 값</text>
+  <rect class="row" x="30" y="215" width="840" height="34"/>
+  <text x="42" y="237">Inside local</text>
+  <text x="210" y="237">내부 호스트의 실제(사설) 주소</text>
+  <text class="mono" x="620" y="237">192.168.1.10:51000</text>
+  <rect class="row" x="30" y="249" width="840" height="34"/>
+  <text x="42" y="271">Inside global</text>
+  <text x="210" y="271">외부에서 보이는 내부 호스트 주소</text>
+  <text class="mono" x="620" y="271">203.0.113.2:1025</text>
+  <rect class="row" x="30" y="283" width="840" height="34"/>
+  <text x="42" y="305">Outside local</text>
+  <text x="210" y="305">내부에서 보이는 외부 호스트 주소</text>
+  <text class="mono" x="620" y="305">198.51.100.5:80</text>
+  <rect class="row" x="30" y="317" width="840" height="34"/>
+  <text x="42" y="339">Outside global</text>
+  <text x="210" y="339">외부 호스트의 실제 주소</text>
+  <text class="mono" x="620" y="339">198.51.100.5:80</text>
+  <text class="gray" x="30" y="376">기본 NAT에서는 Outside local과 Outside global이 같다. 변환되는 쪽은 내부 호스트이다</text>
+</svg>
