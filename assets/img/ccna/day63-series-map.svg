@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="t d">
+  <title id="t">CCNA 시리즈 지도 Day 1~63</title>
+  <desc id="d">1부부터 7부까지 일곱 구간의 범위와 주제, 그리고 7부의 복습, 실전 문제, 약점 보완, 오답 유형 정리 구성을 나타낸 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .bar { fill: #4a78b5; }
+    .bar2 { fill: #2f6f5e; }
+    .ar { stroke: #52606d; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect width="900" height="340" fill="#ffffff"/>
+  <text class="h" x="30" y="28">63일 동안 지나온 범위</text>
+
+  <rect class="box" x="28" y="45" width="112" height="100"/>
+  <rect class="bar" x="28" y="45" width="112" height="28"/>
+  <text class="hw" x="40" y="64">1부</text>
+  <text x="40" y="96">Day 1~10</text>
+  <text x="40" y="118">네트워크 기초</text>
+
+  <rect class="box" x="150" y="45" width="112" height="100"/>
+  <rect class="bar" x="150" y="45" width="112" height="28"/>
+  <text class="hw" x="162" y="64">2부</text>
+  <text x="162" y="96">Day 11~20</text>
+  <text x="162" y="118">스위칭</text>
+
+  <rect class="box" x="272" y="45" width="112" height="100"/>
+  <rect class="bar" x="272" y="45" width="112" height="28"/>
+  <text class="hw" x="284" y="64">3부</text>
+  <text x="284" y="96">Day 21~27</text>
+  <text x="284" y="118">라우팅</text>
+
+  <rect class="box" x="394" y="45" width="112" height="100"/>
+  <rect class="bar" x="394" y="45" width="112" height="28"/>
+  <text class="hw" x="406" y="64">4부</text>
+  <text x="406" y="96">Day 28~32</text>
+  <text x="406" y="118">IP 서비스</text>
+
+  <rect class="box" x="516" y="45" width="112" height="100"/>
+  <rect class="bar" x="516" y="45" width="112" height="28"/>
+  <text class="hw" x="528" y="64">5부</text>
+  <text x="528" y="96">Day 33~40</text>
+  <text x="528" y="118">보안</text>
+
+  <rect class="box" x="638" y="45" width="112" height="100"/>
+  <rect class="bar" x="638" y="45" width="112" height="28"/>
+  <text class="hw" x="650" y="64">6부</text>
+  <text x="650" y="96">Day 41~46</text>
+  <text x="650" y="118">무선, 자동화</text>
+
+  <rect class="box" x="760" y="45" width="112" height="100"/>
+  <rect class="bar2" x="760" y="45" width="112" height="28"/>
+  <text class="hw" x="772" y="64">7부</text>
+  <text x="772" y="96">Day 47~63</text>
+  <text x="772" y="118">복습, 실전,</text>
+  <text x="772" y="136">약점 보완</text>
+
+  <path class="ar" d="M816 145 L816 175 M811 170 L816 175 L821 170"/>
+  <text class="h" x="30" y="196">7부 구성</text>
+
+  <rect class="box" x="30" y="210" width="200" height="90"/>
+  <text class="h" x="44" y="236">Day 47~51</text>
+  <text x="44" y="260">부별 복습</text>
+  <text x="44" y="280">1부부터 5부까지</text>
+
+  <rect class="box" x="244" y="210" width="200" height="90"/>
+  <text class="h" x="258" y="236">Day 52~55</text>
+  <text x="258" y="260">전 범위 실전 문제</text>
+  <text x="258" y="280">장애 추적, 설계</text>
+
+  <rect class="box" x="458" y="210" width="200" height="90"/>
+  <text class="h" x="472" y="236">Day 56~62</text>
+  <text x="472" y="260">약점 보완</text>
+  <text x="472" y="280">출력 읽기, 모의 문제</text>
+
+  <rect class="box" x="672" y="210" width="198" height="90"/>
+  <text class="h" x="686" y="236">Day 63</text>
+  <text x="686" y="260">오답 유형 정리</text>
+  <text x="686" y="280">혼동 쌍 재점검</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="t d">
+  <title id="t">오답 유형 네 가지와 대처</title>
+  <desc id="d">계산 실수, 규칙 순서 혼동, 출력 읽기 오류, 개념 혼동의 네 유형별로 틀린 모습과 대처 방법을 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .bar { fill: #4a78b5; }
+  </style>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text class="h" x="30" y="28">틀린 문제를 네 유형으로 나눈다</text>
+
+  <rect class="box" x="30" y="45" width="200" height="190"/>
+  <rect class="bar" x="30" y="45" width="200" height="32"/>
+  <text class="hw" x="44" y="66">1. 계산 실수</text>
+  <text class="gray" x="44" y="100">틀린 모습</text>
+  <text x="44" y="120">범위가 한 칸 어긋남</text>
+  <text class="gray" x="44" y="155">대처</text>
+  <text x="44" y="175">블록 크기로 다시 풀고</text>
+  <text x="44" y="195">다음 네트워크로 검산</text>
+
+  <rect class="box" x="245" y="45" width="200" height="190"/>
+  <rect class="bar" x="245" y="45" width="200" height="32"/>
+  <text class="hw" x="259" y="66">2. 규칙 순서 혼동</text>
+  <text class="gray" x="259" y="100">틀린 모습</text>
+  <text x="259" y="120">선출 기준을 거꾸로 적용</text>
+  <text class="gray" x="259" y="155">대처</text>
+  <text x="259" y="175">비교 순서를 표로 만들어</text>
+  <text x="259" y="195">소리 내어 읽는다</text>
+
+  <rect class="box" x="460" y="45" width="200" height="190"/>
+  <rect class="bar" x="460" y="45" width="200" height="32"/>
+  <text class="hw" x="474" y="66">3. 출력 읽기 오류</text>
+  <text class="gray" x="474" y="100">틀린 모습</text>
+  <text x="474" y="120">열이나 방향을 놓침</text>
+  <text class="gray" x="474" y="155">대처</text>
+  <text x="474" y="175">인터페이스, 방향, 상태에</text>
+  <text x="474" y="195">먼저 표시하고 읽는다</text>
+
+  <rect class="box" x="675" y="45" width="195" height="190"/>
+  <rect class="bar" x="675" y="45" width="195" height="32"/>
+  <text class="hw" x="689" y="66">4. 개념 혼동</text>
+  <text class="gray" x="689" y="100">틀린 모습</text>
+  <text x="689" y="120">비슷한 두 기술을 바꿈</text>
+  <text class="gray" x="689" y="155">대처</text>
+  <text x="689" y="175">둘의 차이를 한 줄로</text>
+  <text x="689" y="195">적어 짝으로 외운다</text>
+
+  <text x="30" y="268">오답마다 유형 하나를 붙이고, 가장 많이 나온 유형부터 다시 푼다.</text>
+</svg>

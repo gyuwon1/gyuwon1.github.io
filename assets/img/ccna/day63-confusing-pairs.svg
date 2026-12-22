@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d">
+  <title id="t">자주 혼동하는 개념 짝</title>
+  <desc id="d">표준 ACL과 확장 ACL, 정적 NAT와 PAT, TCP와 UDP, LACP 모드, STP 포트 역할, OSPF 규칙을 짝으로 비교한 표</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .row { fill: #f8f9fa; stroke: #b0bec5; stroke-width: 1; }
+    .bar { fill: #4a78b5; }
+  </style>
+  <rect width="900" height="400" fill="#ffffff"/>
+  <rect class="bar" x="30" y="20" width="840" height="32"/>
+  <text class="hw" x="42" y="41">항목</text>
+  <text class="hw" x="152" y="41">앞쪽</text>
+  <text class="hw" x="522" y="41">뒤쪽</text>
+
+  <rect class="row" x="30" y="52" width="840" height="52"/>
+  <text class="h" x="42" y="82">ACL 위치</text>
+  <text x="152" y="73">표준 ACL: 출발지 주소만 검사</text>
+  <text x="152" y="93">목적지 가까이에 적용</text>
+  <text x="522" y="73">확장 ACL: 프로토콜, 주소, 포트 검사</text>
+  <text x="522" y="93">출발지 가까이에 적용</text>
+
+  <rect class="row" x="30" y="104" width="840" height="52"/>
+  <text class="h" x="42" y="134">NAT</text>
+  <text x="152" y="125">정적 NAT: 내부 주소 하나에 공인</text>
+  <text x="152" y="145">주소 하나를 고정으로 매핑</text>
+  <text x="522" y="125">PAT: 공인 주소 하나를 포트 번호로</text>
+  <text x="522" y="145">나누어 여러 호스트가 공유</text>
+
+  <rect class="row" x="30" y="156" width="840" height="52"/>
+  <text class="h" x="42" y="186">TCP, UDP</text>
+  <text x="152" y="177">TCP: 연결 설정(3-way), 순서와</text>
+  <text x="152" y="197">재전송을 보장</text>
+  <text x="522" y="177">UDP: 연결 없음, 헤더가 작고</text>
+  <text x="522" y="197">복구는 애플리케이션 몫</text>
+
+  <rect class="row" x="30" y="208" width="840" height="52"/>
+  <text class="h" x="42" y="238">LACP</text>
+  <text x="152" y="229">active: 먼저 협상을 시작한다</text>
+  <text x="152" y="249">passive: 상대가 시작하면 응답</text>
+  <text x="522" y="229">양쪽이 모두 passive이면</text>
+  <text x="522" y="249">채널이 만들어지지 않는다</text>
+
+  <rect class="row" x="30" y="260" width="840" height="52"/>
+  <text class="h" x="42" y="290">STP 포트</text>
+  <text x="152" y="281">루트 포트: 루트 브리지로 가는</text>
+  <text x="152" y="301">최단 경로 포트, 비루트 스위치마다 1개</text>
+  <text x="522" y="281">지정 포트: 세그먼트마다 1개,</text>
+  <text x="522" y="301">루트에 더 가까운 쪽 스위치의 포트</text>
+
+  <rect class="row" x="30" y="312" width="840" height="52"/>
+  <text class="h" x="42" y="342">OSPF</text>
+  <text x="152" y="333">인접 조건: 서브넷, 영역, Hello/Dead</text>
+  <text x="152" y="353">간격, 인증이 같아야 한다</text>
+  <text x="522" y="333">우선순위 0이면 DR/BDR 후보에서</text>
+  <text x="522" y="353">제외된다</text>
+</svg>
