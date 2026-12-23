@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-labelledby="t d">
+  <title id="t">시뮬레이션 문제를 푸는 순서</title>
+  <desc id="d">조건 읽기, 현재 상태 확인, 계층별 원인 좁히기, 수정, 재확인의 다섯 단계를 화살표로 이은 흐름도</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .bar { fill: #4a78b5; }
+    .line { stroke: #78909c; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect width="900" height="250" fill="#ffffff"/>
+  <text class="h" x="30" y="28">시뮬레이션 문제를 푸는 순서</text>
+  <rect class="box" x="30" y="60" width="150" height="110"/><rect class="bar" x="30" y="60" width="150" height="30"/>
+  <text class="hw" x="44" y="80">1. 조건</text>
+  <text x="44" y="112">요구 사항과</text><text x="44" y="132">바꾸면 안 되는</text><text x="44" y="152">것을 적는다</text>
+  <path class="line" d="M180 115 L204 115"/><path class="line" d="M204 115 L196 109 M204 115 L196 121"/>
+  <rect class="box" x="204" y="60" width="150" height="110"/><rect class="bar" x="204" y="60" width="150" height="30"/>
+  <text class="hw" x="218" y="80">2. 현재 상태</text>
+  <text x="218" y="112">show 명령으로</text><text x="218" y="132">설정과 상태를</text><text x="218" y="152">읽는다</text>
+  <path class="line" d="M354 115 L378 115"/><path class="line" d="M378 115 L370 109 M378 115 L370 121"/>
+  <rect class="box" x="378" y="60" width="150" height="110"/><rect class="bar" x="378" y="60" width="150" height="30"/>
+  <text class="hw" x="392" y="80">3. 원인 좁히기</text>
+  <text x="392" y="112">물리, 링크, IP,</text><text x="392" y="132">라우팅 순으로</text><text x="392" y="152">아래부터 본다</text>
+  <path class="line" d="M528 115 L552 115"/><path class="line" d="M552 115 L544 109 M552 115 L544 121"/>
+  <rect class="box" x="552" y="60" width="150" height="110"/><rect class="bar" x="552" y="60" width="150" height="30"/>
+  <text class="hw" x="566" y="80">4. 수정</text>
+  <text x="566" y="112">원인 한 곳만</text><text x="566" y="132">고친다</text><text x="566" y="152">여러 곳 금지</text>
+  <path class="line" d="M702 115 L726 115"/><path class="line" d="M726 115 L718 109 M726 115 L718 121"/>
+  <rect class="box" x="726" y="60" width="144" height="110"/><rect class="bar" x="726" y="60" width="144" height="30"/>
+  <text class="hw" x="740" y="80">5. 재확인</text>
+  <text x="740" y="112">같은 show로</text><text x="740" y="132">결과를 확인한다</text>
+  <text class="gray" x="30" y="215">저장 명령이 요구되는 문제도 있으므로 조건에 저장이 있는지 먼저 본다</text>
+</svg>

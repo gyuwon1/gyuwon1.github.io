@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title id="t">시험 직전에 훑을 숫자와 선출 규칙</title>
+  <desc id="d">관리 거리 표, 자주 나오는 포트 번호 표, 스패닝 트리 루트 브리지와 OSPF DR 선출 기준을 한 장에 모은 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .bar { fill: #4a78b5; }
+    .line { stroke: #78909c; stroke-width: 1.5; fill: none; }
+    .cell { fill: #ffffff; stroke: #cfd8dc; stroke-width: 1; }
+  </style>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text class="h" x="30" y="28">한 장으로 훑는 숫자와 규칙</text>
+
+  <rect class="bar" x="30" y="45" width="260" height="30"/>
+  <text class="hw" x="44" y="65">관리 거리 (낮을수록 우선)</text>
+  <rect class="cell" x="30" y="75" width="260" height="28"/><text x="44" y="94">직접 연결</text><text x="240" y="94">0</text>
+  <rect class="cell" x="30" y="103" width="260" height="28"/><text x="44" y="122">정적 라우트</text><text x="240" y="122">1</text>
+  <rect class="cell" x="30" y="131" width="260" height="28"/><text x="44" y="150">EIGRP (내부)</text><text x="240" y="150">90</text>
+  <rect class="cell" x="30" y="159" width="260" height="28"/><text x="44" y="178">OSPF</text><text x="240" y="178">110</text>
+  <rect class="cell" x="30" y="187" width="260" height="28"/><text x="44" y="206">RIP</text><text x="240" y="206">120</text>
+
+  <rect class="bar" x="320" y="45" width="260" height="30"/>
+  <text class="hw" x="334" y="65">포트 번호</text>
+  <rect class="cell" x="320" y="75" width="260" height="28"/><text x="334" y="94">SSH / Telnet</text><text x="510" y="94">22 / 23</text>
+  <rect class="cell" x="320" y="103" width="260" height="28"/><text x="334" y="122">DNS / NTP</text><text x="510" y="122">53 / 123</text>
+  <rect class="cell" x="320" y="131" width="260" height="28"/><text x="334" y="150">DHCP 서버 / 클라이언트</text><text x="510" y="150">67 / 68</text>
+  <rect class="cell" x="320" y="159" width="260" height="28"/><text x="334" y="178">HTTP / HTTPS</text><text x="510" y="178">80 / 443</text>
+  <rect class="cell" x="320" y="187" width="260" height="28"/><text x="334" y="206">SNMP / Syslog</text><text x="510" y="206">161 / 514</text>
+
+  <rect class="bar" x="610" y="45" width="260" height="30"/>
+  <text class="hw" x="624" y="65">선출 규칙</text>
+  <rect class="box" x="610" y="75" width="260" height="140"/>
+  <text class="h" x="624" y="98">STP 루트 브리지</text>
+  <text x="624" y="120">낮은 우선순위, 같으면 낮은 MAC</text>
+  <text class="h" x="624" y="150">OSPF DR</text>
+  <text x="624" y="172">높은 우선순위, 같으면 높은 라우터 ID</text>
+  <text class="gray" x="624" y="198">STP는 낮은 쪽, DR은 높은 쪽</text>
+
+  <rect class="box" x="30" y="240" width="840" height="64"/>
+  <text class="h" x="44" y="264">서브넷 검산</text>
+  <text x="44" y="288">블록 크기 = 256 - 마스크 옥텟 값, 사용 가능 호스트 = 2^n - 2 (n은 호스트 비트 수)</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" role="img" aria-labelledby="t d">
+  <title id="t">시험 전날, 당일 아침, 시험 중 확인 항목</title>
+  <desc id="d">시간 순서대로 전날, 당일 아침, 시험 중 세 단계에서 확인할 항목을 나열한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .bar { fill: #4a78b5; }
+    .line { stroke: #78909c; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect width="900" height="290" fill="#ffffff"/>
+  <text class="h" x="30" y="28">시간 순서대로 확인할 항목</text>
+  <rect class="box" x="30" y="45" width="260" height="205"/>
+  <rect class="bar" x="30" y="45" width="260" height="32"/>
+  <text class="hw" x="44" y="66">전날</text>
+  <text x="44" y="102">응시 예약 시각과 장소 확인</text>
+  <text x="44" y="127">응시 안내에 적힌 신분증 준비</text>
+  <text x="44" y="152">이동 경로와 소요 시간 확인</text>
+  <text x="44" y="177">새 내용은 더 보지 않기</text>
+  <text x="44" y="202">오답 노트 한 번 읽기</text>
+  <text x="44" y="227">평소 시각에 잠자리에 들기</text>
+  <path class="line" d="M290 147 L320 147"/>
+  <path class="line" d="M320 147 L312 141 M320 147 L312 153"/>
+  <rect class="box" x="320" y="45" width="260" height="205"/>
+  <rect class="bar" x="320" y="45" width="260" height="32"/>
+  <text class="hw" x="334" y="66">당일 아침</text>
+  <text x="334" y="102">가볍게 식사하기</text>
+  <text x="334" y="127">신분증 다시 확인</text>
+  <text x="334" y="152">예약 시각보다 일찍 도착</text>
+  <text x="334" y="177">계산 공식 한 장만 훑기</text>
+  <text x="334" y="202">휴대 기기는 안내에 따라 보관</text>
+  <text x="334" y="227">긴장되면 호흡 가다듬기</text>
+  <path class="line" d="M580 147 L610 147"/>
+  <path class="line" d="M610 147 L602 141 M610 147 L602 153"/>
+  <rect class="box" x="610" y="45" width="260" height="205"/>
+  <rect class="bar" x="610" y="45" width="260" height="32"/>
+  <text class="hw" x="624" y="66">시험 중</text>
+  <text x="624" y="102">문제 끝까지 읽기</text>
+  <text x="624" y="127">조건과 출력에 먼저 표시하기</text>
+  <text x="624" y="152">소거법으로 선택지 줄이기</text>
+  <text x="624" y="177">막히면 시간 상한 정하기</text>
+  <text x="624" y="202">시뮬레이션은 시간 남기고 시작</text>
+  <text x="624" y="227">끝나기 전 남은 시간 확인</text>
+</svg>
