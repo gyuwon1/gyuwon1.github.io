@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title id="t">선택과 선출 규칙 비교표</title>
+  <desc id="d">라우팅 경로 선택, STP 루트 브리지, OSPF DR, HSRP 액티브 라우터, ACL 검사의 판단 순서와 이기는 방향을 한 표로 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .head { fill: #4a78b5; }
+    .rowa { fill: #f8f9fa; }
+    .rowb { fill: #eef2f6; }
+    .line { stroke: #cfd8dc; stroke-width: 1; }
+  </style>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text class="h" x="30" y="28">무엇을 먼저 보고, 어느 쪽이 이기는가</text>
+
+  <rect class="head" x="30" y="44" width="840" height="30"/>
+  <text class="hw" x="44" y="64">항목</text>
+  <text class="hw" x="214" y="64">판단 순서</text>
+  <text class="hw" x="704" y="64">이기는 쪽</text>
+
+  <rect class="rowa" x="30" y="74" width="840" height="44"/>
+  <text x="44" y="101">경로 선택</text>
+  <text x="214" y="101">가장 긴 접두사, 낮은 AD, 낮은 메트릭 순</text>
+  <text x="704" y="101">값이 낮은 쪽</text>
+
+  <rect class="rowb" x="30" y="118" width="840" height="44"/>
+  <text x="44" y="145">STP 루트 브리지</text>
+  <text x="214" y="145">우선순위, 같으면 MAC 주소</text>
+  <text x="704" y="145">값이 낮은 쪽</text>
+
+  <rect class="rowa" x="30" y="162" width="840" height="44"/>
+  <text x="44" y="189">OSPF DR</text>
+  <text x="214" y="189">우선순위, 같으면 라우터 ID (우선순위 0은 후보 제외)</text>
+  <text x="704" y="189">값이 높은 쪽</text>
+
+  <rect class="rowb" x="30" y="206" width="840" height="44"/>
+  <text x="44" y="233">HSRP 액티브</text>
+  <text x="214" y="233">우선순위, 같으면 IP 주소</text>
+  <text x="704" y="233">값이 높은 쪽</text>
+
+  <rect class="rowa" x="30" y="250" width="840" height="44"/>
+  <text x="44" y="277">ACL</text>
+  <text x="214" y="277">위에서부터 첫 일치 줄을 적용, 없으면 암묵적 deny</text>
+  <text x="704" y="277">먼저 일치한 줄</text>
+
+  <path class="line" d="M30 118 H870 M30 162 H870 M30 206 H870 M30 250 H870 M30 294 H870"/>
+  <text class="gray" x="30" y="318">STP는 낮은 쪽, OSPF와 HSRP는 높은 쪽이 이긴다. 방향이 반대인 점을 가장 자주 헷갈린다</text>
+</svg>

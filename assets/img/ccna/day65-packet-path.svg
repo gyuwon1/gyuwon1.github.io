@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="t d">
+  <title id="t">패킷이 지나가는 길과 장비별 판단 기준</title>
+  <desc id="d">PC에서 서버까지 스위치, 라우터, NAT 라우터를 거치며 각 장비가 무엇을 보고 무엇을 바꾸는지 나타낸 그림. 스위치는 목적지 MAC, 라우터는 목적지 IP, NAT 라우터는 출발지 주소를 본다</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .bar { fill: #4a78b5; }
+    .line { stroke: #78909c; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect width="960" height="340" fill="#ffffff"/>
+  <text class="h" x="30" y="28">패킷이 지나가는 길</text>
+
+  <rect class="box" x="21" y="52" width="150" height="190"/><rect class="bar" x="21" y="52" width="150" height="30"/>
+  <text class="hw" x="35" y="72">PC</text>
+  <text x="35" y="106">목적지 IP는 서버</text>
+  <text x="35" y="128">목적지 MAC은</text>
+  <text x="35" y="148">기본 게이트웨이</text>
+  <text x="35" y="178">MAC은 ARP로</text>
+  <text x="35" y="198">알아낸다</text>
+  <path class="line" d="M171 147 L213 147"/><path class="line" d="M213 147 L205 141 M213 147 L205 153"/>
+
+  <rect class="box" x="213" y="52" width="150" height="190"/><rect class="bar" x="213" y="52" width="150" height="30"/>
+  <text class="hw" x="227" y="72">스위치</text>
+  <text x="227" y="106">목적지 MAC만 본다</text>
+  <text x="227" y="128">MAC 테이블에서</text>
+  <text x="227" y="148">나갈 포트를 고른다</text>
+  <text x="227" y="178">없으면 플러딩</text>
+  <path class="line" d="M363 147 L405 147"/><path class="line" d="M405 147 L397 141 M405 147 L397 153"/>
+
+  <rect class="box" x="405" y="52" width="150" height="190"/><rect class="bar" x="405" y="52" width="150" height="30"/>
+  <text class="hw" x="419" y="72">라우터</text>
+  <text x="419" y="106">목적지 IP를 본다</text>
+  <text x="419" y="128">라우팅 테이블에서</text>
+  <text x="419" y="148">다음 홉을 찾는다</text>
+  <text x="419" y="178">MAC 헤더를</text>
+  <text x="419" y="198">새로 씌운다</text>
+  <path class="line" d="M555 147 L597 147"/><path class="line" d="M597 147 L589 141 M597 147 L589 153"/>
+
+  <rect class="box" x="597" y="52" width="150" height="190"/><rect class="bar" x="597" y="52" width="150" height="30"/>
+  <text class="hw" x="611" y="72">NAT 라우터</text>
+  <text x="611" y="106">ACL로 허용 확인</text>
+  <text x="611" y="128">출발지 사설 IP를</text>
+  <text x="611" y="148">공인 IP로 바꾼다</text>
+  <text x="611" y="178">PAT는 포트 번호도</text>
+  <text x="611" y="198">함께 바꾼다</text>
+  <path class="line" d="M747 147 L789 147"/><path class="line" d="M789 147 L781 141 M789 147 L781 153"/>
+
+  <rect class="box" x="789" y="52" width="150" height="190"/><rect class="bar" x="789" y="52" width="150" height="30"/>
+  <text class="hw" x="803" y="72">서버</text>
+  <text x="803" y="106">목적지 포트로</text>
+  <text x="803" y="128">서비스를 구분한다</text>
+  <text x="803" y="158">예: TCP 443은</text>
+  <text x="803" y="178">HTTPS</text>
+
+  <text x="30" y="276">목적지 IP는 처음부터 끝까지 유지되고, MAC 주소는 라우터를 지날 때마다 바뀐다.</text>
+  <text x="30" y="298">NAT를 지나는 구간에서만 출발지 IP가 바뀌고, 돌아오는 응답은 변환 테이블을 보고 되돌린다.</text>
+  <text class="gray" x="30" y="326">스위치는 IP 헤더를 보지 않고, 라우터는 MAC 테이블을 쓰지 않는다</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="t d">
+  <title id="t">CCNA 여섯 영역의 핵심 한 줄</title>
+  <desc id="d">네트워크 기초, 스위칭, 라우팅, IP 서비스, 보안, 무선과 자동화 여섯 영역에서 시험 직전에 다시 볼 핵심 규칙을 상자 하나에 네 줄씩 정리한 그림</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .b1 { fill: #4a78b5; }
+    .b2 { fill: #3d8b7a; }
+    .b3 { fill: #b5793a; }
+    .b4 { fill: #7a5ea8; }
+    .b5 { fill: #b5473a; }
+    .b6 { fill: #5f7380; }
+  </style>
+  <rect width="900" height="380" fill="#ffffff"/>
+  <text class="h" x="30" y="28">영역별 핵심 한 줄</text>
+
+  <rect class="box" x="30" y="48" width="270" height="140"/><rect class="b1" x="30" y="48" width="270" height="30"/>
+  <text class="hw" x="44" y="68">1. 네트워크 기초</text>
+  <text x="44" y="102">OSI 7계층과 캡슐화</text>
+  <text x="44" y="124">TCP는 연결형, UDP는 비연결형</text>
+  <text x="44" y="146">서브넷은 블록 크기로 계산</text>
+  <text x="44" y="168">IPv6 주소는 128비트</text>
+
+  <rect class="box" x="315" y="48" width="270" height="140"/><rect class="b2" x="315" y="48" width="270" height="30"/>
+  <text class="hw" x="329" y="68">2. 스위칭</text>
+  <text x="329" y="102">MAC 주소 테이블로 전달</text>
+  <text x="329" y="124">테이블에 없으면 플러딩</text>
+  <text x="329" y="146">VLAN은 L2 도메인을 나눔</text>
+  <text x="329" y="168">STP는 루프를 막음</text>
+
+  <rect class="box" x="600" y="48" width="270" height="140"/><rect class="b3" x="600" y="48" width="270" height="30"/>
+  <text class="hw" x="614" y="68">3. 라우팅</text>
+  <text x="614" y="102">가장 긴 접두사가 먼저</text>
+  <text x="614" y="124">같으면 AD, 그다음 메트릭</text>
+  <text x="614" y="146">OSPF는 DR과 BDR을 뽑음</text>
+  <text x="614" y="168">HSRP는 게이트웨이 이중화</text>
+
+  <rect class="box" x="30" y="208" width="270" height="140"/><rect class="b4" x="30" y="208" width="270" height="30"/>
+  <text class="hw" x="44" y="228">4. IP 서비스</text>
+  <text x="44" y="262">NAT와 PAT는 주소 변환</text>
+  <text x="44" y="284">DHCP는 DORA 네 단계</text>
+  <text x="44" y="306">DNS 53, NTP 123</text>
+  <text x="44" y="328">Syslog와 SNMP로 감시</text>
+
+  <rect class="box" x="315" y="208" width="270" height="140"/><rect class="b5" x="315" y="208" width="270" height="30"/>
+  <text class="hw" x="329" y="228">5. 보안</text>
+  <text x="329" y="262">ACL은 위에서 아래로 검사</text>
+  <text x="329" y="284">끝에 암묵적 deny가 있음</text>
+  <text x="329" y="306">포트 시큐리티, DHCP Snooping</text>
+  <text x="329" y="328">원격 접속은 Telnet 대신 SSH</text>
+
+  <rect class="box" x="600" y="208" width="270" height="140"/><rect class="b6" x="600" y="208" width="270" height="30"/>
+  <text class="hw" x="614" y="228">6. 무선과 자동화</text>
+  <text x="614" y="262">경량 AP는 CAPWAP으로 WLC에 연결</text>
+  <text x="614" y="284">WPA3는 SAE 방식</text>
+  <text x="614" y="306">REST는 GET, POST 등을 사용</text>
+  <text x="614" y="328">Ansible은 에이전트가 필요 없음</text>
+
+  <text class="gray" x="30" y="370">위 내용은 이미 다룬 규칙을 한 줄로 줄인 것이다. 헷갈리는 칸은 해당 날짜 글로 돌아가 다시 본다</text>
+</svg>
