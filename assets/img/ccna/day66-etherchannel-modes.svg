@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+  <title id="t">EtherChannel 모드 조합표</title>
+  <desc id="d">LACP는 active와 passive, PAgP는 desirable과 auto, 고정 방식은 on 모드의 조합에서 묶음이 만들어지는지 정리한 그림. 양쪽이 모두 수동 모드이면 묶이지 않고, 프로토콜을 섞을 수 없다</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .box { fill: #f8f9fa; stroke: #78909c; stroke-width: 1.5; }
+    .bar { fill: #4a78b5; }
+    .ok { fill: #2e7d32; font-weight: 700; }
+    .no { fill: #c62828; font-weight: 700; }
+    .line { stroke: #cfd8dc; stroke-width: 1; fill: none; }
+  </style>
+  <rect width="960" height="300" fill="#ffffff"/>
+  <text class="h" x="30" y="28">EtherChannel 모드 조합</text>
+
+  <rect class="box" x="30" y="44" width="280" height="160"/><rect class="bar" x="30" y="44" width="280" height="32"/>
+  <text class="hw" x="44" y="65">LACP (표준)</text>
+  <text x="44" y="106">active – active</text><text class="ok" x="250" y="106">묶임</text>
+  <text x="44" y="136">active – passive</text><text class="ok" x="250" y="136">묶임</text>
+  <text x="44" y="166">passive – passive</text><text class="no" x="238" y="166">안 묶임</text>
+  <path class="line" d="M44 116 H296 M44 146 H296"/>
+
+  <rect class="box" x="340" y="44" width="280" height="160"/><rect class="bar" x="340" y="44" width="280" height="32"/>
+  <text class="hw" x="354" y="65">PAgP (Cisco 전용)</text>
+  <text x="354" y="106">desirable – desirable</text><text class="ok" x="560" y="106">묶임</text>
+  <text x="354" y="136">desirable – auto</text><text class="ok" x="560" y="136">묶임</text>
+  <text x="354" y="166">auto – auto</text><text class="no" x="548" y="166">안 묶임</text>
+  <path class="line" d="M354 116 H606 M354 146 H606"/>
+
+  <rect class="box" x="650" y="44" width="280" height="160"/><rect class="bar" x="650" y="44" width="280" height="32"/>
+  <text class="hw" x="664" y="65">협상 없이 고정</text>
+  <text x="664" y="106">on – on</text><text class="ok" x="870" y="106">묶임</text>
+  <text x="664" y="136">on – active 또는 desirable</text><text class="no" x="858" y="136">안 묶임</text>
+  <text x="664" y="166">LACP – PAgP</text><text class="no" x="858" y="166">안 묶임</text>
+  <path class="line" d="M664 116 H916 M664 146 H916"/>
+
+  <text x="30" y="236">멤버 포트는 속도, 듀플렉스, VLAN과 트렁크 설정이 모두 같아야 한다</text>
+  <text class="gray" x="30" y="262">설정이 다른 포트는 묶음에서 빠지거나 suspended 상태가 된다. 확인은 show etherchannel summary</text>
+</svg>

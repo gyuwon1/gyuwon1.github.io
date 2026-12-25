@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="t d">
+  <title id="t">트렁크 설정 불일치 유형과 증상</title>
+  <desc id="d">네이티브 VLAN 불일치, 허용 VLAN 목록 불일치, DTP 모드 auto와 auto 조합이 각각 어떤 증상을 만들고 무엇으로 확인하는지 정리한 표</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .hw { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .gray { fill: #7b8794; }
+    .bar { fill: #4a78b5; }
+    .rowa { fill: #f8f9fa; }
+    .rowb { fill: #eef2f7; }
+    .line { stroke: #cfd8dc; stroke-width: 1; fill: none; }
+  </style>
+  <rect width="960" height="330" fill="#ffffff"/>
+  <text class="h" x="30" y="28">트렁크 설정 불일치</text>
+
+  <rect class="bar" x="30" y="44" width="900" height="32"/>
+  <text class="hw" x="44" y="65">불일치 항목</text>
+  <text class="hw" x="244" y="65">나타나는 증상</text>
+  <text class="hw" x="590" y="65">확인과 조치</text>
+
+  <rect class="rowa" x="30" y="76" width="900" height="64"/>
+  <text x="44" y="104">네이티브 VLAN</text>
+  <text x="44" y="124">한쪽 1, 다른 쪽 99</text>
+  <text x="244" y="104">태그 없는 프레임이 상대편에서</text>
+  <text x="244" y="124">다른 VLAN으로 들어간다</text>
+  <text x="590" y="104">CDP 로그에 native VLAN 불일치가 찍힌다</text>
+  <text x="590" y="124">양쪽 네이티브 VLAN을 같은 값으로 맞춘다</text>
+
+  <rect class="rowb" x="30" y="140" width="900" height="64"/>
+  <text x="44" y="168">허용 VLAN 목록</text>
+  <text x="44" y="188">한쪽에서 VLAN 20 제외</text>
+  <text x="244" y="168">제외된 VLAN의 프레임은</text>
+  <text x="244" y="188">트렁크를 지나지 못한다</text>
+  <text x="590" y="168">show interfaces trunk의 allowed 열을</text>
+  <text x="590" y="188">양쪽에서 비교하고 목록을 맞춘다</text>
+
+  <rect class="rowa" x="30" y="204" width="900" height="64"/>
+  <text x="44" y="232">DTP 모드</text>
+  <text x="44" y="252">양쪽 dynamic auto</text>
+  <text x="244" y="232">트렁크가 만들어지지 않고</text>
+  <text x="244" y="252">액세스 포트로 동작한다</text>
+  <text x="590" y="232">show interfaces trunk에 포트가 안 보인다</text>
+  <text x="590" y="252">한쪽을 switchport mode trunk로 바꾼다</text>
+
+  <path class="line" d="M30 140 H930 M30 204 H930 M30 268 H930"/>
+  <text class="gray" x="30" y="300">트렁크가 올라와 있어도 허용 VLAN과 네이티브 VLAN이 다르면 특정 VLAN만 통신이 안 될 수 있다</text>
+</svg>
