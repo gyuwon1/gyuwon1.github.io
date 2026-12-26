@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d">
+  <title id="t">장애 시나리오 구성도</title>
+  <desc id="d">VLAN 10의 PC1과 VLAN 20의 서버가 스위치 SW1에 연결되고, SW1과 라우터 R1이 트렁크로 연결된 Router-on-a-stick 구성. 장애 후보 위치 A, B, C를 표시했다</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .s { font-size: 12px; fill: #52606d; }
+    .dev { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1.5; }
+    .v10 { stroke: #4a78b5; stroke-width: 2.5; }
+    .v20 { stroke: #d9822b; stroke-width: 2.5; }
+    .trunk { stroke: #3e4c59; stroke-width: 4; }
+    .mark { fill: #c0392b; }
+    .mt { fill: #ffffff; font-weight: 700; font-size: 13px; text-anchor: middle; }
+  </style>
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <rect x="30" y="40" width="150" height="66" rx="6" class="dev"/>
+  <text x="46" y="63" class="h">PC1 (VLAN 10)</text>
+  <text x="46" y="82" class="s">192.168.10.20/24</text>
+  <text x="46" y="98" class="s">GW 192.168.10.1</text>
+
+  <rect x="30" y="220" width="150" height="66" rx="6" class="dev"/>
+  <text x="46" y="243" class="h">서버 (VLAN 20)</text>
+  <text x="46" y="262" class="s">192.168.20.10/24</text>
+  <text x="46" y="278" class="s">GW 192.168.20.1</text>
+
+  <rect x="290" y="130" width="130" height="66" rx="6" class="dev"/>
+  <text x="355" y="159" class="h" text-anchor="middle">SW1</text>
+  <text x="355" y="179" class="s" text-anchor="middle">스위치</text>
+
+  <rect x="570" y="130" width="160" height="66" rx="6" class="dev"/>
+  <text x="650" y="159" class="h" text-anchor="middle">R1</text>
+  <text x="650" y="179" class="s" text-anchor="middle">Router-on-a-stick</text>
+
+  <path d="M180,73 L290,150" class="v10"/>
+  <text x="190" y="62" class="s">Fa0/1  VLAN 10</text>
+  <path d="M180,253 L290,178" class="v20"/>
+  <text x="196" y="284" class="s">Fa0/2  VLAN 20</text>
+
+  <path d="M420,163 L570,163" class="trunk"/>
+  <text x="495" y="192" class="s" text-anchor="middle">트렁크 (VLAN 10, 20)</text>
+  <text x="424" y="154" class="s">G0/1</text>
+  <text x="538" y="154" class="s">G0/0</text>
+
+  <text x="650" y="222" class="s" text-anchor="middle">g0/0.10  192.168.10.1/24</text>
+  <text x="650" y="240" class="s" text-anchor="middle">g0/0.20  192.168.20.1/24</text>
+
+  <circle cx="495" cy="112" r="13" class="mark"/><text x="495" y="117" class="mt">A</text>
+  <circle cx="235" cy="112" r="13" class="mark"/><text x="235" y="117" class="mt">B</text>
+  <circle cx="650" cy="266" r="13" class="mark"/><text x="650" y="271" class="mt">C</text>
+  <path d="M495,125 L495,161" stroke="#c0392b" stroke-width="1.5"/>
+  <path d="M650,253 L650,246" stroke="#c0392b" stroke-width="1.5"/>
+
+  <text x="30" y="332" class="h">장애 후보 위치</text>
+  <text x="30" y="354">A  트렁크의 허용 VLAN 목록에 VLAN 20이 빠져 있다</text>
+  <text x="30" y="374">B  PC1이 연결된 포트가 VLAN 10이 아닌 다른 VLAN에 배정되어 있다</text>
+  <text x="400" y="354">C  g0/0.20에 ACL이 적용되어 있다</text>
+</svg>
