@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="t d">
+  <title id="t">포트 시큐리티와 DHCP Snooping 시나리오 구성도</title>
+  <desc id="d">R1이 DHCP 서버로 SW1의 Gi0/1 업링크에 연결되고, SW1의 Fa0/1과 Fa0/2에 PC가, Fa0/3에 정체를 알 수 없는 장치가 연결된 구성과 장애 후보 위치 A, B, C</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 12px; }
+    .dev { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1.5; }
+    .odd { fill: #fdf3f0; stroke: #c9594a; stroke-width: 1.5; }
+    .link { stroke: #4a78b5; stroke-width: 2; fill: none; }
+    .mk { fill: #c9594a; }
+    .mt { fill: #ffffff; font-weight: 700; font-size: 13px; text-anchor: middle; }
+    .note { font-size: 12px; fill: #52606d; }
+  </style>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <rect x="330" y="20" width="140" height="60" class="dev"/>
+  <text x="400" y="46" text-anchor="middle" class="h">R1</text>
+  <text x="400" y="66" text-anchor="middle">DHCP 서버</text>
+
+  <line x1="400" y1="80" x2="400" y2="150" class="link"/>
+  <text x="418" y="104" class="m">R1 Gi0/0</text>
+  <text x="418" y="140" class="m">SW1 Gi0/1</text>
+  <circle cx="400" cy="120" r="11" class="mk"/>
+  <text x="400" y="125" class="mt">A</text>
+
+  <rect x="300" y="150" width="200" height="60" class="dev"/>
+  <text x="400" y="176" text-anchor="middle" class="h">SW1</text>
+  <text x="400" y="196" text-anchor="middle">VLAN 10, DHCP Snooping</text>
+
+  <line x1="340" y1="210" x2="140" y2="280" class="link"/>
+  <line x1="400" y1="210" x2="400" y2="280" class="link"/>
+  <line x1="460" y1="210" x2="660" y2="280" class="link"/>
+
+  <text x="170" y="236" class="m">Fa0/1</text>
+  <text x="418" y="262" class="m">Fa0/2</text>
+  <text x="590" y="236" class="m">Fa0/3</text>
+
+  <circle cx="400" cy="244" r="11" class="mk"/>
+  <text x="400" y="249" class="mt">B</text>
+  <circle cx="560" cy="246" r="11" class="mk"/>
+  <text x="560" y="251" class="mt">C</text>
+
+  <rect x="60" y="280" width="160" height="56" class="dev"/>
+  <text x="140" y="304" text-anchor="middle" class="h">PC1</text>
+  <text x="140" y="324" text-anchor="middle">허용 MAC 1개</text>
+
+  <rect x="320" y="280" width="160" height="56" class="dev"/>
+  <text x="400" y="304" text-anchor="middle" class="h">PC2</text>
+  <text x="400" y="324" text-anchor="middle">허용 MAC 1개</text>
+
+  <rect x="580" y="280" width="160" height="56" class="odd"/>
+  <text x="660" y="304" text-anchor="middle" class="h">미확인 장치</text>
+  <text x="660" y="324" text-anchor="middle">회의실 벽 포트</text>
+
+  <text x="560" y="40" class="h">장애 후보</text>
+  <text x="560" y="62">A  업링크의 trust 설정</text>
+  <text x="560" y="82">B  포트 시큐리티 위반</text>
+  <text x="560" y="102">C  가짜 DHCP 서버</text>
+  <text x="560" y="130" class="note">Gi0/1만 trusted, 나머지는 untrusted</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="t d">
+  <title id="t">포트 시큐리티와 DHCP Snooping 장애를 확인하는 순서</title>
+  <desc id="d">포트 상태, 포트 시큐리티 위반 여부, DHCP Snooping 신뢰 포트, 바인딩 테이블 순서로 확인하고 각 단계에서 의심할 위치를 보여 주는 흐름도</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a78b5"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 11px; }
+    .step { fill: #4a78b5; }
+    .cmd { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1; }
+    .fail { fill: #fdf3f0; stroke: #c9594a; stroke-width: 1; }
+    .arr { stroke: #4a78b5; stroke-width: 2; fill: none; }
+    .note { font-size: 12px; fill: #52606d; }
+  </style>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <rect x="20" y="20" width="176" height="34" class="step"/>
+  <text x="34" y="42" class="h">1. 포트 상태</text>
+  <rect x="20" y="54" width="176" height="46" class="cmd"/>
+  <text x="30" y="82" class="m">show interfaces status</text>
+
+  <rect x="216" y="20" width="176" height="34" class="step"/>
+  <text x="230" y="42" class="h">2. 포트 시큐리티</text>
+  <rect x="216" y="54" width="176" height="46" class="cmd"/>
+  <text x="226" y="82" class="m">show port-security int</text>
+
+  <rect x="412" y="20" width="176" height="34" class="step"/>
+  <text x="426" y="42" class="h">3. 신뢰 포트</text>
+  <rect x="412" y="54" width="176" height="46" class="cmd"/>
+  <text x="422" y="82" class="m">show ip dhcp snooping</text>
+
+  <rect x="608" y="20" width="176" height="34" class="step"/>
+  <text x="622" y="42" class="h">4. 바인딩</text>
+  <rect x="608" y="54" width="176" height="46" class="cmd"/>
+  <text x="618" y="76" class="m">show ip dhcp snooping</text>
+  <text x="618" y="92" class="m">binding</text>
+
+  <line x1="196" y1="60" x2="214" y2="60" class="arr" marker-end="url(#ah)"/>
+  <line x1="392" y1="60" x2="410" y2="60" class="arr" marker-end="url(#ah)"/>
+  <line x1="588" y1="60" x2="606" y2="60" class="arr" marker-end="url(#ah)"/>
+  <text x="198" y="48" class="note">정상</text>
+  <text x="394" y="48" class="note">정상</text>
+  <text x="590" y="48" class="note">정상</text>
+
+  <line x1="108" y1="100" x2="108" y2="140" class="arr" marker-end="url(#ah)"/>
+  <line x1="304" y1="100" x2="304" y2="140" class="arr" marker-end="url(#ah)"/>
+  <line x1="500" y1="100" x2="500" y2="140" class="arr" marker-end="url(#ah)"/>
+  <line x1="696" y1="100" x2="696" y2="140" class="arr" marker-end="url(#ah)"/>
+  <text x="116" y="124" class="note">이상</text>
+  <text x="312" y="124" class="note">이상</text>
+  <text x="508" y="124" class="note">이상</text>
+  <text x="704" y="124" class="note">이상</text>
+
+  <rect x="20" y="142" width="176" height="124" class="fail"/>
+  <text x="34" y="168">포트가 err-disabled</text>
+  <text x="34" y="188">이면 원인이 둘 중</text>
+  <text x="34" y="208">하나다</text>
+  <text x="34" y="236">시큐리티 위반, 속도</text>
+  <text x="34" y="254">제한 초과</text>
+
+  <rect x="216" y="142" width="176" height="124" class="fail"/>
+  <text x="230" y="168">위반 횟수와 허용</text>
+  <text x="230" y="188">MAC 수를 본다</text>
+  <text x="230" y="216">연결된 MAC이 최대치</text>
+  <text x="230" y="236">를 넘었는지, sticky로</text>
+  <text x="230" y="254">남은 옛 MAC이 있는지</text>
+
+  <rect x="412" y="142" width="176" height="124" class="fail"/>
+  <text x="426" y="168">업링크가 trust가</text>
+  <text x="426" y="188">아니면 서버 응답이</text>
+  <text x="426" y="208">버려진다</text>
+  <text x="426" y="236">가짜 서버 포트가</text>
+  <text x="426" y="254">trust인지도 본다</text>
+
+  <rect x="608" y="142" width="176" height="124" class="fail"/>
+  <text x="622" y="168">항목이 비어 있으면</text>
+  <text x="622" y="188">주소를 받은 단말이</text>
+  <text x="622" y="208">없다는 뜻이다</text>
+  <text x="622" y="236">VLAN 번호와 포트가</text>
+  <text x="622" y="254">맞는지 확인</text>
+
+  <text x="20" y="300" class="note">링크 문제는 앞 단계에서, DHCP 문제는 뒤 단계에서 드러난다.</text>
+  <text x="20" y="320" class="note">포트가 꺼져 있으면 DHCP 설정을 볼 필요가 없다.</text>
+</svg>
