@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="t d">
+  <title id="t">ACL 장애 시나리오 구성도</title>
+  <desc id="d">LAN의 일반 PC와 관리자 PC가 SW1을 거쳐 R1의 Gi0/0에 연결되고, R1의 Gi0/1이 서버 네트워크로 이어지는 구성과 장애 후보 위치 A, B, C</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 11px; }
+    .dev { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1.5; }
+    .link { stroke: #4a78b5; stroke-width: 2; fill: none; }
+    .mk { fill: #c9594a; }
+    .mt { fill: #ffffff; font-weight: 700; font-size: 13px; text-anchor: middle; }
+    .note { font-size: 12px; fill: #52606d; }
+  </style>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <rect x="20" y="50" width="150" height="62" class="dev"/>
+  <text x="95" y="76" text-anchor="middle" class="h">PC1</text>
+  <text x="95" y="96" text-anchor="middle">192.168.10.20</text>
+
+  <rect x="20" y="214" width="150" height="62" class="dev"/>
+  <text x="95" y="240" text-anchor="middle" class="h">관리자 PC</text>
+  <text x="95" y="260" text-anchor="middle">192.168.10.50</text>
+
+  <rect x="210" y="132" width="100" height="62" class="dev"/>
+  <text x="260" y="158" text-anchor="middle" class="h">SW1</text>
+  <text x="260" y="178" text-anchor="middle">VLAN 10</text>
+
+  <rect x="400" y="112" width="190" height="102" class="dev"/>
+  <text x="495" y="138" text-anchor="middle" class="h">R1</text>
+  <text x="412" y="164" class="m">Gi0/0 192.168.10.1/24</text>
+  <text x="412" y="190" class="m">Gi0/1 192.168.20.1/24</text>
+
+  <rect x="660" y="132" width="120" height="62" class="dev"/>
+  <text x="720" y="158" text-anchor="middle" class="h">서버</text>
+  <text x="720" y="178" text-anchor="middle">192.168.20.10</text>
+
+  <line x1="170" y1="81" x2="210" y2="150" class="link"/>
+  <line x1="170" y1="245" x2="210" y2="176" class="link"/>
+  <line x1="310" y1="163" x2="400" y2="163" class="link"/>
+  <line x1="590" y1="163" x2="660" y2="163" class="link"/>
+
+  <circle cx="355" cy="163" r="11" class="mk"/>
+  <text x="355" y="168" class="mt">A</text>
+  <circle cx="495" cy="224" r="11" class="mk"/>
+  <text x="495" y="229" class="mt">B</text>
+  <circle cx="625" cy="163" r="11" class="mk"/>
+  <text x="625" y="168" class="mt">C</text>
+
+  <text x="20" y="312" class="h">요구 조건</text>
+  <text x="20" y="332" class="note">LAN 전체는 서버의 웹(80, 443)만 허용</text>
+  <text x="20" y="350" class="note">SSH(22)는 관리자 PC 한 대만 허용</text>
+
+  <text x="420" y="268" class="h">장애 후보</text>
+  <text x="420" y="288">A  Gi0/0에 건 ACL의 방향</text>
+  <text x="420" y="308">B  규칙 순서와 와일드카드</text>
+  <text x="420" y="328">C  Gi0/1에 건 ACL (응답이 지나는 쪽)</text>
+  <text x="420" y="348" class="note">정상 설정은 Gi0/0 in 한 곳</text>
+</svg>
