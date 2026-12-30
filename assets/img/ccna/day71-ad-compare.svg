@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="t d">
+  <title id="t">같은 목적지의 정적 경로와 OSPF 경로 비교</title>
+  <desc id="d">192.168.20.0/24로 가는 두 후보 경로를 관리 거리 막대로 비교한다. 수정 전에는 관리 거리 1인 정적 라우트가 설치되고, 수정 후에는 관리 거리를 200으로 올린 플로팅 정적 라우트 대신 관리 거리 110인 OSPF 경로가 설치된다.</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 12px; }
+    .panel { fill: #ffffff; stroke: #cbd2d9; stroke-width: 1; }
+    .win { fill: #4a78b5; }
+    .lose { fill: #c3ccd6; }
+    .tag { fill: #fdf3f0; stroke: #c9594a; stroke-width: 1; }
+    .ok { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1; }
+    .note { font-size: 12px; fill: #52606d; }
+  </style>
+  <rect width="800" height="300" fill="#ffffff"/>
+  <text x="20" y="26" class="h">192.168.20.0/24로 가는 후보 경로 (관리 거리가 작은 쪽이 설치된다)</text>
+
+  <rect x="20" y="42" width="370" height="238" class="panel"/>
+  <text x="34" y="68" class="h">수정 전: 기본 정적 라우트</text>
+  <text x="34" y="100" class="m">static  AD 1   via 10.0.99.2</text>
+  <rect x="34" y="108" width="4" height="18" class="win"/>
+  <text x="34" y="158" class="m">OSPF  AD 110  비용 2  via 10.0.12.2</text>
+  <rect x="34" y="166" width="132" height="18" class="lose"/>
+  <rect x="34" y="204" width="342" height="30" class="tag"/>
+  <text x="44" y="224">설치: static. OSPF 경로는 올라가지 못한다</text>
+  <text x="34" y="262" class="note">R3이 이 망의 경로를 몰라서 패킷을 버린다</text>
+
+  <rect x="410" y="42" width="370" height="238" class="panel"/>
+  <text x="424" y="68" class="h">수정 후: 플로팅 정적 라우트</text>
+  <text x="424" y="100" class="m">OSPF  AD 110  비용 2  via 10.0.12.2</text>
+  <rect x="424" y="108" width="132" height="18" class="win"/>
+  <text x="424" y="158" class="m">static  AD 200   via 10.0.99.2</text>
+  <rect x="424" y="166" width="240" height="18" class="lose"/>
+  <rect x="424" y="204" width="342" height="30" class="ok"/>
+  <text x="434" y="224">설치: OSPF. 평소에는 static이 대기한다</text>
+  <text x="424" y="262" class="note">OSPF 경로가 사라지면 AD 200 static이 올라온다</text>
+</svg>

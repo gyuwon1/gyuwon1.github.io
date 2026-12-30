@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="t d">
+  <title id="t">OSPF와 정적 라우트 장애 시나리오 구성도</title>
+  <desc id="d">PC1이 R1에, 서버가 R2에 연결되고 R1과 R2는 10.0.12.0/30으로 OSPF 영역 0을 구성한다. R1의 Gi0/2는 철거 예정인 옛 장비 R3로 이어진다. 장애 후보 위치 A, B, C를 표시한 구성도</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 11px; fill: #52606d; }
+    .dev { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1.5; }
+    .old { fill: #f3f4f6; stroke: #9aa5b1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link { stroke: #4a78b5; stroke-width: 2; fill: none; }
+    .oldlink { stroke: #9aa5b1; stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .mk { fill: #c9594a; }
+    .mt { fill: #ffffff; font-weight: 700; font-size: 12px; }
+    .note { font-size: 12px; fill: #52606d; }
+  </style>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <rect x="20" y="115" width="100" height="50" class="dev"/>
+  <text x="36" y="136">PC1</text>
+  <text x="30" y="154" class="m">192.168.10.20</text>
+
+  <rect x="230" y="105" width="100" height="70" class="dev"/>
+  <text x="268" y="132">R1</text>
+  <text x="248" y="152" class="m">RID 1.1.1.1</text>
+
+  <rect x="470" y="105" width="100" height="70" class="dev"/>
+  <text x="508" y="132">R2</text>
+  <text x="488" y="152" class="m">RID 2.2.2.2</text>
+
+  <rect x="680" y="115" width="100" height="50" class="dev"/>
+  <text x="702" y="136">서버</text>
+  <text x="690" y="154" class="m">192.168.20.10</text>
+
+  <rect x="230" y="255" width="100" height="56" class="old"/>
+  <text x="250" y="278">R3 (옛 장비)</text>
+  <text x="250" y="298" class="note">철거 예정</text>
+
+  <line x1="120" y1="140" x2="230" y2="140" class="link"/>
+  <line x1="330" y1="140" x2="470" y2="140" class="link"/>
+  <line x1="570" y1="140" x2="680" y2="140" class="link"/>
+  <line x1="280" y1="175" x2="280" y2="255" class="oldlink"/>
+
+  <text x="124" y="130" class="m">192.168.10.0/24</text>
+  <text x="226" y="158" class="m" text-anchor="end">Gi0/0 .1</text>
+  <text x="364" y="130" class="m">10.0.12.0/30</text>
+  <text x="334" y="158" class="m">Gi0/1 .1</text>
+  <text x="466" y="158" class="m" text-anchor="end">Gi0/0 .2</text>
+  <text x="574" y="130" class="m">192.168.20.0/24</text>
+  <text x="574" y="158" class="m">Gi0/1 .1</text>
+  <text x="290" y="200" class="m">Gi0/2 .1</text>
+  <text x="290" y="220" class="m">10.0.99.0/30</text>
+  <text x="290" y="244" class="m">.2</text>
+  <text x="520" y="206" class="note" text-anchor="middle">OSPF 프로세스 1, 영역 0</text>
+
+  <circle cx="400" cy="100" r="12" class="mk"/>
+  <text x="400" y="104" class="mt" text-anchor="middle">A</text>
+  <circle cx="252" cy="215" r="12" class="mk"/>
+  <text x="252" y="219" class="mt" text-anchor="middle">B</text>
+  <circle cx="175" cy="100" r="12" class="mk"/>
+  <text x="175" y="104" class="mt" text-anchor="middle">C</text>
+
+  <circle cx="450" cy="250" r="9" class="mk"/>
+  <text x="450" y="254" class="mt" text-anchor="middle">A</text>
+  <text x="470" y="255">R1과 R2의 이웃 관계가 맺어지지 않는다</text>
+  <circle cx="450" cy="278" r="9" class="mk"/>
+  <text x="450" y="282" class="mt" text-anchor="middle">B</text>
+  <text x="470" y="283">R1의 정적 라우트가 R3을 가리킨다</text>
+  <circle cx="450" cy="306" r="9" class="mk"/>
+  <text x="450" y="310" class="mt" text-anchor="middle">C</text>
+  <text x="470" y="311">R1의 LAN이 OSPF로 광고되지 않는다</text>
+</svg>
