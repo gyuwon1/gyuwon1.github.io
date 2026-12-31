@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="t d">
+  <title id="t">VLAN 10에서 VLAN 20으로 가는 프레임의 변화</title>
+  <desc id="d">PC1이 보낸 프레임이 SW1을 거쳐 R1에 도착하고, 라우팅된 뒤 다시 SW1을 거쳐 PC2에 전달되는 네 구간에서 목적지 MAC, 출발지 MAC, 802.1Q 태그가 어떻게 바뀌는지 보여 주는 그림</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a78b5"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 13px; fill: #ffffff; }
+    .l { font-size: 11px; fill: #52606d; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 12px; }
+    .step { fill: #4a78b5; }
+    .row { fill: #eef2f7; stroke: #cbd2d9; stroke-width: 1; }
+    .tag { fill: #dbe7f5; stroke: #4a78b5; stroke-width: 1.5; }
+    .proc { fill: #fdf3f0; stroke: #c9594a; stroke-width: 1; }
+    .arr { stroke: #4a78b5; stroke-width: 2; fill: none; }
+    .note { font-size: 12px; fill: #52606d; }
+  </style>
+  <rect width="800" height="340" fill="#ffffff"/>
+
+  <rect x="20" y="16" width="176" height="34" class="step"/>
+  <text x="32" y="38" class="h">1. PC1 → SW1 Fa0/1</text>
+  <rect x="216" y="16" width="176" height="34" class="step"/>
+  <text x="228" y="38" class="h">2. SW1 → R1 트렁크</text>
+  <rect x="412" y="16" width="176" height="34" class="step"/>
+  <text x="424" y="38" class="h">3. R1 → SW1 트렁크</text>
+  <rect x="608" y="16" width="176" height="34" class="step"/>
+  <text x="620" y="38" class="h">4. SW1 Fa0/2 → PC2</text>
+  <line x1="196" y1="33" x2="214" y2="33" class="arr" marker-end="url(#ah)"/>
+  <line x1="392" y1="33" x2="410" y2="33" class="arr" marker-end="url(#ah)"/>
+  <line x1="588" y1="33" x2="606" y2="33" class="arr" marker-end="url(#ah)"/>
+
+  <text x="20" y="72" class="l">목적지 MAC</text>
+  <rect x="20" y="78" width="176" height="30" class="row"/>
+  <text x="30" y="98" class="m">R1 Gi0/0</text>
+  <text x="216" y="72" class="l">목적지 MAC</text>
+  <rect x="216" y="78" width="176" height="30" class="row"/>
+  <text x="226" y="98" class="m">R1 Gi0/0</text>
+  <text x="412" y="72" class="l">목적지 MAC</text>
+  <rect x="412" y="78" width="176" height="30" class="row"/>
+  <text x="422" y="98" class="m">PC2</text>
+  <text x="608" y="72" class="l">목적지 MAC</text>
+  <rect x="608" y="78" width="176" height="30" class="row"/>
+  <text x="618" y="98" class="m">PC2</text>
+
+  <text x="20" y="128" class="l">출발지 MAC</text>
+  <rect x="20" y="134" width="176" height="30" class="row"/>
+  <text x="30" y="154" class="m">PC1</text>
+  <text x="216" y="128" class="l">출발지 MAC</text>
+  <rect x="216" y="134" width="176" height="30" class="row"/>
+  <text x="226" y="154" class="m">PC1</text>
+  <text x="412" y="128" class="l">출발지 MAC</text>
+  <rect x="412" y="134" width="176" height="30" class="row"/>
+  <text x="422" y="154" class="m">R1 Gi0/0</text>
+  <text x="608" y="128" class="l">출발지 MAC</text>
+  <rect x="608" y="134" width="176" height="30" class="row"/>
+  <text x="618" y="154" class="m">R1 Gi0/0</text>
+
+  <text x="20" y="184" class="l">802.1Q 태그</text>
+  <rect x="20" y="190" width="176" height="30" class="row"/>
+  <text x="30" y="210">없음</text>
+  <text x="216" y="184" class="l">802.1Q 태그</text>
+  <rect x="216" y="190" width="176" height="30" class="tag"/>
+  <text x="226" y="210">VLAN 10</text>
+  <text x="412" y="184" class="l">802.1Q 태그</text>
+  <rect x="412" y="190" width="176" height="30" class="tag"/>
+  <text x="422" y="210">VLAN 20</text>
+  <text x="608" y="184" class="l">802.1Q 태그</text>
+  <rect x="608" y="190" width="176" height="30" class="row"/>
+  <text x="618" y="210">없음</text>
+
+  <rect x="20" y="236" width="176" height="46" class="proc"/>
+  <text x="30" y="256">VLAN 10 포트로</text>
+  <text x="30" y="274">들어온다</text>
+  <rect x="216" y="236" width="176" height="46" class="proc"/>
+  <text x="226" y="256">SW1이 태그를 붙인다</text>
+  <text x="226" y="274">allowed에 10 필요</text>
+  <rect x="412" y="236" width="176" height="46" class="proc"/>
+  <text x="422" y="256">Gi0/0.20이 태그를</text>
+  <text x="422" y="274">붙여 내보낸다</text>
+  <rect x="608" y="236" width="176" height="46" class="proc"/>
+  <text x="618" y="256">SW1이 태그를 떼고</text>
+  <text x="618" y="274">VLAN 20 포트로 전달</text>
+
+  <text x="20" y="306" class="note">IP 주소는 전 구간에서 그대로이고, MAC 주소와 태그만 바뀐다. TTL은 R1을 지날 때 1 줄어든다.</text>
+  <text x="20" y="326" class="note">2단계에서 R1의 Gi0/0.10이 VLAN 10 태그를 보고 프레임을 받고, 3단계의 allowed 목록에는 20이 필요하다.</text>
+</svg>

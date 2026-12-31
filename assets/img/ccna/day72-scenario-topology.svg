@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="t d">
+  <title id="t">Router-on-a-stick 시나리오 구성도</title>
+  <desc id="d">VLAN 10의 PC1과 VLAN 20의 PC2가 SW1의 access 포트에 연결되고, SW1의 Gi0/1 트렁크가 R1의 Gi0/0 서브인터페이스 두 개로 이어진다. 장애 후보 위치 A는 access 포트, B는 SW1의 트렁크 포트, C는 R1 서브인터페이스, D는 PC의 게이트웨이 설정이다.</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .h { font-weight: 700; font-size: 14px; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 12px; }
+    .box { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1.5; }
+    .link { stroke: #7b8794; stroke-width: 2; fill: none; }
+    .trunk { stroke: #4a78b5; stroke-width: 5; fill: none; }
+    .dot { fill: #c9594a; }
+    .dl { font-weight: 700; font-size: 13px; fill: #ffffff; text-anchor: middle; }
+    .note { font-size: 12px; fill: #52606d; }
+  </style>
+  <rect width="800" height="360" fill="#ffffff"/>
+
+  <rect x="30" y="30" width="150" height="86" class="box"/>
+  <text x="44" y="52" class="h">PC1 (VLAN 10)</text>
+  <text x="44" y="72" class="m">192.168.10.20/24</text>
+  <text x="44" y="92" class="m">GW 192.168.10.1</text>
+
+  <rect x="30" y="200" width="150" height="86" class="box"/>
+  <text x="44" y="222" class="h">PC2 (VLAN 20)</text>
+  <text x="44" y="242" class="m">192.168.20.20/24</text>
+  <text x="44" y="262" class="m">GW 192.168.20.1</text>
+
+  <rect x="320" y="124" width="140" height="92" class="box"/>
+  <text x="334" y="146" class="h">SW1</text>
+  <text x="334" y="166" class="m">Fa0/1 access 10</text>
+  <text x="334" y="184" class="m">Fa0/2 access 20</text>
+  <text x="334" y="202" class="m">Gi0/1 trunk</text>
+
+  <rect x="620" y="104" width="160" height="132" class="box"/>
+  <text x="634" y="126" class="h">R1</text>
+  <text x="634" y="148" class="m">Gi0/0.10 dot1q 10</text>
+  <text x="634" y="166" class="m">192.168.10.1/24</text>
+  <text x="634" y="192" class="m">Gi0/0.20 dot1q 20</text>
+  <text x="634" y="210" class="m">192.168.20.1/24</text>
+
+  <line x1="180" y1="73" x2="320" y2="150" class="link"/>
+  <line x1="180" y1="243" x2="320" y2="190" class="link"/>
+  <line x1="460" y1="170" x2="620" y2="170" class="trunk"/>
+  <text x="494" y="156" class="note">802.1Q 트렁크</text>
+  <text x="494" y="194" class="note">Gi0/1 - Gi0/0</text>
+
+  <circle cx="250" cy="111" r="12" class="dot"/>
+  <text x="250" y="116" class="dl">A</text>
+  <circle cx="250" cy="217" r="12" class="dot"/>
+  <text x="250" y="222" class="dl">A</text>
+  <circle cx="478" cy="170" r="12" class="dot"/>
+  <text x="478" y="175" class="dl">B</text>
+  <circle cx="602" cy="170" r="12" class="dot"/>
+  <text x="602" y="175" class="dl">C</text>
+  <circle cx="168" cy="34" r="12" class="dot"/>
+  <text x="168" y="39" class="dl">D</text>
+  <circle cx="168" cy="204" r="12" class="dot"/>
+  <text x="168" y="209" class="dl">D</text>
+
+  <text x="20" y="316" class="note">A 접속 포트의 VLAN 소속과 모드</text>
+  <text x="20" y="338" class="note">B 트렁크 모드와 허용 VLAN, 네이티브 VLAN</text>
+  <text x="420" y="316" class="note">C 서브인터페이스의 encapsulation과 IP</text>
+  <text x="420" y="338" class="note">D PC의 IP, 마스크, 기본 게이트웨이</text>
+</svg>
