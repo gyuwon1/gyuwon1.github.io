@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" aria-labelledby="t d">
+  <title id="t">DHCP Relay를 거치는 Discover와 Offer의 흐름</title>
+  <desc id="d">PC1이 브로드캐스트로 Discover를 보내면 R1이 giaddr에 192.168.10.1을 넣어 서버 R2에 유니캐스트로 전달하고, R2는 giaddr로 Offer를 돌려 보내며 R1이 이를 PC1에 전달하는 네 단계의 순서도</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a78b5"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .name { font-weight: 700; font-size: 14px; fill: #ffffff; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 11px; }
+    .head { fill: #4a78b5; }
+    .life { stroke: #9aa5b1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .arr { stroke: #4a78b5; stroke-width: 2; fill: none; }
+    .note { font-size: 12px; fill: #52606d; }
+    .num { font-weight: 700; fill: #4a78b5; }
+  </style>
+  <rect width="800" height="380" fill="#ffffff"/>
+
+  <rect x="50" y="16" width="140" height="32" class="head"/>
+  <text x="96" y="37" class="name">PC1</text>
+  <rect x="330" y="16" width="140" height="32" class="head"/>
+  <text x="392" y="37" class="name">R1</text>
+  <rect x="610" y="16" width="140" height="32" class="head"/>
+  <text x="672" y="37" class="name">R2</text>
+
+  <line x1="120" y1="48" x2="120" y2="300" class="life"/>
+  <line x1="400" y1="48" x2="400" y2="300" class="life"/>
+  <line x1="680" y1="48" x2="680" y2="300" class="life"/>
+
+  <text x="20" y="92" class="num">1</text>
+  <text x="130" y="76" class="note">Discover, 브로드캐스트</text>
+  <text x="130" y="90" class="m">255.255.255.255:67</text>
+  <line x1="120" y1="100" x2="398" y2="100" class="arr" marker-end="url(#ah)"/>
+
+  <text x="20" y="172" class="num">2</text>
+  <text x="410" y="140" class="note">Discover, 유니캐스트</text>
+  <text x="410" y="154" class="m">목적지 192.168.100.2:67</text>
+  <text x="410" y="168" class="m">giaddr 192.168.10.1</text>
+  <line x1="400" y1="180" x2="678" y2="180" class="arr" marker-end="url(#ah)"/>
+
+  <text x="20" y="232" class="num">3</text>
+  <text x="410" y="204" class="note">Offer, 유니캐스트</text>
+  <text x="410" y="218" class="m">목적지 giaddr 192.168.10.1</text>
+  <line x1="680" y1="240" x2="402" y2="240" class="arr" marker-end="url(#ah)"/>
+
+  <text x="20" y="292" class="num">4</text>
+  <text x="130" y="262" class="note">Offer, R1이 PC1에 전달</text>
+  <text x="130" y="276" class="m">192.168.10.x 제안, 게이트웨이 .10.1</text>
+  <line x1="400" y1="284" x2="122" y2="284" class="arr" marker-end="url(#ah)"/>
+
+  <text x="20" y="330" class="note">R2는 giaddr가 속한 서브넷으로 풀을 고르고, 응답을 giaddr로 보낸다. 그래서 R2에 그 서브넷으로 가는 경로가 필요하다.</text>
+  <text x="20" y="350" class="note">Request와 Ack도 같은 길을 지난다. 네 단계 중 하나라도 막히면 PC1은 주소를 받지 못한다.</text>
+</svg>

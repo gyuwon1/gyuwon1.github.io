@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-labelledby="t d">
+  <title id="t">DHCP Relay 장애 시나리오 구성도</title>
+  <desc id="d">VLAN 10의 PC1이 SW1을 거쳐 R1의 서브인터페이스 Gi0/0.10에 연결되고, R1의 Gi0/1이 서버 대역을 통해 DHCP 서버 R2로 이어지는 구성도. 장애 후보 위치 A부터 D를 표시한다</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; fill: #1f2933; }
+    .dev { fill: #eef2f7; stroke: #4a78b5; stroke-width: 1.5; }
+    .name { font-weight: 700; font-size: 14px; }
+    .m { font-family: "Consolas", "Courier New", monospace; font-size: 11px; }
+    .link { stroke: #4a78b5; stroke-width: 2; }
+    .mark { fill: #c9594a; }
+    .mt { font-weight: 700; font-size: 12px; fill: #ffffff; }
+    .note { font-size: 12px; fill: #52606d; }
+    .zone { fill: none; stroke: #9aa5b1; stroke-width: 1; stroke-dasharray: 5 4; }
+  </style>
+  <rect width="800" height="320" fill="#ffffff"/>
+
+  <rect x="10" y="30" width="390" height="190" class="zone"/>
+  <text x="20" y="50" class="note">VLAN 10 대역 192.168.10.0/24</text>
+  <rect x="410" y="30" width="380" height="190" class="zone"/>
+  <text x="420" y="50" class="note">서버 대역 192.168.100.0/24</text>
+
+  <rect x="30" y="100" width="110" height="60" class="dev"/>
+  <text x="56" y="126" class="name">PC1</text>
+  <text x="40" y="146" class="m">DHCP 클라이언트</text>
+
+  <rect x="190" y="100" width="90" height="60" class="dev"/>
+  <text x="218" y="126" class="name">SW1</text>
+  <text x="202" y="146" class="m">Fa0/1 access</text>
+
+  <rect x="340" y="90" width="130" height="80" class="dev"/>
+  <text x="392" y="114" class="name">R1</text>
+  <text x="350" y="134" class="m">Gi0/0.10 .10.1</text>
+  <text x="350" y="152" class="m">Gi0/1    .100.1</text>
+
+  <rect x="620" y="100" width="150" height="60" class="dev"/>
+  <text x="678" y="126" class="name">R2</text>
+  <text x="630" y="146" class="m">DHCP 서버 .100.2</text>
+
+  <line x1="140" y1="130" x2="190" y2="130" class="link"/>
+  <line x1="280" y1="130" x2="340" y2="130" class="link"/>
+  <line x1="470" y1="130" x2="620" y2="130" class="link"/>
+
+  <circle cx="165" cy="200" r="13" class="mark"/>
+  <text x="160" y="205" class="mt">A</text>
+  <circle cx="310" cy="200" r="13" class="mark"/>
+  <text x="305" y="205" class="mt">B</text>
+  <circle cx="545" cy="200" r="13" class="mark"/>
+  <text x="540" y="205" class="mt">C</text>
+  <circle cx="695" cy="200" r="13" class="mark"/>
+  <text x="690" y="205" class="mt">D</text>
+
+  <line x1="165" y1="187" x2="165" y2="131" class="link" stroke-dasharray="3 3"/>
+  <line x1="310" y1="187" x2="310" y2="131" class="link" stroke-dasharray="3 3"/>
+  <line x1="545" y1="187" x2="545" y2="131" class="link" stroke-dasharray="3 3"/>
+  <line x1="695" y1="187" x2="695" y2="161" class="link" stroke-dasharray="3 3"/>
+
+  <text x="20" y="250" class="note">A  PC 포트의 VLAN이 다르다, 클라이언트가 브로드캐스트를 내보내지 못한다</text>
+  <text x="20" y="270" class="note">B  R1 Gi0/0.10에 ip helper-address가 없거나 다른 인터페이스에 있다</text>
+  <text x="420" y="250" class="note">C  R2에 192.168.10.0/24로 돌아가는 경로가 없다</text>
+  <text x="420" y="270" class="note">D  R2에 192.168.10.0/24 풀이 없거나 항목이 틀리다</text>
+  <text x="20" y="300" class="note">PC1과 R2는 서로 다른 서브넷이라서 PC1의 브로드캐스트는 R1을 넘지 못한다. R1이 대신 전달해야 한다.</text>
+</svg>
